@@ -1,0 +1,4055 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRI · Portal de Internacionalização — Universidade de Fortaleza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --unifor-vibrant-blue: #0044ff;
+      --unifor-royal-bg: #1539bf;
+      --unifor-royal-dark: #0c2482;
+      --unifor-hero-petrol: #0e4ba8;
+      --unifor-capsule-solid: #2d4be0;
+      --unifor-cyan: #38bdf8;
+      --unifor-amber: #d97706;
+      --unifor-green: #16a34a;
+
+      --card-white: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-blue-tint: #eff6ff;
+      --text-dark: #0f172a;
+      --text-slate: #334155;
+      --text-muted: #64748b;
+      --border-slate: #e2e8f0;
+
+      --font-scale: 1;
+    }
+
+    body.high-contrast {
+      --unifor-vibrant-blue: #000000;
+      --unifor-royal-bg: #000000;
+      --unifor-royal-dark: #111111;
+      --unifor-hero-petrol: #0a0a0a;
+      --unifor-capsule-solid: #1a1a1a;
+      --unifor-cyan: #ffff00;
+      --card-white: #121212;
+      --surface-soft: #1e1e1e;
+      --surface-blue-tint: #1f1f00;
+      --text-dark: #ffffff;
+      --text-slate: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --border-slate: #ffff00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--unifor-royal-bg);
+      color: #ffffff;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* =========================================================
+       0. TELA 00 — LOGIN UNIFOR ONLINE (1440 x 900 PX EXATO DO FIGMA)
+       ========================================================= */
+    .unifor-online-login-screen {
+      --uo-scale: 0.85;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      background: #d8ebfc;
+      overflow: hidden;
+    }
+
+    .unifor-online-login-screen.hidden {
+      display: none;
+    }
+
+    /* Na Tela 00 (1440x900), o painel das bandeiras ocupa 1041/1440 = 72.3% */
+    .uo-login-left {
+      width: 72.3%;
+      height: 100vh;
+      background-color: #254489;
+      background-image:
+        linear-gradient(180deg, rgba(37, 68, 137, 0.65) 0%, rgba(37, 68, 137, 0.65) 100%),
+        url('images/hero-flags.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    /* O painel direito azul claro ocupa os 27.7% restantes */
+    .uo-login-right {
+      width: 27.7%;
+      height: 100vh;
+      background-color: #d8ebfc;
+      background-image: url("data:image/svg+xml,%3Csvg width='400' height='900' viewBox='0 0 400 900' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='185' cy='95' r='62' fill='%23c6e0fa' fill-opacity='0.65'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    /* Palco 1440 x 900 px centralizado e escalado proporcionalmente */
+    .uo-stage-1440x900 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1440px;
+      height: 900px;
+      transform: translate(-50%, -50%) scale(var(--uo-scale));
+      transform-origin: center center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Logo Branco no Topo Esquerdo (x: 81px, y: 78px, 194x55px na Tela 00) */
+    .uo-left-top-logo {
+      position: absolute;
+      left: 81px;
+      top: 78px;
+      width: 194px;
+      height: 55px;
+      pointer-events: auto;
+    }
+
+    /* Rodapé Esquerdo (x: 76px, y: 760px na Tela 00) */
+    .uo-left-bottom-footer {
+      position: absolute;
+      left: 76px;
+      top: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #ffffff;
+      pointer-events: auto;
+    }
+
+    .uo-social-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .uo-feq-text {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #ffffff;
+    }
+
+    /* Card Branco Flutuante na Tela 00 (x: 648px, y: 72px, width: 694px, height: 756px) */
+    .uo-login-card-wrapper {
+      position: absolute;
+      left: 648px;
+      top: 72px;
+      width: 694px;
+      height: 756px;
+      pointer-events: auto;
+    }
+
+    .uo-login-card {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 12px;
+      padding: 37px 44px 40px;
+      box-shadow: 0px 16px 40px 0px rgba(15, 23, 41, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .uo-brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 74px;
+      flex-shrink: 0;
+    }
+
+    .uo-brand-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 24px;
+      color: #004cf5;
+      text-align: left;
+    }
+
+    .uo-login-card h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1e293b;
+      text-align: center;
+      margin: 0;
+    }
+
+    .uo-login-subtitle {
+      font-size: 16px;
+      font-weight: 400;
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .uo-form-fields {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      min-height: 393px;
+    }
+
+    .uo-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .uo-field-group label {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #334155;
+    }
+
+    .uo-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .uo-input-box input {
+      width: 100%;
+      height: 61px;
+      padding: 13px 44px 13px 15px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 24px;
+      font-weight: 400;
+      color: #1e293b;
+      background: #ffffff;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .uo-input-box.uo-senha-box input {
+      height: 68px;
+    }
+
+    .uo-input-box input::placeholder {
+      color: #94a3b8;
+    }
+
+    .uo-input-box input:focus {
+      border-color: #004cf5;
+      box-shadow: 0 0 0 3px rgba(0, 76, 245, 0.12);
+    }
+
+    .uo-eye-btn {
+      position: absolute;
+      right: 15px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #004cf5;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .uo-helper-text {
+      font-size: 16px;
+      font-weight: 400;
+      color: #64748b;
+    }
+
+    .uo-forgot-link {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 500;
+      color: #004cf5;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .uo-forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .uo-submit-btn {
+      width: 100%;
+      height: 68px;
+      background: #004cf5;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .uo-submit-btn:hover {
+      background: #003be0;
+    }
+
+    /* Seletor Rápido de Credenciais (Login Fake Aluno vs Governança DRI) */
+    .uo-demo-credentials-box {
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .uo-demo-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .uo-demo-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .uo-demo-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .uo-demo-chip:hover {
+      border-color: #004cf5;
+      background: #eff6ff;
+    }
+
+    .uo-demo-chip.admin-chip {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .uo-demo-chip.admin-chip:hover {
+      border-color: #004cf5;
+      background: #dbeafe;
+    }
+
+    .uo-demo-chip small {
+      font-size: 11px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    /* =========================================================
+       1. BARRA SUPERIOR (IDÊNTICA À TELA 03 DO FIGMA)
+       ========================================================= */
+    .top-access-bar {
+      background-color: var(--unifor-vibrant-blue);
+      color: #ffffff;
+      font-size: 0.78rem;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .top-access-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .access-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .access-btn {
+      background: #00249c;
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.65);
+      padding: 0.18rem 0.6rem;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .access-btn:hover,
+    .access-btn.active {
+      background: #ffffff;
+      color: #0034cc;
+      border-color: #ffffff;
+    }
+
+    .btn-admin-toggle {
+      background: var(--unifor-royal-dark);
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.75);
+      padding: 0.25rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-admin-toggle:hover,
+    .btn-admin-toggle.active {
+      background: #ffffff;
+      color: var(--unifor-royal-dark);
+    }
+
+    /* =========================================================
+       2. HERO COM FOTO DAS BANDEIRAS & GRADIENTE INFERIOR (TELA 03)
+       ========================================================= */
+    .hero-wrapper {
+      position: relative;
+      background-color: var(--unifor-hero-petrol);
+      background-image:
+        linear-gradient(180deg, rgba(14, 75, 168, 0.45) 0%, rgba(14, 75, 168, 0.48) 72%, #1539bf 100%),
+        url('images/hero-flags.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 710px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 0 53px;
+    }
+
+    body.high-contrast .hero-wrapper {
+      background-image: none;
+      background-color: #0a0a0a;
+      border-bottom: 2px solid #ffff00;
+    }
+
+    .hero-inner-flex {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .portal-brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-main {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.73rem;
+      color: #bae6fd;
+      font-weight: 500;
+    }
+
+    .governance-badge-top {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      background: #0c2482;
+      border: 1px solid rgba(147, 197, 253, 0.7);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .hero-center {
+      text-align: center;
+      max-width: 960px;
+      margin: auto;
+      padding: 2rem 0;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #bae6fd;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-center h1 {
+      font-size: clamp(1.85rem, 3.3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+      text-shadow: 0 2px 12px rgba(6, 20, 75, 0.35);
+    }
+
+    .hero-subtitle {
+      font-size: 0.91rem;
+      color: #e0f2fe;
+      max-width: 820px;
+      margin: 0 auto 1.35rem;
+      text-shadow: 0 1px 6px rgba(6, 20, 75, 0.35);
+    }
+
+    /* Busca Global */
+    .search-capsule {
+      background: #ffffff;
+      border-radius: 999px;
+      height: 48px;
+      padding: 0 0.75rem 0 1.25rem;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      box-shadow: 0 14px 32px rgba(6, 20, 75, 0.32);
+    }
+
+    .search-capsule input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 0.85rem;
+      color: #64748b;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .search-count-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--unifor-vibrant-blue);
+      background: var(--surface-blue-tint);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* PÍLULA OFICIAL DA DRI — TRANSLÚCIDA 20% COM BOTÕES SÓLIDOS EM 1 LINHA RETA (TELA 03) */
+    .dri-capsule-bar {
+      background: rgba(45, 75, 224, 0.20);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(147, 197, 253, 0.40);
+      border-radius: 999px;
+      height: 64px;
+      padding: 0 1rem 0 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 0.75rem;
+    }
+
+    .dri-white-badge {
+      background: #ffffff;
+      color: #0e3a9e;
+      border-radius: 999px;
+      height: 46px;
+      padding: 0 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: none;
+    }
+
+    .dri-acronym {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #0e3a9e;
+    }
+
+    .dri-full-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #1e3a8a;
+      text-align: left;
+    }
+
+    .dri-capsule-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex: 1;
+      flex-wrap: nowrap;
+    }
+
+    .capsule-tab {
+      background: var(--unifor-capsule-solid);
+      color: #ffffff;
+      border: none;
+      height: 34px;
+      padding: 0 1.05rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .capsule-tab:hover {
+      filter: brightness(1.12);
+    }
+
+    .capsule-tab.active {
+      background: #ffffff;
+      color: var(--unifor-royal-bg);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .capsule-flags {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .flag-pill {
+      border: 1px solid rgba(147, 197, 253, 0.75);
+      height: 27px;
+      padding: 0 0.65rem;
+      border-radius: 6px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.30);
+      transition: all 0.15s;
+    }
+
+    .flag-pill.active {
+      background: #ffffff;
+      color: var(--unifor-royal-dark);
+      border-color: #ffffff;
+    }
+
+    @media (max-width: 980px) {
+      .dri-capsule-bar {
+        height: auto;
+        padding: 0.65rem;
+        border-radius: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .dri-capsule-nav {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* =========================================================
+       3. SISTEMA DE ABAS DO APP (OCULTA AS ABAS NÃO USADAS!)
+       ========================================================= */
+    main.app-views-container {
+      flex: 1;
+      padding: 2.25rem 1.5rem 2.75rem;
+    }
+
+    .app-tab-view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .app-tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .unifor-sec-header {
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .unifor-sec-header h2 {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .cyan-underline {
+      width: 76px;
+      height: 4px;
+      background: var(--unifor-cyan);
+      border-radius: 2px;
+      margin: 0 auto 0.55rem;
+    }
+
+    .unifor-sec-header p {
+      font-size: 0.875rem;
+      color: #dbeafe;
+    }
+
+    /* =========================================================
+       ABA 1: VISÃO GERAL, INDICADORES (OPACIDADE 20%) & PERFIS
+       ========================================================= */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric-box {
+      background: rgba(15, 43, 148, 0.20);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 14px;
+      padding: 0.9rem 0.75rem;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      color: #bfdbfe;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* 4 Botões de Seleção de Perfil */
+    .profiles-four-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-box {
+      background: var(--unifor-royal-dark);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 14px;
+      padding: 1rem 1.125rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      color: #ffffff;
+    }
+
+    .profile-box:hover {
+      border-color: var(--unifor-cyan);
+    }
+
+    .profile-box.active {
+      background: var(--card-white);
+      color: var(--text-dark);
+      border: 2px solid var(--unifor-cyan);
+      box-shadow: 0 12px 26px rgba(6, 20, 75, 0.25);
+    }
+
+    .profile-box h3 {
+      font-size: 0.91rem;
+      font-weight: 800;
+      margin-bottom: 0.22rem;
+    }
+
+    .profile-box.active h3 {
+      color: var(--unifor-royal-dark);
+    }
+
+    .persona-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--unifor-cyan);
+      display: block;
+    }
+
+    .profile-box.active .persona-tag {
+      color: var(--unifor-vibrant-blue);
+    }
+
+    /* Painel Exclusivo do Perfil Clicado */
+    .profile-detail-panel {
+      display: none;
+      background: var(--card-white);
+      color: var(--text-dark);
+      border-radius: 18px;
+      padding: 1.625rem 1.75rem;
+      box-shadow: 0 14px 32px rgba(8, 25, 90, 0.25);
+    }
+
+    .profile-detail-panel.active {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* =========================================================
+       ABA 2: CONVÊNIOS & DUPLA TITULAÇÃO (IGUAL AO FRAME ABA 2.1)
+       ========================================================= */
+    .white-unifor-container {
+      background: var(--card-white);
+      color: var(--text-dark);
+      border-radius: 20px;
+      padding: 1.65rem 1.75rem;
+      box-shadow: 0 18px 40px rgba(8, 25, 90, 0.28);
+    }
+
+    .unifor-program-tabs {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+    }
+
+    .prog-tab-btn {
+      background: #f1f5f9;
+      color: #475569;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .prog-tab-btn:hover,
+    .prog-tab-btn.active {
+      background: var(--unifor-vibrant-blue);
+      color: #ffffff;
+    }
+
+    .prog-subview {
+      display: none;
+    }
+
+    .prog-subview.active {
+      display: block;
+    }
+
+    .rule-finance-callout {
+      background: var(--surface-blue-tint);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+
+    .partner-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .partner-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-slate);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .partner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge-mod {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-mod.bilateral {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .partner-country {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .partner-card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 0.35rem 0 0.25rem;
+    }
+
+    .partner-desc {
+      font-size: 0.81rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .partner-specs-box {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .btn-partner-detail {
+      width: 100%;
+      background: #e8f1fd;
+      color: #003b82;
+      border: 1px solid rgba(0, 82, 180, 0.2);
+      padding: 0.625rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.81rem;
+      cursor: pointer;
+    }
+
+    .btn-partner-detail:hover {
+      background: var(--unifor-vibrant-blue);
+      color: #ffffff;
+    }
+
+    .partner-detail-modal {
+      display: none;
+      margin-top: 1.15rem;
+      background: #f8fafc;
+      border: 2px solid var(--unifor-vibrant-blue);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .partner-detail-modal.open {
+      display: block;
+    }
+
+    /* =========================================================
+       ABA 3: CENTRAL DE GUIAS PRÁTICOS (IGUAL AOS FRAMES 3.1 A 3.4)
+       ========================================================= */
+    .guide-subtabs-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .guide-tab-trigger {
+      background: var(--unifor-royal-dark);
+      color: #ffffff;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .guide-tab-trigger span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #bae6fd;
+      margin-top: 0.2rem;
+    }
+
+    .guide-tab-trigger.active {
+      background: var(--card-white);
+      color: var(--unifor-royal-dark);
+      border: 2px solid var(--unifor-cyan);
+    }
+
+    .guide-tab-trigger.active span {
+      color: var(--unifor-vibrant-blue);
+    }
+
+    .guide-single-pane {
+      display: none;
+      background: var(--card-white);
+      color: var(--text-dark);
+      border-radius: 18px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 14px 32px rgba(8, 25, 90, 0.25);
+    }
+
+    .guide-single-pane.active {
+      display: block;
+    }
+
+    .mini-checklist {
+      list-style: none;
+      margin: 0.65rem 0 0;
+    }
+
+    .mini-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0;
+      font-size: 0.84rem;
+      color: var(--text-slate);
+    }
+
+    .mini-checklist input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--unifor-vibrant-blue);
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       ABA 4: APOIO DOCENTE (IGUAL AOS FRAMES 4.1 A 4.3 DO FIGMA)
+       ========================================================= */
+    .docente-subtabs {
+      display: flex;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .docente-tab-btn {
+      background: var(--unifor-royal-dark);
+      color: #ffffff;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      padding: 0.625rem 1.35rem;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.81rem;
+      cursor: pointer;
+    }
+
+    .docente-tab-btn.active {
+      background: var(--card-white);
+      color: var(--unifor-vibrant-blue);
+      border: 2px solid var(--unifor-cyan);
+    }
+
+    .docente-pane {
+      display: none;
+      background: var(--card-white);
+      color: var(--text-dark);
+      border-radius: 18px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 14px 32px rgba(8, 25, 90, 0.25);
+    }
+
+    .docente-pane.active {
+      display: block;
+    }
+
+    /* =========================================================
+       ABA 5: SETORES, EQUIPE OFICIAL DRI & FORMULÁRIO (FRAME ABA 5)
+       ========================================================= */
+    .team-three-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .team-card {
+      background: var(--card-white);
+      color: var(--text-dark);
+      border-radius: 16px;
+      padding: 1.3rem 1.4rem;
+      box-shadow: 0 12px 28px rgba(8, 25, 90, 0.22);
+    }
+
+    .guide-sub-pill {
+      display: inline-block;
+      background: var(--surface-blue-tint);
+      color: var(--unifor-vibrant-blue);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.22rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .team-role {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .team-contact {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--unifor-vibrant-blue);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-slate);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.58rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.83rem;
+    }
+
+    .btn-blue-solid {
+      background: var(--unifor-vibrant-blue);
+      color: #ffffff;
+      border: none;
+      padding: 0.78rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-blue-solid:hover {
+      background: #0035cc;
+    }
+
+    /* =========================================================
+       ABA 6 / TELA DE ADMINISTRAÇÃO DO PORTAL DRI (PERFIL GESTOR / GOVERNANÇA)
+       ========================================================= */
+    body.admin-mode-active .hero-wrapper {
+      min-height: 230px;
+      padding: 18px 0 24px;
+      background-image:
+        linear-gradient(180deg, rgba(8, 25, 90, 0.90) 0%, rgba(12, 36, 130, 0.95) 65%, #1539bf 100%),
+        url('images/hero-flags.png');
+    }
+
+    body.admin-mode-active .hero-center {
+      display: none;
+    }
+
+    .admin-hero-banner {
+      display: none;
+      margin: 1rem 0 1.15rem;
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      border-radius: 16px;
+      padding: 1.1rem 1.4rem;
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    body.admin-mode-active .admin-hero-banner {
+      display: flex;
+    }
+
+    .capsule-tab.admin-tab-pill {
+      background: #0c2482;
+      border: 1px solid rgba(147, 197, 253, 0.75);
+      color: #e0f2fe;
+    }
+
+    .capsule-tab.admin-tab-pill.active {
+      background: #ffffff;
+      color: #0c2482;
+      border-color: #ffffff;
+    }
+
+    .admin-screen-shell {
+      background: #f8fafc;
+      color: var(--text-dark);
+      border-radius: 20px;
+      padding: 1.85rem 2rem;
+      box-shadow: 0 18px 44px rgba(8, 25, 90, 0.34);
+    }
+
+    .admin-top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    .admin-role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    .admin-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .btn-admin-action {
+      background: #ffffff;
+      color: var(--unifor-royal-dark);
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-admin-action:hover {
+      border-color: var(--unifor-vibrant-blue);
+      background: #eff6ff;
+    }
+
+    .btn-admin-action.primary {
+      background: var(--unifor-vibrant-blue);
+      color: #ffffff;
+      border-color: var(--unifor-vibrant-blue);
+    }
+
+    .btn-admin-action.primary:hover {
+      background: #0035cc;
+    }
+
+    .admin-kpis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .admin-kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border-slate);
+      border-radius: 14px;
+      padding: 1.05rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .admin-kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .admin-kpi-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .admin-kpi-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Sub-abas operacionais da Tela de Administração */
+    .admin-subnav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .admin-subtab-btn {
+      background: #ffffff;
+      color: var(--text-slate);
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 0.78rem 1rem;
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .admin-subtab-btn span {
+      font-size: 0.69rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .admin-subtab-btn.active {
+      background: var(--unifor-royal-dark);
+      color: #ffffff;
+      border-color: var(--unifor-royal-dark);
+      box-shadow: 0 6px 16px rgba(12, 36, 130, 0.22);
+    }
+
+    .admin-subtab-btn.active span {
+      color: #bae6fd;
+    }
+
+    .admin-subpane {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border-slate);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .admin-subpane.active {
+      display: block;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .admin-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .admin-filter-pill {
+      background: #f1f5f9;
+      color: var(--text-slate);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-filter-pill.active {
+      background: var(--unifor-vibrant-blue);
+      color: #ffffff;
+      border-color: var(--unifor-vibrant-blue);
+    }
+
+    .admin-rows-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .admin-row-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-slate);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .admin-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .admin-row-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .admin-row-meta {
+      font-size: 0.75rem;
+      color: var(--text-slate);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .status-tag.published {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-tag.warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-tag.draft {
+      background: #e0f2fe;
+      color: #1e40af;
+    }
+
+    .status-tag.archived {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .admin-row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-row-act {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-dark);
+      padding: 0.38rem 0.72rem;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-row-act:hover {
+      border-color: var(--unifor-vibrant-blue);
+      color: var(--unifor-vibrant-blue);
+    }
+
+    .btn-row-act.act-green {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+
+    .btn-row-act.act-green:hover {
+      background: #15803d;
+    }
+
+    .btn-row-act.act-blue {
+      background: var(--unifor-vibrant-blue);
+      color: #ffffff;
+      border-color: var(--unifor-vibrant-blue);
+    }
+
+    .btn-row-act.act-blue:hover {
+      background: #0035cc;
+    }
+
+    .btn-row-act.act-amber {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+
+    /* Dropzone de Importação de Arquivos */
+    .upload-dropzone {
+      border: 2px dashed #93c5fd;
+      background: #eff6ff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.15rem;
+      transition: all 0.15s ease;
+    }
+
+    .upload-dropzone.dragover {
+      border-color: var(--unifor-vibrant-blue);
+      background: #dbeafe;
+    }
+
+    .upload-sim-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .admin-toast {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-toast.show {
+      display: flex;
+    }
+
+    .admin-edit-box {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 1.1rem;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 12px;
+    }
+
+    .admin-edit-box.open {
+      display: block;
+    }
+
+    /* Busca Interna no Admin + Modal Visualizador de Relatórios e Arquivos */
+    .admin-search-bar {
+      width: 100%;
+      max-width: 340px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.78rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .admin-search-bar:focus {
+      border-color: var(--unifor-vibrant-blue);
+      background: #ffffff;
+    }
+
+    .report-preview-box {
+      display: none;
+      margin-top: 1rem;
+      margin-bottom: 1.15rem;
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 10px 26px rgba(12, 36, 130, 0.10);
+    }
+
+    .report-preview-box.open {
+      display: block;
+    }
+
+    .report-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.65rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .report-preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      text-align: left;
+    }
+
+    .report-preview-table th {
+      background: #eff6ff;
+      color: var(--unifor-royal-dark);
+      font-weight: 800;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .report-preview-table td {
+      padding: 0.45rem 0.75rem;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text-slate);
+    }
+
+    .subtab-count-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.22);
+      color: inherit;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.35rem;
+    }
+
+    /* =========================================================
+       RODAPÉ COMPACTO DO PORTAL (#0044FF)
+       ========================================================= */
+    footer {
+      background-color: var(--unifor-vibrant-blue);
+      color: #ffffff;
+      padding: 1.35rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.75rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #dbeafe;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       0. TELA 00 — LOGIN UNIFOR ONLINE (1440 x 900 PX EXATO DO FIGMA)
+       ========================================================= -->
+  <section class="unifor-online-login-screen" id="unifor-login-screen" aria-label="Tela de Login Unifor Online">
+    <div class="uo-login-left" aria-hidden="true"></div>
+    <div class="uo-login-right" aria-hidden="true"></div>
+
+    <!-- Palco 1440 x 900 px com todas as coordenadas e medidas exatas da Tela 00 do Figma -->
+    <div class="uo-stage-1440x900">
+      <!-- Logo Unifor Branco (x: 81px, y: 78px, 194x55px na Tela 00 do Figma) -->
+      <div class="uo-left-top-logo">
+        <svg width="194" height="55" viewBox="0 0 194 55" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Universidade de Fortaleza">
+          <path d="M48.4721 36.4692H41.8187H41.7798C43.3617 33.6836 44.2283 30.5499 44.3021 27.348C44.3758 24.1461 43.6545 20.9758 42.2025 18.1206C42.244 18.1051 42.288 18.0973 42.3323 18.0975H48.4721C49.8556 18.0975 50.4154 16.2408 49.28 15.4495L26.951 0.628207C26.3627 0.219225 25.6631 0 24.9464 0C24.2298 0 23.5302 0.219225 22.9419 0.628207L0.608574 15.4409C-0.526775 16.2322 0.0315226 18.0888 1.41645 18.0888H7.57648C7.61617 18.089 7.65559 18.0953 7.69333 18.1075C6.23836 20.9643 5.51525 24.1369 5.58876 27.3414C5.66227 30.5459 6.53012 33.6821 8.11457 36.4692H1.41645C0.0329652 36.4692 -0.526775 38.3257 0.608574 39.1172L22.9376 53.9241C23.5259 54.333 24.2254 54.5522 24.9421 54.5522C25.6588 54.5522 26.3583 54.333 26.9466 53.9241L49.2858 39.1114C50.4212 38.32 49.8614 36.4692 48.4721 36.4692ZM30.7855 38.5997C30.7685 38.6418 30.7384 38.6775 30.6997 38.7015C30.6611 38.7256 30.6157 38.7367 30.5703 38.7334C30.5249 38.73 30.4817 38.7122 30.4471 38.6828C30.4123 38.6533 30.3879 38.6136 30.3772 38.5694C29.8001 36.1376 28.0373 33.837 25.0034 33.837C21.9696 33.837 20.2066 36.1361 19.6297 38.5694C19.619 38.6136 19.5946 38.6533 19.5598 38.6828C19.5252 38.7122 19.482 38.73 19.4366 38.7334C19.3912 38.7367 19.3458 38.7256 19.3072 38.7015C19.2685 38.6775 19.2384 38.6418 19.2214 38.5997C18.8321 37.6513 18.6825 36.6217 18.7856 35.6018C18.8889 34.5819 19.2419 33.6031 19.8132 32.7518C20.3847 31.9005 21.1571 31.2029 22.0622 30.7204C22.9674 30.238 23.9775 29.9856 25.0034 29.9856C26.0293 29.9856 27.0395 30.238 27.9447 30.7204C28.8498 31.2029 29.6222 31.9005 30.1937 32.7518C30.765 33.6031 31.118 34.5819 31.2212 35.6018C31.3244 36.6217 31.1748 37.6513 30.7855 38.5997ZM35.7352 35.9444C35.3268 36.917 34.7637 37.817 34.0675 38.6098C34.0141 38.6674 33.9425 38.7048 33.8648 38.716C33.7869 38.7273 33.7077 38.7114 33.6401 38.6713C33.5726 38.6312 33.5209 38.5691 33.4937 38.4955C33.4664 38.4218 33.4652 38.3411 33.4905 38.2666L33.5034 38.235C34.221 36.1402 34.1098 33.8507 33.1925 31.8353C32.2752 29.8199 30.6212 28.2313 28.5696 27.3951C24.2692 25.6177 19.3541 27.4758 17.3171 31.5508L17.3055 31.5768C17.2722 31.6499 17.2142 31.709 17.1417 31.7437C17.0692 31.7786 16.9868 31.7868 16.9088 31.7671C16.8309 31.7473 16.7623 31.7009 16.7151 31.6357C16.668 31.5707 16.6451 31.4911 16.6506 31.411C16.7308 30.362 16.9806 29.3328 17.3907 28.3637C19.5027 23.3503 25.3251 20.9848 30.3903 23.0779C35.4553 25.1708 37.8486 30.9325 35.7352 35.9444ZM39.5971 29.2963C39.5794 29.4153 39.52 29.5241 39.4295 29.6032C39.3389 29.6824 39.2231 29.7267 39.1027 29.7283C38.9824 29.7298 38.8654 29.6885 38.7729 29.6117C38.6802 29.535 38.618 29.4278 38.5973 29.3093C38.4555 28.4735 38.2258 27.6551 37.912 26.8674C35.438 20.6229 27.9695 17.2975 21.7013 19.7336C15.433 22.1696 12.7383 29.4246 15.2094 35.6691C15.5218 36.4582 15.9153 37.2128 16.3837 37.9207C16.4491 38.0216 16.4763 38.1425 16.4602 38.2615C16.4442 38.3805 16.386 38.49 16.2963 38.5699C16.2064 38.6498 16.0911 38.695 15.9708 38.6973C15.8506 38.6996 15.7335 38.6589 15.6408 38.5823C13.9053 37.1542 12.5206 35.3475 11.5933 33.3009C10.666 31.2545 10.2207 29.0227 10.2919 26.7773C10.3629 24.5319 10.9483 22.3327 12.0031 20.3488C13.0579 18.3649 14.554 16.6491 16.3763 15.3334C18.1986 14.0177 20.2987 13.137 22.5149 12.7592C24.7312 12.3813 27.0047 12.5165 29.1606 13.154C31.3164 13.7915 33.2972 14.9146 34.9506 16.4368C36.6041 17.9591 37.8862 19.8399 38.6984 21.9347C39.6295 24.2698 39.9392 26.8061 39.5971 29.2963Z" fill="white"/>
+          <path d="M76.8083 7.86243H73.9101V18.1776C73.9101 19.3539 73.5932 20.2625 72.9594 20.9035C72.3256 21.5445 71.4201 21.865 70.2429 21.865C69.0802 21.865 68.1824 21.5483 67.5495 20.915C66.9167 20.2817 66.5993 19.3688 66.5974 18.1762V7.86243H63.7006V18.3593C63.7006 19.6403 63.9684 20.756 64.5042 21.7064C65.0287 22.6464 65.8204 23.4099 66.7792 23.9003C67.7601 24.4135 68.9142 24.6701 70.2415 24.6701C71.588 24.6701 72.7502 24.4096 73.7283 23.8888C74.6834 23.3932 75.4738 22.6311 76.0033 21.6949C76.538 20.7531 76.8059 19.6412 76.8069 18.3593L76.8083 7.86243Z" fill="white"/>
+          <path d="M85.8622 12.8848C85.1369 12.8781 84.42 13.0411 83.769 13.3606C83.1598 13.6479 82.6453 14.103 82.286 14.6723L82.0594 13.2308H79.5016V24.4051H82.2628V18.3812C82.2628 17.4779 82.5033 16.7542 82.9841 16.2103C83.465 15.6665 84.1382 15.3949 85.0038 15.3959C85.728 15.3959 86.3017 15.6261 86.7248 16.0864C87.148 16.5467 87.3591 17.2439 87.3582 18.178V24.3994H90.1208V17.522C90.1208 16.0892 89.7621 14.9582 89.0447 14.1289C88.3271 13.2995 87.2664 12.8848 85.8622 12.8848Z" fill="white"/>
+          <path d="M93.7403 7.6591C93.5204 7.65452 93.3018 7.69429 93.0975 7.77602C92.8933 7.85775 92.7076 7.97977 92.5517 8.13479C92.3932 8.28634 92.2683 8.46922 92.1845 8.67174C92.1008 8.87426 92.0603 9.09198 92.0654 9.31108C92.0589 9.53503 92.0974 9.75808 92.1786 9.967C92.2598 10.1758 92.3822 10.3663 92.5385 10.5271C92.6947 10.6878 92.8817 10.8156 93.0882 10.903C93.2948 10.9902 93.5168 11.0352 93.7411 11.0352C93.9654 11.0352 94.1873 10.9902 94.3939 10.903C94.6005 10.8156 94.7875 10.6878 94.9437 10.5271C95.0999 10.3663 95.2223 10.1758 95.3036 9.967C95.3848 9.75808 95.4232 9.53503 95.4167 9.31108C95.4206 9.09163 95.379 8.8738 95.2942 8.67134C95.2096 8.46887 95.0837 8.28617 94.9248 8.13479C94.7693 7.9803 94.5843 7.85859 94.3808 7.77687C94.1774 7.69515 93.9596 7.65511 93.7403 7.6591Z" fill="white"/>
+          <path d="M95.144 13.225H92.3828V24.3993H95.144V13.225Z" fill="white"/>
+          <path d="M103.436 24.3993L108.101 13.225H105.241L103.203 18.3595C102.963 18.9784 102.747 19.5627 102.558 20.1124C102.401 20.5529 102.269 21.0019 102.162 21.4573C102.086 21.1565 101.962 20.7308 101.789 20.1802C101.616 19.6295 101.408 19.0227 101.166 18.3595L99.2196 13.225H96.2766L100.712 24.3993H103.436Z" fill="white"/>
+          <path d="M108.774 21.8536C109.238 22.7176 109.931 23.4376 110.778 23.9351C111.667 24.45 112.681 24.7122 113.709 24.6933C115.172 24.6933 116.382 24.3463 117.342 23.6526C118.295 22.9673 118.941 21.9358 119.142 20.7797H116.583C116.512 21.0366 116.389 21.2769 116.224 21.4864C116.059 21.6959 115.854 21.8707 115.62 22.0006C115.131 22.2889 114.506 22.4331 113.745 22.4331C112.72 22.4331 111.947 22.1241 111.426 21.5061C111.01 21.0147 110.764 20.3328 110.68 19.468L119.089 19.4477V18.6102C119.089 17.434 118.866 16.4249 118.421 15.5831C117.992 14.7563 117.336 14.0692 116.53 13.6025C115.715 13.1288 114.742 12.8914 113.61 12.8904C112.593 12.8719 111.589 13.1343 110.712 13.6486C109.871 14.1474 109.189 14.8722 108.743 15.7403C108.265 16.6921 108.028 17.7463 108.053 18.8106C108.03 19.8697 108.279 20.917 108.774 21.8536ZM112 15.5543C112.498 15.2688 113.067 15.1276 113.641 15.1463C114.471 15.1463 115.132 15.3803 115.622 15.8483C116.113 16.3164 116.357 16.9347 116.357 17.7035H110.732C110.781 17.3851 110.868 17.0735 110.99 16.7753C111.185 16.2701 111.54 15.8417 112 15.5543Z" fill="white"/>
+          <path d="M127.878 15.7346V13.1788C127.672 13.1218 127.46 13.0841 127.245 13.0664C127.049 13.0505 126.853 13.0434 126.656 13.0434C125.765 13.0434 125.041 13.2768 124.483 13.7439C124.109 14.0551 123.816 14.4504 123.626 14.8971L123.464 13.2466H120.86V24.3993H123.623V18.9693C123.623 17.8833 123.911 17.0727 124.488 16.5375C125.066 16.0022 125.858 15.7346 126.866 15.7346H127.878Z" fill="white"/>
+          <path d="M137.093 22.985C137.492 22.4117 137.699 21.726 137.682 21.0275C137.682 20.1684 137.441 19.5048 136.96 19.0369C136.48 18.5689 135.777 18.2291 134.851 18.0177L132.831 17.5435C131.87 17.3176 131.389 16.8953 131.389 16.2764C131.383 16.09 131.42 15.9048 131.499 15.7358C131.577 15.5667 131.695 15.4186 131.841 15.3034C132.144 15.0631 132.567 14.9425 133.109 14.9416C133.653 14.9416 134.075 15.0857 134.377 15.3597C134.531 15.5067 134.65 15.6849 134.729 15.8821C134.807 16.0793 134.841 16.2909 134.831 16.5027H137.456C137.462 15.8332 137.273 15.1766 136.91 14.6132C136.549 14.0499 136.03 13.6044 135.418 13.3314C134.729 13.018 133.979 12.8634 133.223 12.8788C132.439 12.8646 131.662 13.0067 130.936 13.2969C130.31 13.5477 129.765 13.9667 129.364 14.5078C128.973 15.0535 128.771 15.711 128.787 16.3817C128.787 17.2724 129.031 17.9701 129.522 18.4747C130.013 18.9792 130.763 19.3449 131.774 19.5716L133.793 20.0474C134.292 20.153 134.631 20.3111 134.812 20.5216C134.987 20.7206 135.084 20.977 135.083 21.2423C135.087 21.4343 135.043 21.6243 134.954 21.7945C134.865 21.9646 134.734 22.1095 134.574 22.2153C134.235 22.4565 133.733 22.5771 133.068 22.5771C132.449 22.5771 131.969 22.433 131.625 22.1447C131.455 22.0051 131.318 21.829 131.224 21.6295C131.129 21.43 131.081 21.212 131.083 20.9915H128.444C128.429 21.5013 128.532 22.0077 128.747 22.4707C128.961 22.9337 129.279 23.3408 129.678 23.6597C130.502 24.3381 131.608 24.6778 132.996 24.6787C133.835 24.6956 134.668 24.5451 135.448 24.2363C136.104 23.9832 136.674 23.5493 137.093 22.985Z" fill="white"/>
+          <path d="M140.692 10.9851C140.913 10.9868 141.131 10.9447 141.335 10.8612C141.54 10.7778 141.725 10.6545 141.88 10.4987C142.036 10.343 142.16 10.1578 142.243 9.95398C142.327 9.75017 142.369 9.53183 142.367 9.31148C142.372 9.09254 142.331 8.87498 142.248 8.67253C142.164 8.47009 142.038 8.28715 141.881 8.13528C141.561 7.83002 141.135 7.65973 140.692 7.65973C140.25 7.65973 139.824 7.83002 139.503 8.13528C139.345 8.28703 139.22 8.4699 139.136 8.67235C139.053 8.87481 139.012 9.09243 139.016 9.31148C139.015 9.53183 139.057 9.75017 139.141 9.95388C139.224 10.1576 139.348 10.3427 139.503 10.4984C139.66 10.6541 139.845 10.7773 140.049 10.8608C140.254 10.9444 140.472 10.9866 140.692 10.9851Z" fill="white"/>
+          <path d="M142.094 13.225H139.333V24.3993H142.094V13.225Z" fill="white"/>
+          <path d="M155.632 7.56839H152.891V14.649C152.53 14.0804 152.011 13.6295 151.397 13.3517C150.724 13.0368 149.989 12.8781 149.246 12.8874C148.129 12.8874 147.163 13.144 146.349 13.6572C145.533 14.1665 144.881 14.901 144.473 15.7718C144.028 16.7393 143.808 17.7949 143.828 18.8595C143.805 19.9132 144.025 20.9581 144.473 21.9125C144.871 22.7521 145.499 23.4618 146.284 23.9594C147.061 24.4496 147.993 24.6951 149.079 24.6961C149.879 24.7069 150.668 24.5202 151.378 24.1526C152.035 23.8266 152.574 23.3034 152.918 22.6564L153.101 24.3991H155.634L155.632 7.56839ZM152.475 20.5417C152.231 21.0384 151.85 21.4547 151.376 21.741C150.867 22.0303 150.287 22.175 149.701 22.159C149.121 22.1726 148.548 22.0227 148.05 21.7266C147.582 21.4403 147.207 21.0234 146.973 20.5273C146.727 19.9716 146.599 19.3706 146.599 18.763C146.599 18.1552 146.727 17.5542 146.973 16.9985C147.209 16.501 147.583 16.0814 148.05 15.7891C148.546 15.4867 149.119 15.3335 149.701 15.3481C150.272 15.3267 150.837 15.4698 151.329 15.7605C151.821 16.0511 152.218 16.4769 152.475 16.987C152.749 17.538 152.885 18.1475 152.871 18.763C152.882 19.3789 152.746 19.9888 152.475 20.5417Z" fill="white"/>
+          <path d="M163.725 24.15C164.412 23.7888 164.876 23.3212 165.117 22.7474L165.323 24.3994H167.744V17.613C167.744 16.5722 167.548 15.7011 167.155 14.9995C166.776 14.3096 166.191 13.7554 165.481 13.414C164.755 13.0593 163.889 12.882 162.884 12.882C161.98 12.8641 161.082 13.0335 160.247 13.3793C159.54 13.6678 158.928 14.15 158.481 14.7704C158.057 15.3935 157.84 16.1334 157.858 16.8864H160.213C160.201 16.6218 160.254 16.3583 160.369 16.1194C160.483 15.8805 160.655 15.6736 160.869 15.517C161.307 15.1932 161.932 15.0313 162.745 15.0313C163.161 15.0225 163.577 15.0955 163.966 15.246C164.301 15.3784 164.583 15.6169 164.77 15.925C164.977 16.3015 165.077 16.7279 165.058 17.1575V17.4053L161.708 17.6778C160.38 17.7825 159.358 18.1405 158.641 18.7517C157.925 19.3629 157.566 20.1798 157.565 21.2022C157.565 22.243 157.908 23.0839 158.595 23.7249C159.282 24.3658 160.214 24.6863 161.391 24.6863C162.202 24.7014 163.003 24.5172 163.725 24.15ZM160.364 21.0956C160.36 20.8824 160.407 20.6714 160.501 20.4804C160.596 20.2894 160.735 20.1242 160.908 19.9986C161.269 19.7199 161.88 19.5431 162.742 19.4682L165.072 19.2865V19.8746C165.072 20.7337 164.82 21.4065 164.314 21.8927C163.808 22.379 163.125 22.6192 162.265 22.6134C161.662 22.6134 161.194 22.4851 160.862 22.2285C160.53 21.9705 160.364 21.5944 160.364 21.0956Z" fill="white"/>
+          <path d="M178.407 14.649C178.045 14.0804 177.526 13.6295 176.913 13.3517C176.239 13.0368 175.504 12.8781 174.761 12.8874C173.644 12.8874 172.679 13.144 171.865 13.6572C171.051 14.1676 170.402 14.9019 169.997 15.7718C169.551 16.7393 169.331 17.7949 169.352 18.8595C169.328 19.9132 169.549 20.9581 169.997 21.9125C170.394 22.7521 171.022 23.4618 171.807 23.9594C172.584 24.4496 173.516 24.6951 174.603 24.6961C175.402 24.7069 176.191 24.5202 176.901 24.1526C177.553 23.8251 178.086 23.3033 178.429 22.6592L178.61 24.402H181.145V7.56839H178.404L178.407 14.649ZM177.987 20.5417C177.744 21.0384 177.363 21.4547 176.89 21.741C176.38 22.0303 175.801 22.175 175.214 22.159C174.634 22.1724 174.061 22.0225 173.561 21.7266C173.094 21.4398 172.72 21.0231 172.487 20.5273C172.24 19.9716 172.113 19.3706 172.113 18.763C172.113 18.1552 172.24 17.5542 172.487 16.9985C172.722 16.5015 173.096 16.0821 173.561 15.7891C174.059 15.4872 174.632 15.3341 175.214 15.3481C175.785 15.3267 176.35 15.4698 176.841 15.7605C177.333 16.0511 177.731 16.4769 177.987 16.987C178.262 17.538 178.398 18.1475 178.384 18.763C152.882 19.3789 152.746 19.9888 152.475 20.5417Z" fill="white"/>
+          <path d="M191.445 20.7797C191.374 21.0369 191.253 21.2773 191.087 21.4869C190.922 21.6965 190.717 21.8712 190.484 22.0006C189.993 22.2889 189.371 22.4331 188.617 22.4331C187.589 22.4331 186.816 22.1241 186.295 21.5062C185.881 21.0147 185.634 20.3328 185.549 19.468L193.959 19.4477V18.6102C193.959 17.434 193.736 16.4249 193.291 15.5831C192.863 14.7561 192.207 14.0689 191.401 13.6025C190.585 13.1288 189.612 12.8914 188.48 12.8904C187.463 12.8717 186.46 13.1341 185.583 13.6487C184.743 14.1475 184.061 14.8723 183.613 15.7403C183.13 16.6925 182.889 17.749 182.911 18.8163C182.889 19.8755 183.137 20.9228 183.632 21.8594C184.098 22.7228 184.791 23.4426 185.636 23.9408C186.525 24.4555 187.539 24.7177 188.568 24.6991C190.031 24.6991 191.243 24.3521 192.201 23.6584C193.155 22.973 193.801 21.9415 194 20.7854L191.445 20.7797ZM186.862 15.5543C187.361 15.2688 187.929 15.1276 188.502 15.1463C189.333 15.1463 189.993 15.3804 190.484 15.8483C190.973 16.3164 191.219 16.9348 191.219 17.7035H185.593C185.642 17.3853 185.728 17.0738 185.849 16.7753C186.046 16.2696 186.401 15.8411 186.862 15.5543Z" fill="white"/>
+          <path d="M71.8053 34.8355C71.4436 34.2673 70.9243 33.8166 70.3106 33.5382C69.6377 33.224 68.9025 33.0654 68.1597 33.0741C67.0432 33.0741 66.0776 33.3307 65.2629 33.8438C64.4496 34.3546 63.801 35.0888 63.3947 35.9585C62.952 36.9251 62.7331 37.979 62.7542 39.0419C62.7306 40.0937 62.9497 41.1369 63.3947 42.0905C63.7924 42.9321 64.4207 43.6438 65.2066 44.1432C65.9837 44.6333 66.9157 44.8783 68.0025 44.8783C68.8016 44.8891 69.591 44.7024 70.3006 44.3349C70.9521 44.0076 71.4859 43.4864 71.8283 42.843L72.0101 44.5843H74.5448V27.755H71.8039L71.8053 34.8355ZM71.3854 40.7269C71.1429 41.2241 70.7616 41.6406 70.2876 41.9262C69.7782 42.2163 69.1988 42.3608 68.6127 42.3443C68.0324 42.3577 67.46 42.2079 66.9609 41.9118C66.4925 41.6258 66.1183 41.2088 65.8847 40.7124C65.6383 40.1571 65.511 39.5564 65.511 38.9488C65.511 38.3414 65.6383 37.7405 65.8847 37.1852C66.1203 36.6871 66.4937 36.2669 66.9609 35.9743C67.4577 35.6719 68.0311 35.5188 68.6127 35.5332C69.1838 35.5117 69.7489 35.6549 70.2406 35.9458C70.7323 36.2367 71.1298 36.663 71.3854 37.1737C71.6603 37.7245 71.7965 38.3342 71.7821 38.9495C71.7933 39.5651 71.6573 40.1744 71.3854 40.7269Z" fill="white"/>
+          <path d="M84.3344 42.1869C83.8438 42.4752 83.2216 42.6193 82.4676 42.6193C81.4404 42.6193 80.6667 42.3099 80.1464 41.6911C79.7324 41.1995 79.4857 40.5176 79.4005 39.6528L87.8097 39.6326V38.7966C87.8097 37.6203 87.5871 36.6113 87.1418 35.7695C86.717 34.9412 86.0637 34.2518 85.259 33.7831C84.4435 33.3025 83.4703 33.0624 82.3392 33.0624C81.3217 33.0443 80.3191 33.3067 79.441 33.8205C78.5993 34.3218 77.9159 35.0496 77.4689 35.9208C76.9855 36.873 76.7442 37.9294 76.7664 38.9969C76.7442 40.056 76.9924 41.1032 77.4877 42.0399C77.9524 42.9025 78.6443 43.6218 79.4886 44.1199C80.378 44.6356 81.3918 44.8978 82.42 44.8781C83.8847 44.8781 85.0961 44.5313 86.054 43.8374C87.0083 43.1528 87.6554 42.1211 87.8558 40.9645H85.2966C85.2251 41.2217 85.1032 41.4622 84.938 41.672C84.7729 41.8819 84.5677 42.0568 84.3344 42.1869ZM80.7119 35.7391C81.211 35.4544 81.7792 35.3137 82.3536 35.3327C83.1836 35.3327 83.8438 35.5661 84.3344 36.0333C84.8249 36.5017 85.0702 37.1187 85.0702 37.8885H79.4438C79.4935 37.5706 79.5796 37.2596 79.7006 36.9615C79.8966 36.4555 80.2515 36.0267 80.7119 35.7391Z" fill="white"/>
+          <path d="M99.9436 28.0491H99.7171V44.5843H102.614V37.8209H108.773V35.219H102.614V30.7172H109.949V28.0491H102.614H99.9436Z" fill="white"/>
+          <path d="M119.695 33.8395C118.741 33.3488 117.684 33.0928 116.611 33.0928C115.537 33.0928 114.481 33.3488 113.526 33.8395C112.639 34.3194 111.903 35.0359 111.398 35.9095C110.893 36.8525 110.63 37.9054 110.63 38.9747C110.63 40.0442 110.893 41.097 111.398 42.0401C111.903 42.9128 112.639 43.6288 113.526 44.1086C114.481 44.5993 115.537 44.8553 116.611 44.8553C117.684 44.8553 118.741 44.5993 119.695 44.1086C120.577 43.6263 121.31 42.9107 121.813 42.0401C122.318 41.097 122.581 40.0442 122.581 38.9747C122.581 37.9054 122.318 36.8525 121.813 35.9095C121.31 35.038 120.578 34.3218 119.695 33.8395ZM119.406 40.7586C119.149 41.2566 118.756 41.6722 118.273 41.9579C117.766 42.2525 117.187 42.4022 116.599 42.3903C116.015 42.4029 115.439 42.2531 114.935 41.9579C114.457 41.6677 114.065 41.2533 113.803 40.7586C113.528 40.2011 113.385 39.5878 113.385 38.9661C113.385 38.3445 113.528 37.7311 113.803 37.1736C114.068 36.6837 114.459 36.2735 114.935 35.9859C115.439 35.6906 116.015 35.5409 116.599 35.5534C117.187 35.5416 117.766 35.6912 118.273 35.9859C118.754 36.269 119.147 36.6804 119.406 37.1736C119.675 37.733 119.815 38.3456 119.815 38.9661C119.815 39.5866 119.675 40.1992 119.406 40.7586Z" fill="white"/>
+          <path d="M130.573 33.2283C129.681 33.2283 128.957 33.4624 128.399 33.9303C128.026 34.2403 127.731 34.6358 127.543 35.0835L127.384 33.433H124.778V44.5844H127.54V39.1557C127.54 38.0688 127.828 37.2583 128.405 36.7239C128.982 36.1896 129.775 35.922 130.783 35.921H131.801V33.3638C131.593 33.308 131.381 33.2704 131.166 33.2515C130.964 33.237 130.769 33.2283 130.573 33.2283Z" fill="white"/>
+          <path d="M137.93 29.9258H135.169V33.4098H133.017V35.7162H135.169V44.5842H137.93V35.7162H140.08V33.4098H137.93V29.9258Z" fill="white"/>
+          <path d="M148.735 33.6015C147.918 33.2283 147.028 33.0463 146.131 33.0696C145.226 33.0522 144.329 33.2219 143.494 33.5684C142.786 33.8563 142.174 34.3386 141.728 34.9593C141.304 35.5819 141.086 36.3213 141.105 37.074H143.46C143.448 36.8096 143.501 36.5463 143.615 36.3076C143.73 36.0689 143.901 35.8622 144.116 35.7061C144.554 35.3822 145.179 35.2197 145.99 35.2188C146.408 35.2101 146.824 35.283 147.212 35.4336C147.547 35.567 147.829 35.8052 148.017 36.1125C148.224 36.4892 148.323 36.9156 148.305 37.345V37.5944L144.955 37.8653C143.626 37.972 142.603 38.3305 141.888 38.9407C141.173 39.5509 140.813 40.3678 140.811 41.3912C140.811 42.432 141.155 43.2728 141.842 43.9138C142.528 44.5548 143.461 44.8753 144.637 44.8753C145.452 44.8895 146.256 44.7028 146.981 44.3319C147.667 43.9705 148.131 43.503 148.372 42.9293L148.578 44.5813H150.999V37.7976C150.999 36.7569 150.804 35.8863 150.411 35.1857C150.031 34.4959 149.445 33.942 148.735 33.6015ZM148.326 40.0593C148.326 40.9242 148.074 41.5969 147.568 42.0774C147.062 42.5578 146.379 42.7981 145.519 42.7981C144.916 42.7981 144.447 42.6713 144.116 42.4132C143.784 42.1552 143.618 41.7804 143.618 41.2831C143.613 41.07 143.66 40.8589 143.755 40.6679C143.849 40.4768 143.989 40.3115 144.162 40.1861C144.523 39.9065 145.134 39.7292 145.995 39.6542L148.326 39.4726V40.0593Z" fill="white"/>
+          <path d="M156.04 27.755H153.301V44.5843H156.04V27.755Z" fill="white"/>
+          <path d="M166.306 42.1871C165.815 42.4755 165.193 42.6196 164.439 42.6196C163.413 42.6196 162.638 42.3101 162.119 41.6913C161.704 41.1997 161.458 40.5179 161.372 39.653L169.781 39.6329V38.7968C169.781 37.6205 169.559 36.6115 169.113 35.7697C168.686 34.9431 168.03 34.2562 167.224 33.7905C166.408 33.3101 165.435 33.0698 164.304 33.0698C163.286 33.0519 162.284 33.3142 161.405 33.8281C160.566 34.3277 159.884 35.053 159.436 35.921C158.953 36.8733 158.711 37.9297 158.734 38.9972C158.711 40.0562 158.96 41.1035 159.455 42.0401C159.921 42.9031 160.613 43.6225 161.459 44.1201C162.348 44.6358 163.363 44.898 164.39 44.8784C165.855 44.8784 167.066 44.5315 168.025 43.8377C168.977 43.1525 169.623 42.1209 169.824 40.9647H167.266C167.194 41.2217 167.073 41.4621 166.908 41.6719C166.744 41.8817 166.539 42.0568 166.306 42.1871ZM162.683 35.7394C163.183 35.4547 163.751 35.3139 164.325 35.3329C165.155 35.3329 165.815 35.5665 166.306 36.0335C166.797 36.502 167.042 37.119 167.042 37.8887H161.415C161.466 37.5709 161.552 37.2599 161.673 36.9618C161.868 36.4558 162.224 36.027 162.683 35.7394Z" fill="white"/>
+          <path d="M171.638 35.7161H177.207L171.638 42.3223V44.5841H180.647V42.2762H175.011L180.647 35.6945V33.4097H171.638V35.7161Z" fill="white"/>
+          <path d="M190.359 33.6017C189.545 33.2293 188.657 33.0474 187.762 33.0698C186.858 33.0524 185.96 33.2223 185.123 33.5685C184.416 33.8574 183.804 34.3394 183.358 34.9596C182.935 35.5825 182.718 36.3218 182.737 37.0742H185.089C185.077 36.8098 185.13 36.5464 185.244 36.3076C185.36 36.0689 185.531 35.8623 185.745 35.7063C186.178 35.382 186.81 35.219 187.621 35.219C188.039 35.2101 188.454 35.2831 188.844 35.4338C189.179 35.5676 189.46 35.8057 189.647 36.1128C189.855 36.4895 189.955 36.9157 189.937 37.3452V37.5946L186.587 37.8656C185.257 37.9723 184.235 38.3307 183.518 38.9409C182.802 39.5511 182.443 40.368 182.443 41.3915C182.443 42.4322 182.787 43.273 183.474 43.914C184.16 44.555 185.092 44.8755 186.269 44.8755C187.083 44.8896 187.888 44.7029 188.612 44.3321C189.299 43.9707 189.762 43.5032 190.004 42.9295L190.207 44.5815H192.63V37.7978C192.63 36.7571 192.434 35.8864 192.041 35.1859C191.659 34.4953 191.072 33.9413 190.359 33.6017ZM189.952 40.0595C189.952 40.9244 189.699 41.5971 189.194 42.0776C188.688 42.5581 188.005 42.7984 187.144 42.7984C186.54 42.7984 186.073 42.6715 185.741 42.4135C185.41 42.1554 185.243 41.7806 185.243 41.2833C185.238 41.0703 185.286 40.8593 185.38 40.6682C185.474 40.4772 185.613 40.3118 185.786 40.1863C186.148 39.9067 186.759 39.7294 187.619 39.6545L189.952 39.4728V40.0595Z" fill="white"/>
+        </svg>
+      </div>
+
+      <!-- Rodapé Esquerdo (x: 76px, y: 760px na Tela 00 do Figma) -->
+      <div class="uo-left-bottom-footer">
+        <div class="uo-social-row" aria-hidden="true">
+          <span>f</span>
+          <span>◎</span>
+          <span>▶</span>
+          <span>♪</span>
+          <span>X</span>
+          <span>in</span>
+          <span>••</span>
+        </div>
+        <div class="uo-feq-text">
+          Fundação Edson Queiroz | Universidade de Fortaleza
+        </div>
+      </div>
+
+      <!-- Card Branco — Acesse sua conta Unifor (x: 648px, y: 72px, 694x756px na Tela 00) -->
+      <div class="uo-login-card-wrapper">
+        <div class="uo-login-card">
+          <div class="uo-brand-header">
+            <svg width="53" height="58" viewBox="0 0 51 55" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M48.4721 36.4692H41.8187H41.7798C43.3617 33.6836 44.2283 30.5499 44.3021 27.348C44.3758 24.1461 43.6545 20.9758 42.2025 18.1206C42.244 18.1051 42.288 18.0973 42.3323 18.0975H48.4721C49.8556 18.0975 50.4154 16.2408 49.28 15.4495L26.951 0.628207C26.3627 0.219225 25.6631 0 24.9464 0C24.2298 0 23.5302 0.219225 22.9419 0.628207L0.608574 15.4409C-0.526775 16.2322 0.0315226 18.0888 1.41645 18.0888H7.57648C7.61617 18.089 7.65559 18.0953 7.69333 18.1075C6.23836 20.9643 5.51525 24.1369 5.58876 27.3414C5.66227 30.5459 6.53012 33.6821 8.11457 36.4692H1.41645C0.0329652 36.4692 -0.526775 38.3257 0.608574 39.1172L22.9376 53.9241C23.5259 54.333 24.2254 54.5522 24.9421 54.5522C25.6588 54.5522 26.3583 54.333 26.9466 53.9241L49.2858 39.1114C50.4212 38.32 49.8614 36.4692 48.4721 36.4692ZM30.7855 38.5997C30.7685 38.6418 30.7384 38.6775 30.6997 38.7015C30.6611 38.7256 30.6157 38.7367 30.5703 38.7334C30.5249 38.73 30.4817 38.7122 30.4471 38.6828C30.4123 38.6533 30.3879 38.6136 30.3772 38.5694C29.8001 36.1376 28.0373 33.837 25.0034 33.837C21.9696 33.837 20.2066 36.1361 19.6297 38.5694C19.619 38.6136 19.5946 38.6533 19.5598 38.6828C19.5252 38.7122 19.482 38.73 19.4366 38.7334C19.3912 38.7367 19.3458 38.7256 19.3072 38.7015C19.2685 38.6775 19.2384 38.6418 19.2214 38.5997C18.8321 37.6513 18.6825 36.6217 18.7856 35.6018C18.8889 34.5819 19.2419 33.6031 19.8132 32.7518C20.3847 31.9005 21.1571 31.2029 22.0622 30.7204C22.9674 30.238 23.9775 29.9856 25.0034 29.9856C26.0293 29.9856 27.0395 30.238 27.9447 30.7204C28.8498 31.2029 29.6222 31.9005 30.1937 32.7518C30.765 33.6031 31.118 34.5819 31.2212 35.6018C31.3244 36.6217 31.1748 37.6513 30.7855 38.5997ZM35.7352 35.9444C35.3268 36.917 34.7637 37.817 34.0675 38.6098C34.0141 38.6674 33.9425 38.7048 33.8648 38.716C33.7869 38.7273 33.7077 38.7114 33.6401 38.6713C33.5726 38.6312 33.5209 38.5691 33.4937 38.4955C33.4664 38.4218 33.4652 38.3411 33.4905 38.2666L33.5034 38.235C34.221 36.1402 34.1098 33.8507 33.1925 31.8353C32.2752 29.8199 30.6212 28.2313 28.5696 27.3951C24.2692 25.6177 19.3541 27.4758 17.3171 31.5508L17.3055 31.5768C17.2722 31.6499 17.2142 31.709 17.1417 31.7437C17.0692 31.7786 16.9868 31.7868 16.9088 31.7671C16.8309 31.7473 16.7623 31.7009 16.7151 31.6357C16.668 31.5707 16.6451 31.4911 16.6506 31.411C16.7308 30.362 16.9806 29.3328 17.3907 28.3637C19.5027 23.3503 25.3251 20.9848 30.3903 23.0779C35.4553 25.1708 37.8486 30.9325 35.7352 35.9444ZM39.5971 29.2963C39.5794 29.4153 39.52 29.5241 39.4295 29.6032C39.3389 29.6824 39.2231 29.7267 39.1027 29.7283C38.9824 29.7298 38.8654 29.6885 38.7729 29.6117C38.6802 29.535 38.618 29.4278 38.5973 29.3093C38.4555 28.4735 38.2258 27.6551 37.912 26.8674C35.438 20.6229 27.9695 17.2975 21.7013 19.7336C15.433 22.1696 12.7383 29.4246 15.2094 35.6691C15.5218 36.4582 15.9153 37.2128 16.3837 37.9207C16.4491 38.0216 16.4763 38.1425 16.4602 38.2615C16.4442 38.3805 16.386 38.49 16.2963 38.5699C16.2064 38.6498 16.0911 38.695 15.9708 38.6973C15.8506 38.6996 15.7335 38.6589 15.6408 38.5823C13.9053 37.1542 12.5206 35.3475 11.5933 33.3009C10.666 31.2545 10.2207 29.0227 10.2919 26.7773C10.3629 24.5319 10.9483 22.3327 12.0031 20.3488C13.0579 18.3649 14.554 16.6491 16.3763 15.3334C18.1986 14.0177 20.2987 13.137 22.5149 12.7592C24.7312 12.3813 27.0047 12.5165 29.1606 13.154C31.3164 13.7915 33.2972 14.9146 34.9506 16.4368C36.6041 17.9591 37.8862 19.8399 38.6984 21.9347C39.6295 24.2698 39.9392 26.8061 39.5971 29.2963Z" fill="#004CF5"/>
+            </svg>
+            <div class="uo-brand-text">
+              Universidade<br />de Fortaleza
+            </div>
+          </div>
+
+          <h2>Acesse sua conta Unifor</h2>
+          <p class="uo-login-subtitle">
+            Entre e utilize nossos serviços digitais e de internacionalização em um só lugar
+          </p>
+
+          <form onsubmit="handleUniforOnlineLogin(event)">
+            <div class="uo-form-fields">
+              <div class="uo-field-group">
+                <label for="uo-matricula">Matrícula</label>
+                <div class="uo-input-box">
+                  <input
+                    type="text"
+                    id="uo-matricula"
+                    placeholder="Número da matrícula ou login DRI"
+                    autocomplete="username"
+                  />
+                </div>
+              </div>
+
+              <div class="uo-field-group" style="gap: 10px;">
+                <label for="uo-senha">Senha</label>
+                <div class="uo-input-box uo-senha-box">
+                  <input
+                    type="password"
+                    id="uo-senha"
+                    maxlength="12"
+                    placeholder="Senha"
+                    autocomplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    class="uo-eye-btn"
+                    onclick="togglePasswordVisibility()"
+                    aria-label="Mostrar ou ocultar senha"
+                    title="Mostrar / ocultar senha"
+                  >
+                    ◉
+                  </button>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="uo-helper-text">Use os 8 números da sua senha.</span>
+                  <a href="#" class="uo-forgot-link" style="font-size:16px;" onclick="alert('Recuperação de senha institucional via Unifor Online (sso.unifor.br).'); return false;">
+                    Esqueci minha senha
+                  </a>
+                </div>
+              </div>
+
+              <!-- Preenchimento Rápido de Credenciais (Login Fake de Governança DRI e Aluno) -->
+              <div class="uo-demo-credentials-box">
+                <div class="uo-demo-title">
+                  <span>Credenciais de Demonstração (1 clique para preencher):</span>
+                </div>
+                <div class="uo-demo-btns">
+                  <button type="button" class="uo-demo-chip" onclick="fillDemoLogin('student')">
+                    <strong>Comunidade / Aluno</strong>
+                    <small>Matrícula: 2410492 · Senha: 12345678</small>
+                  </button>
+                  <button type="button" class="uo-demo-chip admin-chip" onclick="fillDemoLogin('admin')">
+                    <strong style="color:#004cf5;">Governança DRI (Admin)</strong>
+                    <small>Login: admin.dri · Senha: 12345678</small>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="uo-submit-btn">Acessar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. BARRA SUPERIOR DE ACESSIBILIDADE WCAG + STATUS DE SESSÃO -->
+  <div class="top-access-bar" role="region" aria-label="Acessibilidade e Sessão">
+    <div class="container top-access-inner">
+      <div class="access-group">
+        <strong>Acessibilidade (WCAG 2.1 AA):</strong>
+        <button class="access-btn" onclick="changeFontSize(-0.08)">A-</button>
+        <button class="access-btn" onclick="changeFontSize(0)">A</button>
+        <button class="access-btn" onclick="changeFontSize(0.12)">A+</button>
+        <button class="access-btn" id="btn-contrast" onclick="toggleContrast()">◐ Alto Contraste</button>
+      </div>
+      <div class="access-group" style="gap:0.65rem;">
+        <span id="session-user-indicator" style="font-size:0.75rem; font-weight:700; color:#e0f2fe;">
+          Sessão: Comunidade Acadêmica (2410492)
+        </span>
+        <button class="btn-admin-toggle" onclick="logoutToLogin()">
+          Sair
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HERO BANNER COM FOTO DAS BANDEIRAS & PÍLULA TRANSLÚCIDA DA DRI (IDÊNTICO À TELA 03 DO FIGMA) -->
+  <header class="hero-wrapper">
+    <div class="container hero-inner-flex">
+      <div class="portal-brand-bar">
+        <a href="#" class="brand-link" onclick="showUniforLoginScreen(true); return false;" title="Clique para voltar à Tela de Login Unifor Online">
+          <!-- Emblema Oficial Unifor Branco (#84:112 da Tela 03 do Figma) -->
+          <svg width="38" height="42" viewBox="0 0 51 55" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M48.4721 36.4692H41.8187H41.7798C43.3617 33.6836 44.2283 30.5499 44.3021 27.348C44.3758 24.1461 43.6545 20.9758 42.2025 18.1206C42.244 18.1051 42.288 18.0973 42.3323 18.0975H48.4721C49.8556 18.0975 50.4154 16.2408 49.28 15.4495L26.951 0.628207C26.3627 0.219225 25.6631 0 24.9464 0C24.2298 0 23.5302 0.219225 22.9419 0.628207L0.608574 15.4409C-0.526775 16.2322 0.0315226 18.0888 1.41645 18.0888H7.57648C7.61617 18.089 7.65559 18.0953 7.69333 18.1075C6.23836 20.9643 5.51525 24.1369 5.58876 27.3414C5.66227 30.5459 6.53012 33.6821 8.11457 36.4692H1.41645C0.0329652 36.4692 -0.526775 38.3257 0.608574 39.1172L22.9376 53.9241C23.5259 54.333 24.2254 54.5522 24.9421 54.5522C25.6588 54.5522 26.3583 54.333 26.9466 53.9241L49.2858 39.1114C50.4212 38.32 49.8614 36.4692 48.4721 36.4692ZM30.7855 38.5997C30.7685 38.6418 30.7384 38.6775 30.6997 38.7015C30.6611 38.7256 30.6157 38.7367 30.5703 38.7334C30.5249 38.73 30.4817 38.7122 30.4471 38.6828C30.4123 38.6533 30.3879 38.6136 30.3772 38.5694C29.8001 36.1376 28.0373 33.837 25.0034 33.837C21.9696 33.837 20.2066 36.1361 19.6297 38.5694C19.619 38.6136 19.5946 38.6533 19.5598 38.6828C19.5252 38.7122 19.482 38.73 19.4366 38.7334C19.3912 38.7367 19.3458 38.7256 19.3072 38.7015C19.2685 38.6775 19.2384 38.6418 19.2214 38.5997C18.8321 37.6513 18.6825 36.6217 18.7856 35.6018C18.8889 34.5819 19.2419 33.6031 19.8132 32.7518C20.3847 31.9005 21.1571 31.2029 22.0622 30.7204C22.9674 30.238 23.9775 29.9856 25.0034 29.9856C26.0293 29.9856 27.0395 30.238 27.9447 30.7204C28.8498 31.2029 29.6222 31.9005 30.1937 32.7518C30.765 33.6031 31.118 34.5819 31.2212 35.6018C31.3244 36.6217 31.1748 37.6513 30.7855 38.5997ZM35.7352 35.9444C35.3268 36.917 34.7637 37.817 34.0675 38.6098C34.0141 38.6674 33.9425 38.7048 33.8648 38.716C33.7869 38.7273 33.7077 38.7114 33.6401 38.6713C33.5726 38.6312 33.5209 38.5691 33.4937 38.4955C33.4664 38.4218 33.4652 38.3411 33.4905 38.2666L33.5034 38.235C34.221 36.1402 34.1098 33.8507 33.1925 31.8353C32.2752 29.8199 30.6212 28.2313 28.5696 27.3951C24.2692 25.6177 19.3541 27.4758 17.3171 31.5508L17.3055 31.5768C17.2722 31.6499 17.2142 31.709 17.1417 31.7437C17.0692 31.7786 16.9868 31.7868 16.9088 31.7671C16.8309 31.7473 16.7623 31.7009 16.7151 31.6357C16.668 31.5707 16.6451 31.4911 16.6506 31.411C16.7308 30.362 16.9806 29.3328 17.3907 28.3637C19.5027 23.3503 25.3251 20.9848 30.3903 23.0779C35.4553 25.1708 37.8486 30.9325 35.7352 35.9444ZM39.5971 29.2963C39.5794 29.4153 39.52 29.5241 39.4295 29.6032C39.3389 29.6824 39.2231 29.7267 39.1027 29.7283C38.9824 29.7298 38.8654 29.6885 38.7729 29.6117C38.6802 29.535 38.618 29.4278 38.5973 29.3093C38.4555 28.4735 38.2258 27.6551 37.912 26.8674C35.438 20.6229 27.9695 17.2975 21.7013 19.7336C15.433 22.1696 12.7383 29.4246 15.2094 35.6691C15.5218 36.4582 15.9153 37.2128 16.3837 37.9207C16.4491 38.0216 16.4763 38.1425 16.4602 38.2615C16.4442 38.3805 16.386 38.49 16.2963 38.5699C16.2064 38.6498 16.0911 38.695 15.9708 38.6973C15.8506 38.6996 15.7335 38.6589 15.6408 38.5823C13.9053 37.1542 12.5206 35.3475 11.5933 33.3009C10.666 31.2545 10.2207 29.0227 10.2919 26.7773C10.3629 24.5319 10.9483 22.3327 12.0031 20.3488C13.0579 18.3649 14.554 16.6491 16.3763 15.3334C18.1986 14.0177 20.2987 13.137 22.5149 12.7592C24.7312 12.3813 27.0047 12.5165 29.1606 13.154C31.3164 13.7915 33.2972 14.9146 34.9506 16.4368C36.6041 17.9591 37.8862 19.8399 38.6984 21.9347C39.6295 24.2698 39.9392 26.8061 39.5971 29.2963Z" fill="#FFFFFF"/>
+          </svg>
+          <div class="brand-titles">
+            <span class="brand-main" id="brand-title">DRI · Portal de Internacionalização</span>
+            <span class="brand-sub">Diretoria de Relações Internacionais — Universidade de Fortaleza</span>
+          </div>
+        </a>
+        <span class="governance-badge-top" id="top-governance-stamp">Governança DRI (RN-02) · Revisado em 26/11/2026</span>
+      </div>
+
+      <!-- Banner Executivo exibido quando a Tela de Administração do Portal está ativa -->
+      <div class="admin-hero-banner">
+        <div>
+          <div style="font-size:0.72rem; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:0.05em;">
+            AMBIENTE ADMINISTRATIVO · GOVERNANÇA EDITORIAL E MULTILÍNGUE DRI (CDU-02)
+          </div>
+          <div style="font-size:1.25rem; font-weight:800; color:#ffffff; margin-top:0.15rem;">
+            Tela de Administração do Portal DRI — Perfil Gestor Autenticado
+          </div>
+          <div style="font-size:0.8rem; color:#bae6fd; margin-top:0.15rem;">
+            Administrador: <strong>Prof. Marcelo Ponte</strong> (Supervisor DRI · Login: <code>admin.dri</code>) · Permissões: Publicação, Importação de Arquivos, Paridade PT/EN e Chamados
+          </div>
+        </div>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button type="button" class="access-btn" style="padding:0.45rem 0.9rem; font-size:0.76rem;" onclick="openAppView('view-inicio', document.getElementById('tab-btn-inicio'))">
+            Visualizar Portal Público
+          </button>
+          <button type="button" class="access-btn" style="padding:0.45rem 0.9rem; font-size:0.76rem; background:#ffffff; color:#0c2482;" onclick="openAdminSubPane('adm-pane-upload', document.getElementById('adm-btn-upload'))">
+            + Importar Arquivo / Planilha
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-eyebrow" id="hero-eyebrow">
+          PORTAL UNIFICADO DE MOBILIDADE ACADÊMICA E COOPERAÇÃO INTERNACIONAL
+        </div>
+        <h1 id="hero-heading">PORTAL DE INTERNACIONALIZAÇÃO DRI</h1>
+        <p class="hero-subtitle" id="hero-desc">
+          Selecione uma aba abaixo para abrir Perfis, Convênios, Guias Práticos, Apoio Docente, Atendimento ou Administração DRI
+        </p>
+
+        <div class="search-capsule">
+          <input
+            type="text"
+            id="global-search"
+            placeholder="Digite um curso, país ou universidade para abrir e filtrar a aba de Convênios..."
+            oninput="handleGlobalSearch()"
+          />
+          <span class="search-count-tag" id="search-count-label">Busca Rápida</span>
+        </div>
+      </div>
+
+      <!-- PÍLULA OFICIAL DA DRI — TRANSLÚCIDA 20% COM ABA DEDICADA AO GESTOR (ADMINISTRAÇÃO DRI) -->
+      <nav class="dri-capsule-bar" aria-label="Abas do Portal DRI">
+        <button type="button" class="dri-white-badge" onclick="openAppView('view-inicio', document.getElementById('tab-btn-inicio'))">
+          <span class="dri-acronym">DRI</span>
+          <span class="dri-full-label">Diretoria<br />de Relações<br />Internacionais</span>
+        </button>
+
+        <div class="dri-capsule-nav" role="tablist">
+          <button type="button" class="capsule-tab active" id="tab-btn-inicio" onclick="openAppView('view-inicio', this)">
+            Início &amp; Perfis
+          </button>
+          <button type="button" class="capsule-tab" id="tab-btn-convenios" onclick="openAppView('view-convenios', this)">
+            Convênios &amp; Dupla Titulação
+          </button>
+          <button type="button" class="capsule-tab" id="tab-btn-guias" onclick="openAppView('view-guias', this)">
+            Guias Práticos
+          </button>
+          <button type="button" class="capsule-tab" id="tab-btn-docente" onclick="openAppView('view-docente', this)">
+            Apoio Docente
+          </button>
+          <button type="button" class="capsule-tab" id="tab-btn-contatos" onclick="openAppView('view-contatos', this)">
+            Equipe &amp; Orientação
+          </button>
+          <button type="button" class="capsule-tab admin-tab-pill" id="tab-btn-admin" style="display:none;" onclick="openAppView('view-admin', this)">
+            Administração DRI
+          </button>
+        </div>
+
+        <div class="capsule-flags" role="group" aria-label="Idioma do Portal">
+          <button type="button" class="flag-pill active" id="lang-pt" onclick="setLanguage('pt')">PT</button>
+          <button type="button" class="flag-pill" id="lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTEÚDO DO APP POR ABAS (APENAS A ABA ATIVA FICA VISÍVEL!)
+       ========================================================= -->
+  <main class="container app-views-container">
+
+    <!-- =======================================================
+         ABA 1: INÍCIO, INDICADORES & JORNADA POR PERFIL (TELA 03)
+         ======================================================= -->
+    <section class="app-tab-view active" id="view-inicio">
+      <div class="unifor-sec-header">
+        <h2>Programa de Mobilidade Acadêmica &amp; Jornada por Perfil</h2>
+        <div class="cyan-underline"></div>
+        <p>
+          Clique no seu perfil abaixo para visualizar exclusivamente as orientações da sua jornada (os demais perfis e abas permanecem ocultos).
+        </p>
+      </div>
+
+      <!-- 6 Indicadores Reais da DRI (Translúcidos 20% igual à Tela 03 do Figma) -->
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-num">+170</div>
+          <div class="metric-label">Instituições Parceiras<br />em ~40 Países</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">15</div>
+          <div class="metric-label">Programas de<br />Dupla Titulação</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">120</div>
+          <div class="metric-label">Estudantes da Unifor<br />em Intercâmbio</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">60</div>
+          <div class="metric-label">Estudantes Estrangeiros<br />na Unifor (Incoming)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">50</div>
+          <div class="metric-label">Disciplinas em<br />Língua Estrangeira</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">600</div>
+          <div class="metric-label">Exames de Proficiência<br />Aplicados</div>
+        </div>
+      </div>
+
+      <!-- 4 Botões de Perfil (Sem [ATIVO] / [Oculto], igual à Tela 03 e Frames Aba 1 do Figma) -->
+      <div class="profiles-four-grid">
+        <button type="button" class="profile-box active" onclick="showProfilePanel('prof-outgoing', this)">
+          <h3>1. Estudante Unifor (Outgoing)</h3>
+          <span class="persona-tag">Persona: Mariana Alves</span>
+        </button>
+
+        <button type="button" class="profile-box" onclick="showProfilePanel('prof-incoming', this)">
+          <h3>2. Estudante Estrangeiro (Incoming)</h3>
+          <span class="persona-tag">Persona: Lukas Meyer</span>
+        </button>
+
+        <button type="button" class="profile-box" onclick="showProfilePanel('prof-docente', this)">
+          <h3>3. Docente e Coordenador</h3>
+          <span class="persona-tag">Personas: Prof. Ricardo &amp; Profa. Helena</span>
+        </button>
+
+        <button type="button" class="profile-box" onclick="showProfilePanel('prof-staff', this)">
+          <h3>4. Corpo Técnico-Administrativo</h3>
+          <span class="persona-tag">Parceria DRI + DRH (Staff)</span>
+        </button>
+      </div>
+
+      <!-- Painel 1: Outgoing (Idêntico à Tela 03 do Figma) -->
+      <div class="profile-detail-panel active" id="prof-outgoing">
+        <div style="max-width:860px;">
+          <span class="guide-sub-pill">TRILHA ESTUDANTE UNIFOR (OUTGOING)</span>
+          <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.4rem;">
+            Como realizar Intercâmbio Semestral ou Dupla Titulação no Exterior
+          </h3>
+          <p style="font-size:0.84rem; color:var(--text-slate); line-height:1.6;">
+            1. Escolha do Destino: Consulte as +170 universidades conveniadas e os 15 acordos de Dupla Titulação elegíveis para o seu curso.<br />
+            2. Isenção de Mensalidade: Na maioria das instituições parceiras você não paga mensalidade no destino (apenas taxa de inscrição e trancamento na Unifor).<br />
+            3. Preparação: Valide seu Learning Agreement com a Coordenação e siga o checklist de Visto e Seguro-Saúde.
+          </p>
+        </div>
+        <button type="button" class="btn-blue-solid" onclick="openAppView('view-convenios', document.getElementById('tab-btn-convenios'))">
+          Ir para Aba de Convênios →
+        </button>
+      </div>
+
+      <!-- Painel 2: Incoming (Idêntico ao Frame Aba 1 · Botão 2 do Figma) -->
+      <div class="profile-detail-panel" id="prof-incoming">
+        <div style="max-width:840px;">
+          <span class="guide-sub-pill">INTERNATIONAL STUDENT TRACK (INCOMING)</span>
+          <h3 style="font-size:1.2rem; color:var(--unifor-royal-dark); margin-bottom:0.4rem;">
+            Welcome to Unifor in Fortaleza, Brazil (Guia do Intercambista Estrangeiro)
+          </h3>
+          <p style="font-size:0.84rem; color:var(--text-slate); line-height:1.6;">
+            1. Nomination &amp; Acceptance Letter: A universidade de origem nomeia o estudante e a DRI emite a Carta de Aceite oficial.<br />
+            2. Visto Brasileiro (VITEM IV) &amp; CPF: Orientações consulares obrigatórias e registro na Polícia Federal em até 90 dias após a chegada.<br />
+            3. Recepção &amp; Moradia: Acolhimento por um estudante padrinho no Buddy Program e guia de hospedagem no bairro Edson Queiroz.
+          </p>
+        </div>
+        <button type="button" class="btn-blue-solid" onclick="openAppView('view-guias', document.getElementById('tab-btn-guias'))">
+          Abrir Guias de Visto e Hospedagem →
+        </button>
+      </div>
+
+      <!-- Painel 3: Docente (Idêntico ao Frame Aba 1 · Botão 3 do Figma) -->
+      <div class="profile-detail-panel" id="prof-docente">
+        <div style="max-width:840px;">
+          <span class="guide-sub-pill">TRILHA DOCENTE E COORDENAÇÃO DE CURSO</span>
+          <h3 style="font-size:1.2rem; color:var(--unifor-royal-dark); margin-bottom:0.4rem;">
+            Cooperação Científica, Afastamento Internacional e Equivalência Curricular
+          </h3>
+          <p style="font-size:0.84rem; color:var(--text-slate); line-height:1.6;">
+            1. Atuação Internacional: Apoio para consultorias, congressos, cursos de curta duração, pós-doutorados e redes Erasmus / GU8.<br />
+            2. Fluxo de Afastamento: Solicitação submetida à Diretoria/Coordenação do curso e encaminhada à DRI para catalogação.<br />
+            3. Coordenações: Validação prévia do Plano de Estudos (Learning Agreement) dos alunos do curso (RN-05).
+          </p>
+        </div>
+        <button type="button" class="btn-blue-solid" onclick="openAppView('view-docente', document.getElementById('tab-btn-docente'))">
+          Ir para Aba de Apoio Docente →
+        </button>
+      </div>
+
+      <!-- Painel 4: Staff (Idêntico ao Frame Aba 1 · Botão 4 do Figma) -->
+      <div class="profile-detail-panel" id="prof-staff">
+        <div style="max-width:840px;">
+          <span class="guide-sub-pill">TRILHA CORPO TÉCNICO-ADMINISTRATIVO (STAFF UNIFOR)</span>
+          <h3 style="font-size:1.2rem; color:var(--unifor-royal-dark); margin-bottom:0.4rem;">
+            Internacionalização em Casa e Mobilidade de Colaboradores (DRI + DRH)
+          </h3>
+          <p style="font-size:0.84rem; color:var(--text-slate); line-height:1.6;">
+            1. Quem participa: Colaboradores da Fundação Edson Queiroz / Unifor de nível superior, médio e apoio.<br />
+            2. Internacionalização em Casa: Capacitação intercultural e projetos ofertados em parceria com a Diretoria de Recursos Humanos (DRH).<br />
+            3. Staff Mobility: Oportunidades de intercâmbio técnico-administrativo em instituições conveniadas fora do Brasil.
+          </p>
+        </div>
+        <button type="button" class="btn-blue-solid" onclick="openAppView('view-contatos', document.getElementById('tab-btn-contatos'))">
+          Falar com a Equipe DRI →
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ABA 2: CONVÊNIOS, DUPLA TITULAÇÃO E PROGRAMAS DRI (FRAMES 2.1 A 2.4)
+         ======================================================= -->
+    <section class="app-tab-view" id="view-convenios">
+      <div class="white-unifor-container">
+        <div class="unifor-program-tabs">
+          <button type="button" class="prog-tab-btn active" onclick="openProgramSubView('sub-catalogo', this)">
+            1. CATÁLOGO: INTERCÂMBIO &amp; DUPLA TITULAÇÃO
+          </button>
+          <button type="button" class="prog-tab-btn" onclick="openProgramSubView('sub-erasmus', this)">
+            2. I-MAT ERASMUS &amp; CONSÓRCIO GU8
+          </button>
+          <button type="button" class="prog-tab-btn" onclick="openProgramSubView('sub-buddy', this)">
+            3. BUDDY PROGRAM
+          </button>
+          <button type="button" class="prog-tab-btn" onclick="openProgramSubView('sub-topespanha', this)">
+            4. TOP ESPANHA &amp; EDUCATIONUSA
+          </button>
+        </div>
+
+        <div class="prog-subview active" id="sub-catalogo">
+          <div class="rule-finance-callout">
+            Regra Financeira de Mobilidade Unifor: Na maioria das +170 instituições parceiras, o estudante NÃO paga taxas acadêmicas no destino — paga apenas a taxa de inscrição na Unifor e a taxa de trancamento.
+          </div>
+
+          <div class="partner-cards-grid" id="programs-grid">
+            <article class="partner-card">
+              <div>
+                <div class="partner-top">
+                  <span class="badge-mod">Dupla Titulação</span>
+                  <span class="partner-country">Alemanha · Deggendorf</span>
+                </div>
+                <h3>Deggendorf Institute of Technology (DIT)</h3>
+                <p class="partner-desc">Acordo de dupla diplomação com aulas em inglês e foco em gestão internacional e inovação.</p>
+              </div>
+              <div class="partner-specs-box">
+                <div><strong>Cursos Elegíveis: Administração / Com. Exterior (CCG)</strong></div>
+                <div style="color:#475569;">Idioma Exigido: Inglês B2 (CEFR) · Duração: 2 Semestres</div>
+                <div style="color:#003b82;">Pré-requisito: Mínimo 5º semestre na Unifor</div>
+              </div>
+              <button type="button" class="btn-partner-detail" onclick="showPartnerDetails('DIT')">
+                Consultar Equivalência e Documentos
+              </button>
+            </article>
+
+            <article class="partner-card">
+              <div>
+                <div class="partner-top">
+                  <span class="badge-mod">Dupla Titulação</span>
+                  <span class="partner-country">França · Rouen</span>
+                </div>
+                <h3>CESI École d'Ingénieurs</h3>
+                <p class="partner-desc">Acordo para Engenharias e Computação (CCT) com formação integrada na França.</p>
+              </div>
+              <div class="partner-specs-box">
+                <div><strong>Cursos Elegíveis: Engenharias e Computação (CCT)</strong></div>
+                <div style="color:#475569;">Idioma Exigido: Francês B2 ou Inglês B2 · Duração: 2 a 3 Semestres</div>
+                <div style="color:#003b82;">Pré-requisito: Ciclo básico concluído na Unifor</div>
+              </div>
+              <button type="button" class="btn-partner-detail" onclick="showPartnerDetails('CESI')">
+                Consultar Equivalência e Documentos
+              </button>
+            </article>
+
+            <article class="partner-card">
+              <div>
+                <div class="partner-top">
+                  <span class="badge-mod bilateral">Convênio Bilateral</span>
+                  <span class="partner-country">Portugal · Coimbra / Lisboa</span>
+                </div>
+                <h3>Universidade de Coimbra &amp; ULisboa</h3>
+                <p class="partner-desc">Isenção de mensalidade no destino (apenas taxa de inscrição e trancamento Unifor).</p>
+              </div>
+              <div class="partner-specs-box">
+                <div><strong>Cursos Elegíveis: Direito (CCJ), CCT, CCG e CCS</strong></div>
+                <div style="color:#475569;">Idioma Exigido: Português · Duração: 1 a 2 Semestres</div>
+                <div style="color:#003b82;">Pré-requisito: PMG conforme edital DRI</div>
+              </div>
+              <button type="button" class="btn-partner-detail" onclick="showPartnerDetails('COIMBRA')">
+                Consultar Equivalência e Documentos
+              </button>
+            </article>
+          </div>
+
+          <div class="partner-detail-modal" id="partner-detail-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <h4 id="detail-title" style="font-size:1.05rem; color:var(--unifor-royal-dark);"></h4>
+              <button type="button" onclick="document.getElementById('partner-detail-box').classList.remove('open')" style="background:none; border:none; font-weight:800; color:var(--text-muted); cursor:pointer;">Fechar [X]</button>
+            </div>
+            <p id="detail-body" style="font-size:0.84rem; color:var(--text-slate); line-height:1.55;"></p>
+          </div>
+        </div>
+
+        <div class="prog-subview" id="sub-erasmus">
+          <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.55rem;">Redes Internacionais: I-MAT Erasmus &amp; Consórcio GU8</h3>
+          <p style="font-size:0.86rem; color:var(--text-slate); line-height:1.65;">
+            • Consórcio GU8 (Global University Network): Aliança estratégica de universidades em diferentes continentes que promove intercâmbio acadêmico, projetos conjuntos de pesquisa e mobilidade docente.<br />
+            • Projeto I-MAT Erasmus+: Cooperação com instituições europeias para mobilidade financiada e desenvolvimento de competências internacionais em tecnologia e inovação.
+          </p>
+        </div>
+
+        <div class="prog-subview" id="sub-buddy">
+          <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.55rem;">Buddy Program — Programa de Apadrinhamento Internacional</h3>
+          <p style="font-size:0.86rem; color:var(--text-slate); line-height:1.65;">
+            O Buddy Program conecta estudantes veteranos da Unifor a estudantes internacionais (Incoming) recém-chegados a Fortaleza, oferecendo apoio na ambientação ao campus, prática de idiomas e integração sociocultural, além de pontuar como atividade complementar.
+          </p>
+        </div>
+
+        <div class="prog-subview" id="sub-topespanha">
+          <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.55rem;">Programas Especiais: Top Espanha &amp; Escritório EducationUSA</h3>
+          <p style="font-size:0.86rem; color:var(--text-slate); line-height:1.65;">
+            • Top Espanha: Programa de bolsas de imersão em língua e cultura espanhola na Universidad de Salamanca para alunos e professores selecionados.<br />
+            • EducationUSA Unifor: Escritório oficial sediado na Unifor que orienta estudantes interessados em graduação, pós-graduação e exames de proficiência nos Estados Unidos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ABA 3: CENTRAL DE GUIAS PRÁTICOS (IDÊNTICA AOS FRAMES 3.1 A 3.4)
+         ======================================================= -->
+    <section class="app-tab-view" id="view-guias">
+      <div class="guide-subtabs-nav">
+        <button type="button" class="guide-tab-trigger active" onclick="openGuidePane('pane-vistos', this)">
+          1. Vistos e Documentação
+          <span id="checklist-badge">Checklist Pré-Embarque: 33%</span>
+        </button>
+        <button type="button" class="guide-tab-trigger" onclick="openGuidePane('pane-aproveitamento', this)">
+          2. Aproveitamento de Estudos
+          <span>Equivalência de Disciplinas</span>
+        </button>
+        <button type="button" class="guide-tab-trigger" onclick="openGuidePane('pane-despesas', this)">
+          3. Despesas e Taxas Unifor
+          <span>Planejamento Financeiro</span>
+        </button>
+        <button type="button" class="guide-tab-trigger" onclick="openGuidePane('pane-hospedagem', this)">
+          4. Hospedagem e Recepção
+          <span>Moradia Segura &amp; Fortaleza</span>
+        </button>
+      </div>
+
+      <!-- GUIA 01 (Frame Aba 3.1) -->
+      <div class="guide-single-pane active" id="pane-vistos">
+        <span class="guide-sub-pill">GUIA 01 ABERTO · DOCUMENTAÇÃO E VISTO ESTUDANTIL</span>
+        <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.35rem;">
+          Checklist Interativo de Documentos Pré-Embarque
+        </h3>
+
+        <ul class="mini-checklist" id="visa-checklist">
+          <li><input type="checkbox" checked onchange="updateChecklist()" /> <span>1. Passaporte válido: validade mínima de 6 meses após a data prevista de retorno ao Brasil.</span></li>
+          <li><input type="checkbox" checked onchange="updateChecklist()" /> <span>2. Carta de Aceite Oficial (Acceptance Letter): emitida pela instituição estrangeira após nomeação da DRI.</span></li>
+          <li><input type="checkbox" onchange="updateChecklist()" /> <span>3. Plano de Estudos (Learning Agreement): assinado pelo aluno e pela Coordenação de Curso na Unifor.</span></li>
+          <li><input type="checkbox" onchange="updateChecklist()" /> <span>4. Seguro-Saúde Internacional / PB4: cobertura médico-hospitalar e repatriação exigida pelo país de destino.</span></li>
+          <li><input type="checkbox" onchange="updateChecklist()" /> <span>5. Comprovação Financeira Consular: extrato, carta de custeio ou conta bloqueada conforme exigência da embaixada.</span></li>
+          <li><input type="checkbox" onchange="updateChecklist()" /> <span>6. Tradução / Apostilamento de Haia: documentos acadêmicos e civis autenticados para solicitação do visto.</span></li>
+        </ul>
+      </div>
+
+      <!-- GUIA 02 (Frame Aba 3.2) -->
+      <div class="guide-single-pane" id="pane-aproveitamento">
+        <span class="guide-sub-pill">GUIA 02 ABERTO · APROVEITAMENTO DE DISCIPLINAS</span>
+        <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.55rem;">
+          Fluxo Institucional de Equivalência Curricular na Unifor
+        </h3>
+        <div style="font-size:0.84rem; color:var(--text-slate); line-height:1.65;">
+          <p>Etapa 1 — Antes do Embarque: O estudante seleciona as disciplinas na instituição parceira, reúne as ementas e cargas horárias e valida o Learning Agreement (Plano de Estudos) junto à Coordenação do seu Curso na Unifor.</p>
+          <p style="margin-top:0.35rem;">Etapa 2 — Durante a Mobilidade: Caso ocorra alteração de turma ou disciplina na universidade estrangeira, o estudante deve comunicar e validar a mudança com a Coordenação de Curso em até 30 dias.</p>
+          <p style="margin-top:0.35rem;">Etapa 3 — No Retorno à Unifor: O estudante protocola o Histórico Escolar Oficial (Transcript of Records) autenticado pela instituição parceira junto ao Setor de Intercâmbio Discente / DAE para lançamento no histórico.</p>
+        </div>
+      </div>
+
+      <!-- GUIA 03 (Frame Aba 3.3) -->
+      <div class="guide-single-pane" id="pane-despesas">
+        <span class="guide-sub-pill">GUIA 03 ABERTO · ESTIMATIVA DE DESPESAS E TAXAS</span>
+        <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.55rem;">
+          Taxas Acadêmicas e Custo de Vida Médio Mensal por Destino
+        </h3>
+        <div style="font-size:0.84rem; color:var(--text-slate); line-height:1.65;">
+          <p style="margin-bottom:0.65rem;">
+            Taxas na Unifor: Nos acordos bilaterais da DRI, o estudante fica isento de mensalidades na instituição estrangeira, efetuando apenas o pagamento da taxa de inscrição na Unifor e da taxa de trancamento.
+          </p>
+          <p>• Portugal (Coimbra / Porto): Moradia € 280–450 | Alimentação € 200–280 | Transporte/Seguro € 85–125 → Total: € 565 a € 855 / mês</p>
+          <p>• Alemanha (Deggendorf): Moradia € 320–480 | Alimentação € 220–300 | Transporte/Seguro € 160–180 → Total: € 700 a € 960 / mês</p>
+          <p>• Espanha (Salamanca / Madrid): Moradia € 350–600 | Alimentação € 220–300 | Transporte/Seguro € 80–145 → Total: € 650 a € 1.045 / mês</p>
+        </div>
+      </div>
+
+      <!-- GUIA 04 (Frame Aba 3.4) -->
+      <div class="guide-single-pane" id="pane-hospedagem">
+        <span class="guide-sub-pill">GUIA 04 ABERTO · HOSPEDAGEM E RECEPÇÃO</span>
+        <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.55rem;">
+          Orientações de Moradia Estudantil no Exterior e em Fortaleza
+        </h3>
+        <div style="font-size:0.84rem; color:var(--text-slate); line-height:1.65;">
+          <p>1. Para Estudantes Unifor indo ao Exterior (Outgoing): Recomenda-se priorizar as Residências Universitárias Oficiais indicadas na Carta de Aceite da instituição anfitriã. As reservas devem ser solicitadas imediatamente após o aceite, devido à alta demanda.</p>
+          <p style="margin-top:0.35rem;">2. Para Estudantes Internacionais chegando à Unifor (Incoming): A DRI disponibiliza orientações sobre hospedagem nos bairros próximos ao campus (Edson Queiroz, Guararapes, Cocó e Aldeota) e suporte de chegada por meio do Buddy Program.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ABA 4: APOIO DOCENTE DA DRI (IDÊNTICA AOS FRAMES 4.1 A 4.3)
+         ======================================================= -->
+    <section class="app-tab-view" id="view-docente">
+      <div class="docente-subtabs">
+        <button type="button" class="docente-tab-btn active" onclick="openDocentePane('doc-identifica', this)">1. IDENTIFICA</button>
+        <button type="button" class="docente-tab-btn" onclick="openDocentePane('doc-estimula', this)">2. ESTIMULA</button>
+        <button type="button" class="docente-tab-btn" onclick="openDocentePane('doc-acompanha', this)">3. ACOMPANHA &amp; AFASTAMENTO</button>
+      </div>
+
+      <div class="docente-pane active" id="doc-identifica">
+        <span class="guide-sub-pill">PILAR 01 ABERTO · PROSPECÇÃO DE OPORTUNIDADES DOCENTES</span>
+        <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.45rem;">
+          Identificação de Editais, Bolsas e Redes de Pesquisa
+        </h3>
+        <p style="font-size:0.84rem; color:var(--text-slate); line-height:1.65;">
+          O Setor de Apoio Docente da DRI mapeia continuamente editais internacionais para consultorias, seminários, congressos, cursos de curta duração, mestrados, doutorados e pós-doutorados em instituições conveniadas (incluindo redes I-MAT Erasmus e Consórcio GU8).
+        </p>
+      </div>
+
+      <div class="docente-pane" id="doc-estimula">
+        <span class="guide-sub-pill">PILAR 02 ABERTO · FOMENTO E INTERNACIONALIZAÇÃO DO ENSINO</span>
+        <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.45rem;">
+          Estímulo a Projetos Conjuntos e Professores Visitantes
+        </h3>
+        <p style="font-size:0.84rem; color:var(--text-slate); line-height:1.65;">
+          Apoia o corpo docente na submissão de projetos internacionais de fomento, na recepção de professores estrangeiros renomados na Unifor e na oferta das mais de 50 disciplinas ministradas em língua estrangeira no campus.
+        </p>
+      </div>
+
+      <div class="docente-pane" id="doc-acompanha">
+        <span class="guide-sub-pill">PILAR 03 ABERTO · TRAMITAÇÃO E CATALOGAÇÃO INSTITUCIONAL</span>
+        <h3 style="font-size:1.25rem; color:var(--unifor-royal-dark); margin-bottom:0.45rem;">
+          Como Solicitar Afastamento para Atividades Internacionais
+        </h3>
+        <p style="font-size:0.84rem; color:var(--text-slate); line-height:1.65;">
+          1. O afastamento do docente das atividades acadêmicas para missão ou pós-graduação no exterior deve ser solicitado inicialmente à Diretoria de Centro e/ou Coordenação do respectivo curso;<br />
+          2. Uma vez aprovado, o processo deve ser encaminhado à DRI para acompanhamento institucional, ciência e catalogação oficial.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ABA 5: SETORES, EQUIPE OFICIAL DRI & ORIENTAÇÃO (FRAME ABA 5)
+         ======================================================= -->
+    <section class="app-tab-view" id="view-contatos">
+      <div class="team-three-grid">
+        <div class="team-card">
+          <span class="guide-sub-pill">Coordenação Geral DRI</span>
+          <h3>Prof. Gina Pompeu</h3>
+          <div class="team-role">Diretora de Relações Internacionais</div>
+          <div class="team-contact">+55 85 3477-3405 · ginapompeu@unifor.br</div>
+        </div>
+        <div class="team-card">
+          <span class="guide-sub-pill">Setor de Apoio ao Intercâmbio Discente</span>
+          <h3>Cremilda Moreira</h3>
+          <div class="team-role">Supervisora de Apoio Docente</div>
+          <div class="team-contact">+55 85 3477-3405 · cremilda@unifor.br</div>
+        </div>
+        <div class="team-card">
+          <span class="guide-sub-pill">Setor de Projetos de Fomento e Convênios</span>
+          <h3>Marcelo Ponte</h3>
+          <div class="team-role">Supervisor de Apoio Docente</div>
+          <div class="team-contact">+55 85 3477-3405 · marceloponte@unifor.br</div>
+        </div>
+      </div>
+
+      <div class="white-unifor-container">
+        <h3 style="font-size:1.2rem; color:var(--unifor-royal-dark); margin-bottom:0.85rem;">
+          Formulário de Solicitação de Orientação à DRI
+        </h3>
+
+        <form onsubmit="submitGuidanceRequest(event)">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="req-nome">Nome Completo</label>
+              <input type="text" id="req-nome" required placeholder="Nome Completo" />
+            </div>
+            <div class="form-field">
+              <label for="req-email">E-mail Institucional</label>
+              <input type="email" id="req-email" required placeholder="E-mail Institucional" />
+            </div>
+            <div class="form-field">
+              <label for="req-perfil">Perfil</label>
+              <select id="req-perfil" required>
+                <option value="OUTGOING">Estudante Unifor (Outgoing)</option>
+                <option value="INCOMING">Estudante Internacional (Incoming)</option>
+                <option value="DOCENTE">Docente / Coordenador</option>
+                <option value="STAFF">Corpo Técnico-Administrativo (Staff)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="req-tema">Tema</label>
+              <select id="req-tema" required>
+                <option value="Dupla Titulação">Dupla Titulação</option>
+                <option value="Vistos e Documentação">Vistos</option>
+                <option value="Aproveitamento de Disciplinas">Aproveitamento</option>
+                <option value="Custos e Hospedagem">Custos</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom:0.75rem;">
+            <label for="req-msg">Mensagem</label>
+            <textarea id="req-msg" rows="2" required placeholder="Informe seu curso, semestre e detalhe sua solicitação para a equipe da DRI..."></textarea>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0.85rem;">
+            <label style="font-size:0.8rem; color:var(--text-slate); display:flex; align-items:center; gap:0.5rem;">
+              <input type="checkbox" id="req-lgpd" checked required />
+              <span>Autorizo o tratamento dos meus dados exclusivamente para atendimento institucional pela DRI, conforme a LGPD.</span>
+            </label>
+            <button type="submit" class="btn-blue-solid">Enviar Solicitação e Gerar Protocolo DRI</button>
+          </div>
+        </form>
+        <div id="protocol-feedback" style="display:none; margin-top:0.9rem; padding:0.75rem 1rem; background:#dcfce7; color:#166534; border-radius:8px; font-size:0.84rem; font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ABA 6: TELA DE ADMINISTRAÇÃO DO PORTAL DRI (PERFIL ADMINISTRADOR / GOVERNANÇA — CDU-02)
+         ======================================================= -->
+    <section class="app-tab-view" id="view-admin">
+      <div class="admin-screen-shell">
+
+        <!-- Cabeçalho Operacional do Administrador -->
+        <div class="admin-top-header">
+          <div>
+            <span class="admin-role-badge">
+              PERFIL ADMINISTRADOR AUTENTICADO · GOVERNANÇA DRI (CDU-02)
+            </span>
+            <h2 style="font-size:1.55rem; color:var(--unifor-royal-dark); margin-bottom:0.2rem;">
+              Central de Administração, Importação e Governança Editorial — Portal DRI
+            </h2>
+            <p style="font-size:0.82rem; color:var(--text-slate);">
+              Gestor Responsável: <strong id="admin-active-name">Prof. Marcelo Ponte</strong> (Login: <code id="admin-active-login">admin.dri</code>) · Setor de Projetos, Convênios e Apoio Docente DRI
+            </p>
+          </div>
+          <div class="admin-header-actions">
+            <button type="button" class="btn-admin-action" onclick="openAdminSubPane('adm-pane-upload', document.getElementById('adm-btn-upload'))">
+              Importar Relatório / Arquivo
+            </button>
+            <button type="button" class="btn-admin-action" onclick="openAdminSubPane('adm-pane-novo', document.getElementById('adm-btn-novo'))">
+              + Novo Convênio / Edital
+            </button>
+            <button type="button" class="btn-admin-action primary" onclick="runSemesterSweep()">
+              Validar Todos &gt;180d (RN-02)
+            </button>
+            <button type="button" class="btn-admin-action" onclick="exportGovernanceCSV()">
+              Exportar Relatório (.CSV Excel)
+            </button>
+            <button type="button" class="btn-admin-action" onclick="exportGovernancePDFReport()">
+              Gerar Relatório PDF / Imprimir
+            </button>
+            <button type="button" class="btn-admin-action" style="color:#64748b;" onclick="resetAdminState()" title="Limpa alterações da sessão e restaura os dados iniciais">
+              Restaurar Padrão
+            </button>
+          </div>
+        </div>
+
+        <!-- Aviso / Feedback de Ação Executada pelo Administrador -->
+        <div class="admin-toast" id="admin-action-toast">
+          <span id="admin-toast-text">Ação executada com sucesso!</span>
+          <button type="button" onclick="document.getElementById('admin-action-toast').classList.remove('show')" style="background:none; border:none; font-weight:800; color:#166534; cursor:pointer;">Fechar [X]</button>
+        </div>
+
+        <!-- 4 KPIs Dinâmicos em Tempo Real -->
+        <div class="admin-kpis-grid">
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-label">Guias, Editais e Acordos Publicados</div>
+            <div class="admin-kpi-val" id="kpi-published-count">28</div>
+            <div class="admin-kpi-sub">Atualizado em tempo real no Portal</div>
+          </div>
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-label">Cobertura Multilíngue (PT/EN/ES — RN-01)</div>
+            <div class="admin-kpi-val" id="kpi-multilang-pct" style="color:#0044ff;">92%</div>
+            <div class="admin-kpi-sub">Meta institucional DRI: 100% PT/EN</div>
+          </div>
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-label">Revisão Semestral Pendente (&gt;180d)</div>
+            <div class="admin-kpi-val" id="kpi-alerts-count" style="color:var(--unifor-amber);">2 Alertas (RN-02)</div>
+            <div class="admin-kpi-sub">Exigem renovação semestral pelo Gestor</div>
+          </div>
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-label">Solicitações de Orientação Abertas (RF-08)</div>
+            <div class="admin-kpi-val" id="kpi-tickets-count" style="color:var(--unifor-green);">3 Chamados</div>
+            <div class="admin-kpi-sub">Integrado ao formulário da Aba 5</div>
+          </div>
+        </div>
+
+        <!-- Navegação Interna da Tela de Administração (4 Módulos Operacionais) -->
+        <div class="admin-subnav" role="tablist">
+          <button type="button" class="admin-subtab-btn active" id="adm-btn-conteudos" onclick="openAdminSubPane('adm-pane-conteudos', this)">
+            <div>1. Governança de Conteúdos <span class="subtab-count-badge" id="badge-count-conteudos">5</span></div>
+            <span>Validar RN-01 (EN), RN-02 (180d), editar e publicar</span>
+          </button>
+          <button type="button" class="admin-subtab-btn" id="adm-btn-upload" onclick="openAdminSubPane('adm-pane-upload', this)">
+            <div>2. Importação de Relatórios &amp; Arquivos <span class="subtab-count-badge" id="badge-count-files">2</span></div>
+            <span>Upload real PDF, CSV, JSON e XLSX com leitura ao vivo</span>
+          </button>
+          <button type="button" class="admin-subtab-btn" id="adm-btn-novo" onclick="openAdminSubPane('adm-pane-novo', this)">
+            <div>3. Cadastrar Novo Convênio no Portal</div>
+            <span>Publica novo card ao vivo na Aba 2 (Convênios)</span>
+          </button>
+          <button type="button" class="admin-subtab-btn" id="adm-btn-chamados" onclick="openAdminSubPane('adm-pane-chamados', this)">
+            <div>4. Despacho de Chamados &amp; Auditoria <span class="subtab-count-badge" id="badge-count-tickets">3</span></div>
+            <span>Responder alunos/docentes (RF-08) e exportar logs</span>
+          </button>
+        </div>
+
+        <!-- =====================================================
+             MÓDULO ADMIN 1: GOVERNANÇA DE CONTEÚDOS E REGRAS (RN-01 / RN-02 / RN-03)
+             ===================================================== -->
+        <div class="admin-subpane active" id="adm-pane-conteudos">
+          <div class="admin-toolbar">
+            <div>
+              <h3 style="font-size:1.05rem; color:var(--text-dark);">
+                Controle de Versionamento, Paridade Bilíngue e Vigência Semestral (RN-01 / RN-02 / RN-03)
+              </h3>
+              <p style="font-size:0.77rem; color:var(--text-muted);">
+                Execute ações diretas nos itens abaixo para aprovar traduções em inglês, renovar a validade semestral ou editar informações.
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+              <input
+                type="text"
+                id="admin-search-input"
+                class="admin-search-bar"
+                placeholder="Buscar conteúdo, país ou regra..."
+                oninput="renderAdminGovernanceList()"
+              />
+              <div class="admin-filter-pills">
+                <button type="button" class="admin-filter-pill active" onclick="filterAdminRows('ALL', this)">Todos</button>
+                <button type="button" class="admin-filter-pill" onclick="filterAdminRows('PUBLISHED', this)">Publicados</button>
+                <button type="button" class="admin-filter-pill" onclick="filterAdminRows('WARNING', this)">Alertas RN-02 (&gt;180d)</button>
+                <button type="button" class="admin-filter-pill" onclick="filterAdminRows('DRAFT', this)">Pendentes RN-01 / Rascunho</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista dinâmica renderizada via JS com botões de ação reais -->
+          <div class="admin-rows-list" id="admin-governance-list"></div>
+
+          <!-- Caixa de Edição Rápida Inline (abre ao clicar em "Editar" em qualquer linha) -->
+          <div class="admin-edit-box" id="admin-inline-editor">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <h4 style="font-size:0.95rem; color:var(--unifor-royal-dark);">Editar Registro de Governança DRI</h4>
+              <button type="button" onclick="closeAdminInlineEditor()" style="background:none; border:none; font-weight:800; color:var(--text-muted); cursor:pointer;">Fechar [X]</button>
+            </div>
+            <input type="hidden" id="edit-item-id" />
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="edit-item-title">Título do Conteúdo / Acordo (PT-BR)</label>
+                <input type="text" id="edit-item-title" />
+              </div>
+              <div class="form-field">
+                <label for="edit-item-langs">Idiomas Validados (RN-01)</label>
+                <select id="edit-item-langs">
+                  <option value="PT-BR · EN · ES">PT-BR · EN · ES (Trilíngue Completo)</option>
+                  <option value="PT-BR · EN">PT-BR · EN (Bilíngue Validado)</option>
+                  <option value="PT-BR (EN Pendente)">PT-BR (Tradução EN Pendente)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="edit-item-status">Status de Publicação</label>
+                <select id="edit-item-status">
+                  <option value="PUBLISHED">PUBLICADO · VIGENTE</option>
+                  <option value="WARNING">REVISÃO SEMESTRAL PENDENTE (&gt;180d)</option>
+                  <option value="DRAFT">EM RASCUNHO (Aguardando Aprovação)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn-blue-solid" onclick="saveAdminInlineEdit()">
+              Salvar Alterações e Atualizar Portal
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MÓDULO ADMIN 2: IMPORTAÇÃO DE ARQUIVOS, EDITAIS E PLANILHAS (PDF / XLSX / CSV)
+             ===================================================== -->
+        <div class="admin-subpane" id="adm-pane-upload">
+          <h3 style="font-size:1.05rem; color:var(--text-dark); margin-bottom:0.25rem;">
+            Importação de Editais, Matrizes de Equivalência e Guias Práticos (PDF, XLSX, CSV, JSON)
+          </h3>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:1rem;">
+            Selecione um arquivo do seu computador ou utilize os botões de importação rápida para vincular documentos e planilhas às abas do Portal DRI.
+          </p>
+
+          <!-- Configurações de Metadados antes do Upload -->
+          <div class="form-grid" style="margin-bottom:1rem;">
+            <div class="form-field">
+              <label for="upload-doc-type">Categoria do Arquivo</label>
+              <select id="upload-doc-type">
+                <option value="Edital Oficial de Mobilidade">Edital Oficial de Mobilidade (PDF)</option>
+                <option value="Matriz de Equivalência Curricular">Planilha de Matriz de Equivalência (XLSX / CSV)</option>
+                <option value="Guia Consular / Vistos e Custos">Guia Prático Consular / Vistos e Custos (PDF)</option>
+                <option value="Acordo de Cooperação Docente">Edital de Apoio Docente / Fomento (PDF)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="upload-target-tab">Aba de Destino no Portal DRI</label>
+              <select id="upload-target-tab">
+                <option value="Aba 2 — Convênios & Dupla Titulação">Aba 2 — Convênios &amp; Dupla Titulação</option>
+                <option value="Aba 3 — Guias Práticos">Aba 3 — Guias Práticos (Vistos/Custos/Moradia)</option>
+                <option value="Aba 4 — Apoio Docente">Aba 4 — Apoio Docente</option>
+                <option value="Aba 1 — Trilhas por Perfil">Aba 1 — Trilhas por Perfil</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="upload-lang-conformity">Conformidade Bilíngue (RN-01)</label>
+              <select id="upload-lang-conformity">
+                <option value="PT-BR · EN (Validado RN-01)">Bilíngue PT-BR + EN (Validado RN-01)</option>
+                <option value="PT-BR · EN · ES (Trilíngue)">Trilíngue PT-BR + EN + ES</option>
+                <option value="Apenas PT-BR (Rascunho)">Apenas PT-BR (Salvo como Rascunho)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dropzone e Input de Arquivo Real -->
+          <div
+            class="upload-dropzone"
+            id="admin-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleFileDrop(event)"
+          >
+            <div style="font-size:0.95rem; font-weight:800; color:var(--unifor-royal-dark); margin-bottom:0.3rem;">
+              Arraste e solte arquivos aqui ou selecione do seu computador
+            </div>
+            <div style="font-size:0.77rem; color:var(--text-slate); margin-bottom:0.85rem;">
+              Formatos aceitos pela Governança DRI: <strong>.PDF, .XLSX, .XLS, .CSV, .DOCX, .JSON</strong> (Máx. 25 MB por arquivo)
+            </div>
+            <input
+              type="file"
+              id="admin-real-file-input"
+              multiple
+              accept=".pdf,.xlsx,.xls,.csv,.docx,.json,.txt"
+              style="display:none;"
+              onchange="handleRealFileSelect(event)"
+            />
+            <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:0.65rem;">
+              <button type="button" class="btn-blue-solid" onclick="document.getElementById('admin-real-file-input').click()">
+                Selecionar Relatório / Arquivo do Computador...
+              </button>
+              <button type="button" class="btn-admin-action" onclick="downloadSampleCSVTemplate()">
+                Baixar Modelo de Relatório (.CSV) para Testar
+              </button>
+            </div>
+
+            <div class="upload-sim-btns">
+              <button type="button" class="btn-row-act" onclick="simulateFileImport('Relatorio_Mobilidade_2027_1_DRI.csv', '48 KB', 'Matriz de Equivalência Curricular', 'Aba 2 — Convênios & Dupla Titulação')">
+                Simular Relatório: Relatorio_Mobilidade_2027_1_DRI.csv
+              </button>
+              <button type="button" class="btn-row-act" onclick="simulateFileImport('Edital_Dupla_Titulacao_2027_1_PT_EN.pdf', '1.42 MB', 'Edital Oficial de Mobilidade', 'Aba 2 — Convênios & Dupla Titulação')">
+                Simular Edital: Edital_Dupla_Titulacao_2027_1.pdf
+              </button>
+              <button type="button" class="btn-row-act" onclick="simulateFileImport('Guia_Consular_Vistos_Europa_2026_2.pdf', '940 KB', 'Guia Consular / Vistos e Custos', 'Aba 3 — Guias Práticos')">
+                Simular Guia: Guia_Consular_Vistos_Europa.pdf
+              </button>
+            </div>
+          </div>
+
+          <!-- Painel Visualizador de Relatório / Arquivo Importado (Leitura Real de CSV, JSON, TXT e PDF) -->
+          <div class="report-preview-box" id="report-preview-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <h4 id="report-preview-title" style="font-size:0.95rem; color:var(--unifor-royal-dark);">Pré-visualização do Relatório</h4>
+                <div id="report-preview-meta" style="font-size:0.74rem; color:var(--text-muted);"></div>
+              </div>
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <button type="button" id="btn-import-csv-rows" class="btn-row-act act-green" style="display:none;" onclick="importParsedRowsToGovernance()">
+                  Importar Linhas para Governança
+                </button>
+                <a id="btn-open-blob-file" href="#" target="_blank" class="btn-row-act act-blue" style="display:none; text-decoration:none;">
+                  Abrir / Baixar Arquivo
+                </a>
+                <button type="button" class="btn-row-act" onclick="document.getElementById('report-preview-box').classList.remove('open')">
+                  Fechar [X]
+                </button>
+              </div>
+            </div>
+            <div id="report-preview-content" style="margin-top:0.65rem;"></div>
+          </div>
+
+          <h4 style="font-size:0.92rem; color:var(--text-dark); margin-bottom:0.65rem;">
+            Repositório de Arquivos, Relatórios e Planilhas Importados na Governança DRI
+          </h4>
+          <div class="admin-rows-list" id="admin-imported-files-list"></div>
+        </div>
+
+        <!-- =====================================================
+             MÓDULO ADMIN 3: CADASTRAR NOVO CONVÊNIO / UNIVERSIDADE PARCEIRA (CRUD AO VIVO)
+             ===================================================== -->
+        <div class="admin-subpane" id="adm-pane-novo">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.9rem;">
+            <div>
+              <h3 style="font-size:1.05rem; color:var(--text-dark);">
+                Cadastrar Novo Convênio ou Programa de Dupla Titulação no Portal
+              </h3>
+              <p style="font-size:0.77rem; color:var(--text-muted);">
+                Ao publicar, o novo card é inserido imediatamente na <strong>Aba 2 (Convênios &amp; Dupla Titulação)</strong> e na lista de governança.
+              </p>
+            </div>
+            <button type="button" class="btn-row-act act-blue" onclick="fillSampleNewPartner()">
+              Preencher Exemplo: Politecnico di Milano (Itália)
+            </button>
+          </div>
+
+          <form onsubmit="handleCreateNewPartner(event)">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="new-partner-name">Nome da Universidade Parceira</label>
+                <input type="text" id="new-partner-name" required placeholder="Ex.: Politecnico di Milano (PoliMi)" />
+              </div>
+              <div class="form-field">
+                <label for="new-partner-country">País · Cidade</label>
+                <input type="text" id="new-partner-country" required placeholder="Ex.: Itália · Milão" />
+              </div>
+              <div class="form-field">
+                <label for="new-partner-mod">Modalidade do Acordo</label>
+                <select id="new-partner-mod">
+                  <option value="Dupla Titulação">Dupla Titulação</option>
+                  <option value="Convênio Bilateral">Convênio Bilateral</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="new-partner-courses">Cursos Elegíveis na Unifor</label>
+                <input type="text" id="new-partner-courses" required placeholder="Ex.: Arquitetura, Engenharias e Computação (CCT)" />
+              </div>
+              <div class="form-field">
+                <label for="new-partner-lang">Idioma Exigido (CEFR) &amp; Duração</label>
+                <input type="text" id="new-partner-lang" required placeholder="Ex.: Inglês B2 ou Italiano B1 · Duração: 2 Semestres" />
+              </div>
+              <div class="form-field">
+                <label for="new-partner-prereq">Pré-requisito Acadêmico</label>
+                <input type="text" id="new-partner-prereq" required placeholder="Ex.: Mínimo 5º semestre na Unifor e PMG ≥ 7,0" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="new-partner-desc-pt">Resumo &amp; Matriz de Equivalência (Português — PT-BR)</label>
+                <textarea id="new-partner-desc-pt" rows="2" required placeholder="Descreva as regras de isenção de taxas, equivalência curricular e documentos exigidos..."></textarea>
+              </div>
+              <div class="form-field">
+                <label for="new-partner-desc-en">Resumo &amp; Requisitos em Inglês (EN — Obrigatório RN-01)</label>
+                <textarea id="new-partner-desc-en" rows="2" required placeholder="English summary required by RN-01 for international publication..."></textarea>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+              <button type="submit" class="btn-blue-solid">
+                Publicar Novo Convênio no Portal DRI
+              </button>
+              <button type="button" class="btn-row-act" onclick="openAppView('view-convenios', document.getElementById('tab-btn-convenios'))">
+                Ir para Aba 2 (Ver Cards Publicados)
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- =====================================================
+             MÓDULO ADMIN 4: DESPACHO DE CHAMADOS DRI (RF-08) & AUDITORIA
+             ===================================================== -->
+        <div class="admin-subpane" id="adm-pane-chamados">
+          <h3 style="font-size:1.05rem; color:var(--text-dark); margin-bottom:0.25rem;">
+            Central de Atendimento e Despacho de Solicitações de Orientação (RF-08)
+          </h3>
+          <p style="font-size:0.77rem; color:var(--text-muted); margin-bottom:0.9rem;">
+            Gerencie e responda aos chamados enviados pelos estudantes e docentes (novos chamados enviados na Aba 5 aparecem automaticamente abaixo).
+          </p>
+
+          <div class="admin-rows-list" id="admin-tickets-list" style="margin-bottom:1.4rem;"></div>
+
+          <h4 style="font-size:0.95rem; color:var(--text-dark); margin-bottom:0.5rem;">
+            Log de Auditoria de Governança da Sessão (RN-02 / LGPD RN-07)
+          </h4>
+          <div class="admin-rows-list" id="admin-audit-log-list"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ COMPACTO (IDÊNTICO À TELA 03 DO FIGMA) -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#ffffff;">DRI · Portal de Internacionalização — Universidade de Fortaleza</strong><br />
+        Av. Washington Soares, 1321 - Edson Queiroz · Contato DRI: +55 85 3477-3405 · international@unifor.br
+      </div>
+      <div style="text-align:right;">
+        Projeto 4 (Engenharia de Requisitos 2026.2) · <strong style="color:#ffffff;">requisitos-20262-grupo9</strong><br />
+        Ana Luíza Dos Santos Souza · Conformidade LGPD (RN-07) &amp; WCAG 2.1 AA
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentScale = 1;
+    let currentAdminFilter = 'ALL';
+
+    /* Dados dinâmicos de Governança DRI (CDU-02) */
+    const governanceItems = [
+      {
+        id: 1,
+        title: 'Dupla Titulação — Deggendorf Institute of Technology (Alemanha)',
+        langs: 'PT-BR · EN · ES',
+        revDate: '29/10/2026',
+        status: 'PUBLISHED',
+        statusLabel: 'PUBLICADO · VIGENTE'
+      },
+      {
+        id: 2,
+        title: 'Checklist de Visto Estudantil — Portugal (Consulado D4)',
+        langs: 'PT-BR · EN',
+        revDate: '15/03/2026',
+        status: 'WARNING',
+        statusLabel: 'REVISÃO SEMESTRAL PENDENTE (>180 dias)'
+      },
+      {
+        id: 3,
+        title: 'Fluxo Institucional de Aproveitamento de Disciplinas no Exterior',
+        langs: 'PT-BR · EN · ES',
+        revDate: '29/10/2026',
+        status: 'PUBLISHED',
+        statusLabel: 'PUBLICADO · VIGENTE'
+      },
+      {
+        id: 4,
+        title: 'Guia de Recepção, Moradia Segura e Hospedagem em Fortaleza',
+        langs: 'PT-BR (EN Pendente)',
+        revDate: '28/10/2026',
+        status: 'DRAFT',
+        statusLabel: 'EM RASCUNHO (Aguardando Aprovação EN - RN-01)'
+      },
+      {
+        id: 5,
+        title: 'Tabela de Estimativa de Despesas Mensais e Taxas Unifor 2026.2',
+        langs: 'PT-BR · EN',
+        revDate: '10/04/2026',
+        status: 'WARNING',
+        statusLabel: 'REVISÃO SEMESTRAL PENDENTE (>180 dias)'
+      }
+    ];
+
+    /* Repositório de Arquivos e Planilhas Importados pelo Gestor */
+    const importedFiles = [
+      {
+        id: 101,
+        filename: 'Edital_Mobilidade_Academica_2026_2_DRI.pdf',
+        size: '1.18 MB',
+        category: 'Edital Oficial de Mobilidade',
+        targetTab: 'Aba 2 — Convênios & Dupla Titulação',
+        langConformity: 'PT-BR · EN (Validado RN-01)',
+        uploadedAt: '29/10/2026 14:20',
+        published: true
+      },
+      {
+        id: 102,
+        filename: 'Matriz_Equivalencia_CCG_Deggendorf_2026.xlsx',
+        size: '340 KB',
+        category: 'Matriz de Equivalência Curricular',
+        targetTab: 'Aba 2 — Convênios & Dupla Titulação',
+        langConformity: 'PT-BR · EN (Validado RN-01)',
+        uploadedAt: '29/10/2026 15:05',
+        published: true
+      }
+    ];
+
+    /* Chamados de Orientação (RF-08) */
+    const guidanceTickets = [
+      {
+        protocol: 'DRI-2026-4812',
+        author: 'Mariana Alves (Administração · CCG)',
+        email: 'mariana.alves@edu.unifor.br',
+        profile: 'OUTGOING',
+        topic: 'Dupla Titulação',
+        message: 'Gostaria de confirmar se o comprovante da conta bloqueada alemã (Sperrkonto) para Deggendorf deve ser entregue antes da Carta de Aceite.',
+        status: 'OPEN',
+        reply: ''
+      },
+      {
+        protocol: 'DRI-2026-4819',
+        author: 'Lukas Meyer (Incoming · Alemanha)',
+        email: 'lukas.meyer@th-deg.de',
+        profile: 'INCOMING',
+        topic: 'Custos e Hospedagem',
+        message: 'Preciso de orientação sobre o registro na Polícia Federal em Fortaleza em até 90 dias após o desembarque e indicação de Buddy.',
+        status: 'OPEN',
+        reply: ''
+      },
+      {
+        protocol: 'DRI-2026-4825',
+        author: 'Prof. Ricardo Souza (CCT)',
+        email: 'ricardo.souza@unifor.br',
+        profile: 'DOCENTE',
+        topic: 'Aproveitamento de Disciplinas',
+        message: 'Encaminho processo de afastamento docente já aprovado pela Diretoria do CCT para catalogação oficial de missão junto ao Consórcio GU8.',
+        status: 'OPEN',
+        reply: ''
+      }
+    ];
+
+    /* Log de Auditoria de Governança */
+    const auditLogs = [
+      '26/11/2026 09:00 · [RN-02] Varredura automática identificou 2 conteúdos com revisão superior a 180 dias.',
+      '23/11/2026 16:30 · [CDU-02] Prof. Marcelo Ponte validou as regras financeiras e o fluxo de afastamento docente (Aba 4).'
+    ];
+
+    /* Dicionário de detalhes de convênios para o modal da Aba 2 */
+    const partnerDetailsMap = {
+      DIT: {
+        title: 'Ficha Técnica de Convênio: Deggendorf Institute of Technology (DIT — Alemanha)',
+        body: '• Modalidade: Dupla Titulação (Double Degree) para Administração e Comércio Exterior (CCG).\n• Matriz de Equivalência: O estudante cursa do 1º ao 5º semestre na Unifor e 2 semestres na Alemanha (DIT), obtendo o diploma brasileiro e o alemão.\n• Documentos Específicos: Certificado de Inglês B2, Histórico Unifor traduzido, Seguro-Saúde Alemão e Conta Bloqueada Consular (Sperrkonto).'
+      },
+      CESI: {
+        title: 'Ficha Técnica de Convênio: CESI École d\'Ingénieurs (Rouen — França)',
+        body: '• Modalidade: Dupla Titulação para Engenharias e Ciência da Computação (CCT).\n• Matriz de Equivalência: Cumprimento do ciclo básico na Unifor + formação integrada na França.\n• Documentos Específicos: Proficiência B2 em Francês ou Inglês, procedimento Campus France, Carta de Aceite CESI e Learning Agreement aprovado pela Coordenação CCT.'
+      },
+      COIMBRA: {
+        title: 'Ficha Técnica de Convênio: Universidade de Coimbra & ULisboa (Portugal)',
+        body: '• Modalidade: Intercâmbio Acadêmico Bilateral (Todos os Centros: CCJ, CCT, CCG e CCS).\n• Condição Financeira: Isenção de propinas/mensalidades na universidade portuguesa (pagamento apenas da taxa de inscrição e taxa de trancamento na Unifor).\n• Documentos Específicos: Passaporte, Visto de Estudante D4 (Consulado de Portugal), PB4/CDAM e Plano de Estudos assinado.'
+      }
+    };
+
+    function updateLoginStageScale() {
+      const screen = document.getElementById('unifor-login-screen');
+      if (!screen) return;
+      const scaleW = window.innerWidth / 1440;
+      const scaleH = window.innerHeight / 900;
+      const scale = Math.min(scaleW, scaleH);
+      screen.style.setProperty('--uo-scale', scale.toFixed(4));
+    }
+
+    window.addEventListener('resize', updateLoginStageScale);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLoginStageScale();
+      renderAdminAll();
+    });
+    updateLoginStageScale();
+
+    function changeFontSize(delta) {
+      if (delta === 0) {
+        currentScale = 1;
+      } else {
+        currentScale = Math.min(1.25, Math.max(0.88, currentScale + delta));
+      }
+      document.documentElement.style.setProperty('--font-scale', currentScale);
+    }
+
+    function toggleContrast() {
+      document.body.classList.toggle('high-contrast');
+      document.getElementById('btn-contrast').classList.toggle('active');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('uo-senha');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function fillDemoLogin(role) {
+      const matInput = document.getElementById('uo-matricula');
+      const passInput = document.getElementById('uo-senha');
+      if (role === 'admin') {
+        matInput.value = 'admin.dri';
+        passInput.value = '12345678';
+      } else {
+        matInput.value = '2410492';
+        passInput.value = '12345678';
+      }
+    }
+
+    function showUniforLoginScreen(show) {
+      const screen = document.getElementById('unifor-login-screen');
+      if (show) {
+        screen.classList.remove('hidden');
+        updateLoginStageScale();
+      } else {
+        screen.classList.add('hidden');
+      }
+    }
+
+    let isCurrentUserAdmin = false;
+
+    function logoutToLogin() {
+      isCurrentUserAdmin = false;
+      const adminTab = document.getElementById('tab-btn-admin');
+      if (adminTab) adminTab.style.display = 'none';
+      document.body.classList.remove('admin-mode-active');
+      document.getElementById('uo-matricula').value = '';
+      document.getElementById('uo-senha').value = '';
+      showUniforLoginScreen(true);
+    }
+
+    function handleUniforOnlineLogin(e) {
+      e.preventDefault();
+      const rawUser = (document.getElementById('uo-matricula').value || '').trim().toLowerCase();
+      const isAdmin =
+        rawUser === 'admin.dri' ||
+        rawUser === '900100' ||
+        rawUser.includes('admin') ||
+        rawUser.includes('dri') ||
+        rawUser.includes('gestor') ||
+        rawUser.includes('marcelo');
+
+      isCurrentUserAdmin = isAdmin;
+      const adminTab = document.getElementById('tab-btn-admin');
+      if (adminTab) {
+        adminTab.style.display = isAdmin ? 'inline-flex' : 'none';
+      }
+
+      showUniforLoginScreen(false);
+
+      const sessionLabel = document.getElementById('session-user-indicator');
+      if (isAdmin) {
+        const loginUsed = rawUser || 'admin.dri';
+        sessionLabel.textContent = 'Sessão: Prof. Marcelo Ponte · Administrador DRI (' + loginUsed + ')';
+        document.getElementById('admin-active-login').textContent = loginUsed;
+        openAppView('view-admin', adminTab);
+        showAdminToast('Autenticado com Perfil Administrador de Governança DRI (' + loginUsed + '). Bem-vindo à Tela de Administração!');
+      } else {
+        const studentMat = rawUser || '2410492';
+        sessionLabel.textContent = 'Sessão: Comunidade Acadêmica (' + studentMat + ')';
+        openAppView('view-inicio', document.getElementById('tab-btn-inicio'));
+      }
+    }
+
+    function openAppView(viewId, tabBtn) {
+      if (viewId === 'view-admin' && !isCurrentUserAdmin) {
+        viewId = 'view-inicio';
+        tabBtn = document.getElementById('tab-btn-inicio');
+      }
+
+      document.querySelectorAll('.app-tab-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+
+      document.querySelectorAll('.capsule-tab').forEach(b => b.classList.remove('active'));
+      if (tabBtn) {
+        tabBtn.classList.add('active');
+      } else if (viewId === 'view-admin') {
+        const adminTab = document.getElementById('tab-btn-admin');
+        if (adminTab) adminTab.classList.add('active');
+      }
+
+      if (viewId === 'view-admin') {
+        document.body.classList.add('admin-mode-active');
+        renderAdminAll();
+      } else {
+        document.body.classList.remove('admin-mode-active');
+      }
+    }
+
+    function openAdminSubPane(paneId, btn) {
+      document.querySelectorAll('.admin-subtab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.admin-subpane').forEach(p => p.classList.remove('active'));
+      document.getElementById(paneId).classList.add('active');
+    }
+
+    function showAdminToast(msg) {
+      const box = document.getElementById('admin-action-toast');
+      document.getElementById('admin-toast-text').textContent = msg;
+      box.classList.add('show');
+    }
+
+    const STORAGE_KEY_DRI = 'dri_unifor_portal_state_v2';
+    let lastParsedReportRows = [];
+    let lastParsedFileName = '';
+
+    function saveAdminState() {
+      try {
+        const serializableFiles = importedFiles.map(f => ({
+          id: f.id,
+          filename: f.filename,
+          size: f.size,
+          category: f.category,
+          targetTab: f.targetTab,
+          langConformity: f.langConformity,
+          uploadedAt: f.uploadedAt,
+          published: f.published,
+          previewType: f.previewType || 'meta',
+          parsedRows: f.parsedRows || null,
+          textSnippet: f.textSnippet || null
+        }));
+        localStorage.setItem(STORAGE_KEY_DRI, JSON.stringify({
+          governanceItems,
+          importedFiles: serializableFiles,
+          guidanceTickets,
+          auditLogs
+        }));
+      } catch (err) {}
+    }
+
+    function loadAdminState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DRI);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.governanceItems)) {
+          governanceItems.length = 0;
+          governanceItems.push(...data.governanceItems);
+        }
+        if (Array.isArray(data.importedFiles)) {
+          importedFiles.length = 0;
+          importedFiles.push(...data.importedFiles);
+        }
+        if (Array.isArray(data.guidanceTickets)) {
+          guidanceTickets.length = 0;
+          guidanceTickets.push(...data.guidanceTickets);
+        }
+        if (Array.isArray(data.auditLogs)) {
+          auditLogs.length = 0;
+          auditLogs.push(...data.auditLogs);
+        }
+      } catch (err) {}
+    }
+
+    function resetAdminState() {
+      if (!confirm('Restaurar todos os dados da demonstração (conteúdos, arquivos importados e chamados) para o estado inicial?')) return;
+      localStorage.removeItem(STORAGE_KEY_DRI);
+      window.location.reload();
+    }
+
+    loadAdminState();
+
+    function logAdminAction(text) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      auditLogs.unshift('26/11/2026 ' + hh + ':' + mm + ' · ' + text);
+      renderAdminAuditLogs();
+      saveAdminState();
+    }
+
+    function renderAdminKPIs() {
+      const publishedDocs = 25 + governanceItems.filter(i => i.status === 'PUBLISHED').length + importedFiles.filter(f => f.published).length - 2;
+      const warnings = governanceItems.filter(i => i.status === 'WARNING').length;
+      const drafts = governanceItems.filter(i => i.status === 'DRAFT').length;
+      const openTickets = guidanceTickets.filter(t => t.status === 'OPEN').length;
+      const pct = drafts === 0 ? 100 : Math.min(99, Math.round(((governanceItems.length - drafts) / governanceItems.length) * 100));
+
+      document.getElementById('kpi-published-count').textContent = publishedDocs;
+      document.getElementById('kpi-multilang-pct').textContent = pct + '%';
+      document.getElementById('kpi-alerts-count').textContent = warnings + ' Alerta(s) (RN-02)';
+      document.getElementById('kpi-alerts-count').style.color = warnings === 0 ? 'var(--unifor-green)' : 'var(--unifor-amber)';
+      document.getElementById('kpi-tickets-count').textContent = openTickets + ' Chamado(s)';
+
+      const bCont = document.getElementById('badge-count-conteudos');
+      const bFiles = document.getElementById('badge-count-files');
+      const bTickets = document.getElementById('badge-count-tickets');
+      if (bCont) bCont.textContent = governanceItems.length;
+      if (bFiles) bFiles.textContent = importedFiles.length;
+      if (bTickets) bTickets.textContent = openTickets;
+    }
+
+    function filterAdminRows(filterType, btn) {
+      currentAdminFilter = filterType;
+      document.querySelectorAll('.admin-filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAdminGovernanceList();
+    }
+
+    function renderAdminGovernanceList() {
+      const container = document.getElementById('admin-governance-list');
+      if (!container) return;
+      const searchEl = document.getElementById('admin-search-input');
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+      const filtered = governanceItems.filter(item => {
+        const matchStatus = currentAdminFilter === 'ALL' || item.status === currentAdminFilter;
+        const matchText = !q || (item.title + ' ' + item.langs + ' ' + item.statusLabel).toLowerCase().includes(q);
+        return matchStatus && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="admin-row-card" style="justify-content:center; color:var(--text-muted); font-size:0.82rem;">Nenhum registro encontrado para o filtro/busca atual.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const tagClass =
+          item.status === 'PUBLISHED' ? 'published' :
+          item.status === 'WARNING' ? 'warning' :
+          item.status === 'DRAFT' ? 'draft' : 'archived';
+
+        let actionBtns = '';
+        if (item.status === 'WARNING') {
+          actionBtns += `<button type="button" class="btn-row-act act-amber" onclick="renewItemValidity(${item.id})">Renovar Vigência (RN-02)</button>`;
+        }
+        if (item.status === 'DRAFT') {
+          actionBtns += `<button type="button" class="btn-row-act act-green" onclick="approveTranslation(${item.id})">Aprovar EN &amp; Publicar (RN-01)</button>`;
+        }
+        actionBtns += `<button type="button" class="btn-row-act" onclick="openAdminInlineEditor(${item.id})">Editar</button>`;
+        if (item.status === 'PUBLISHED') {
+          actionBtns += `<button type="button" class="btn-row-act" onclick="toggleArchiveItem(${item.id})">Despublicar</button>`;
+        } else if (item.status === 'ARCHIVED') {
+          actionBtns += `<button type="button" class="btn-row-act act-blue" onclick="toggleArchiveItem(${item.id})">Republicar</button>`;
+        }
+
+        return `
+          <div class="admin-row-card">
+            <div class="admin-row-info">
+              <div class="admin-row-title">${idx + 1}. ${item.title}</div>
+              <div class="admin-row-meta">
+                <span><strong>Idiomas:</strong> ${item.langs}</span>
+                <span><strong>Última Revisão:</strong> ${item.revDate}</span>
+                <span class="status-tag ${tagClass}">${item.statusLabel}</span>
+              </div>
+            </div>
+            <div class="admin-row-actions">
+              ${actionBtns}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renewItemValidity(id) {
+      const item = governanceItems.find(i => i.id === id);
+      if (!item) return;
+      item.revDate = '26/11/2026';
+      item.status = 'PUBLISHED';
+      item.statusLabel = 'PUBLICADO · VIGENTE (Renovado RN-02)';
+      logAdminAction('[RN-02] Vigência semestral renovada por +180 dias para: "' + item.title + '".');
+      showAdminToast('Vigência semestral (RN-02) renovada com sucesso para "' + item.title + '"!');
+      renderAdminAll();
+    }
+
+    function approveTranslation(id) {
+      const item = governanceItems.find(i => i.id === id);
+      if (!item) return;
+      item.langs = 'PT-BR · EN';
+      item.revDate = '26/11/2026';
+      item.status = 'PUBLISHED';
+      item.statusLabel = 'PUBLICADO · PARIDADE PT/EN VALIDADA (RN-01)';
+      logAdminAction('[RN-01] Tradução em Inglês aprovada e conteúdo publicado: "' + item.title + '".');
+      showAdminToast('Tradução em Inglês (RN-01) aprovada e conteúdo publicado no Portal DRI!');
+      renderAdminAll();
+    }
+
+    function toggleArchiveItem(id) {
+      const item = governanceItems.find(i => i.id === id);
+      if (!item) return;
+      if (item.status === 'PUBLISHED') {
+        item.status = 'DRAFT';
+        item.statusLabel = 'EM RASCUNHO (Pausado pelo Gestor)';
+        logAdminAction('[CDU-02] Conteúdo movido para rascunho: "' + item.title + '".');
+        showAdminToast('Conteúdo movido para Rascunho.');
+      } else {
+        item.status = 'PUBLISHED';
+        item.revDate = '26/11/2026';
+        item.statusLabel = 'PUBLICADO · VIGENTE';
+        logAdminAction('[CDU-02] Conteúdo republicado no portal: "' + item.title + '".');
+        showAdminToast('Conteúdo republicado com sucesso!');
+      }
+      renderAdminAll();
+    }
+
+    function openAdminInlineEditor(id) {
+      const item = governanceItems.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('edit-item-id').value = item.id;
+      document.getElementById('edit-item-title').value = item.title;
+      document.getElementById('edit-item-langs').value =
+        item.langs.includes('ES') ? 'PT-BR · EN · ES' :
+        item.langs.includes('Pendente') ? 'PT-BR (EN Pendente)' : 'PT-BR · EN';
+      document.getElementById('edit-item-status').value = item.status;
+      document.getElementById('admin-inline-editor').classList.add('open');
+    }
+
+    function closeAdminInlineEditor() {
+      document.getElementById('admin-inline-editor').classList.remove('open');
+    }
+
+    function saveAdminInlineEdit() {
+      const id = Number(document.getElementById('edit-item-id').value);
+      const item = governanceItems.find(i => i.id === id);
+      if (!item) return;
+      item.title = document.getElementById('edit-item-title').value.trim() || item.title;
+      item.langs = document.getElementById('edit-item-langs').value;
+      item.status = document.getElementById('edit-item-status').value;
+      item.revDate = '26/11/2026';
+      item.statusLabel =
+        item.status === 'PUBLISHED' ? 'PUBLICADO · VIGENTE' :
+        item.status === 'WARNING' ? 'REVISÃO SEMESTRAL PENDENTE (>180 dias)' :
+        'EM RASCUNHO (Aguardando Aprovação)';
+      closeAdminInlineEditor();
+      logAdminAction('[CDU-02] Registro editado manualmente pelo administrador: "' + item.title + '".');
+      showAdminToast('Alterações salvas com sucesso no registro "' + item.title + '"!');
+      renderAdminAll();
+    }
+
+    function runSemesterSweep() {
+      let count = 0;
+      governanceItems.forEach(item => {
+        if (item.status === 'WARNING') {
+          item.status = 'PUBLISHED';
+          item.revDate = '26/11/2026';
+          item.statusLabel = 'PUBLICADO · VIGENTE (Validado em Lote RN-02)';
+          count++;
+        }
+      });
+      logAdminAction('[RN-02] Validação semestral em lote executada (' + count + ' itens renovados por +180 dias).');
+      showAdminToast(count > 0
+        ? 'Varredura Semestral (RN-02) concluída: ' + count + ' conteúdo(s) tiveram sua vigência renovada para 26/11/2026!'
+        : 'Todos os conteúdos já estão dentro do prazo semestral de 180 dias (RN-02)!');
+      renderAdminAll();
+    }
+
+    /* =========================================================
+       MÓDULO 2: IMPORTAÇÃO REAL DE RELATÓRIOS, CSV, JSON, PDF E PLANILHAS
+       ========================================================= */
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('admin-dropzone').classList.add('dragover');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('admin-dropzone').classList.remove('dragover');
+    }
+
+    function handleFileDrop(e) {
+      e.preventDefault();
+      document.getElementById('admin-dropzone').classList.remove('dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        processUploadedFiles(e.dataTransfer.files);
+      }
+    }
+
+    function handleRealFileSelect(e) {
+      if (e.target.files && e.target.files.length > 0) {
+        processUploadedFiles(e.target.files);
+        e.target.value = '';
+      }
+    }
+
+    function parseCSVText(text) {
+      const clean = text.replace(/^\uFEFF/, '').trim();
+      const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length === 0) return [];
+      const sep = lines[0].includes(';') ? ';' : ',';
+      return lines.map(line => line.split(sep).map(cell => cell.replace(/^"|"$/g, '').trim()));
+    }
+
+    function downloadSampleCSVTemplate() {
+      const sampleRows = [
+        ['Instituicao_ou_Guia', 'Pais_Destino', 'Modalidade', 'Idiomas_RN01', 'Status'],
+        ['University of Porto (UPorto)', 'Portugal - Porto', 'Convenio Bilateral', 'PT-BR · EN', 'PUBLICADO'],
+        ['Universidad de Salamanca (USAL)', 'Espanha - Salamanca', 'Top Espanha / Mobilidade', 'PT-BR · EN · ES', 'PUBLICADO'],
+        ['Technische Hochschule Deggendorf', 'Alemanha - Deggendorf', 'Dupla Titulacao', 'PT-BR · EN', 'REVISAO_PENDENTE']
+      ];
+      const csv = '\uFEFF' + sampleRows.map(r => r.join(';')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Modelo_Relatorio_DRI_Unifor_2027.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showAdminToast('Modelo "Modelo_Relatorio_DRI_Unifor_2027.csv" baixado! Agora você pode jogá-lo na área de upload para ver a leitura real da tabela.');
+    }
+
+    function processUploadedFiles(fileList) {
+      const category = document.getElementById('upload-doc-type').value;
+      const targetTab = document.getElementById('upload-target-tab').value;
+      const langConf = document.getElementById('upload-lang-conformity').value;
+
+      Array.from(fileList).forEach(file => {
+        const sizeKB = Math.max(1, Math.round(file.size / 1024));
+        const sizeStr = sizeKB > 1024 ? (sizeKB / 1024).toFixed(2) + ' MB' : sizeKB + ' KB';
+        const ext = file.name.split('.').pop().toLowerCase();
+        const blobUrl = URL.createObjectURL(file);
+
+        if (ext === 'csv' || ext === 'txt' || ext === 'json') {
+          const reader = new FileReader();
+          reader.onload = function(evt) {
+            const rawText = evt.target.result || '';
+            let parsedRows = null;
+            let previewType = 'text';
+            if (ext === 'csv') {
+              parsedRows = parseCSVText(rawText);
+              previewType = 'csv';
+            } else if (ext === 'json') {
+              previewType = 'json';
+            }
+            const rec = addImportedFileRecord(file.name, sizeStr, category, targetTab, langConf, {
+              blobUrl,
+              previewType,
+              parsedRows,
+              textSnippet: rawText.slice(0, 3000)
+            });
+            openFilePreview(rec);
+          };
+          reader.readAsText(file, 'UTF-8');
+        } else {
+          const rec = addImportedFileRecord(file.name, sizeStr, category, targetTab, langConf, {
+            blobUrl,
+            previewType: ext === 'pdf' ? 'pdf' : 'meta',
+            parsedRows: null,
+            textSnippet: null
+          });
+          openFilePreview(rec);
+        }
+      });
+    }
+
+    function simulateFileImport(filename, sizeStr, category, targetTab) {
+      const langConf = document.getElementById('upload-lang-conformity').value;
+      const isCSV = filename.toLowerCase().endsWith('.csv');
+      const simulatedRows = isCSV ? [
+        ['Instituição / Programa', 'País / Cidade', 'Centro Unifor', 'Idioma (RN-01)', 'Vagas 2027.1'],
+        ['Deggendorf Institute (DIT)', 'Alemanha · Deggendorf', 'CCG (Adm / Com. Ext)', 'Inglês B2', '8 vagas'],
+        ['CESI École d\'Ingénieurs', 'França · Rouen', 'CCT (Engenharias / Comp)', 'Francês ou Inglês B2', '6 vagas'],
+        ['Universidade de Coimbra', 'Portugal · Coimbra', 'CCJ / CCT / CCG / CCS', 'Português', '15 vagas']
+      ] : null;
+
+      const rec = addImportedFileRecord(filename, sizeStr, category, targetTab, langConf, {
+        blobUrl: null,
+        previewType: isCSV ? 'csv' : 'simulated-pdf',
+        parsedRows: simulatedRows,
+        textSnippet: isCSV ? null : 'Documento institucional validado pela Governança DRI Unifor. Contém regras de isenção de taxas acadêmicas no exterior, prazos de candidatura 2027.1 e paridade bilíngue PT-BR / EN (RN-01).'
+      });
+      openFilePreview(rec);
+    }
+
+    function addImportedFileRecord(filename, sizeStr, category, targetTab, langConf, extra = {}) {
+      const isBilingual = !langConf.includes('Apenas PT-BR');
+      const newFile = {
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        filename,
+        size: sizeStr,
+        category,
+        targetTab,
+        langConformity: langConf,
+        uploadedAt: '26/11/2026 Agora',
+        published: isBilingual,
+        blobUrl: extra.blobUrl || null,
+        previewType: extra.previewType || 'meta',
+        parsedRows: extra.parsedRows || null,
+        textSnippet: extra.textSnippet || null
+      };
+      importedFiles.unshift(newFile);
+
+      governanceItems.unshift({
+        id: Date.now() + Math.floor(Math.random() * 500),
+        title: '[Relatório/Arquivo] ' + filename + ' (' + category + ')',
+        langs: isBilingual ? 'PT-BR · EN' : 'PT-BR (EN Pendente)',
+        revDate: '26/11/2026',
+        status: isBilingual ? 'PUBLISHED' : 'DRAFT',
+        statusLabel: isBilingual ? 'PUBLICADO · ARQUIVO VINCULADO' : 'EM RASCUNHO (Requer Tradução EN - RN-01)'
+      });
+
+      logAdminAction('[IMPORTAÇÃO] Arquivo "' + filename + '" (' + sizeStr + ') importado e vinculado à ' + targetTab + '.');
+      showAdminToast('Relatório/Arquivo "' + filename + '" (' + sizeStr + ') lido e importado com sucesso!');
+      renderAdminAll();
+      return newFile;
+    }
+
+    function openFilePreview(file) {
+      const box = document.getElementById('report-preview-box');
+      const titleEl = document.getElementById('report-preview-title');
+      const metaEl = document.getElementById('report-preview-meta');
+      const contentEl = document.getElementById('report-preview-content');
+      const btnImportRows = document.getElementById('btn-import-csv-rows');
+      const btnOpenBlob = document.getElementById('btn-open-blob-file');
+
+      titleEl.textContent = 'Visualização do Arquivo: ' + file.filename;
+      metaEl.textContent = 'Tamanho: ' + file.size + ' · Categoria: ' + file.category + ' · Destino: ' + file.targetTab + ' · Idioma: ' + file.langConformity;
+
+      btnImportRows.style.display = 'none';
+      btnOpenBlob.style.display = 'none';
+      lastParsedReportRows = [];
+      lastParsedFileName = file.filename;
+
+      if (file.blobUrl) {
+        btnOpenBlob.href = file.blobUrl;
+        btnOpenBlob.style.display = 'inline-block';
+      }
+
+      if (file.previewType === 'csv' && file.parsedRows && file.parsedRows.length > 0) {
+        const headers = file.parsedRows[0];
+        const bodyRows = file.parsedRows.slice(1, 21);
+        lastParsedReportRows = bodyRows;
+        if (bodyRows.length > 0) {
+          btnImportRows.style.display = 'inline-block';
+        }
+        contentEl.innerHTML = `
+          <div style="font-size:0.76rem; color:#166534; font-weight:700; margin-bottom:0.45rem;">
+            Leitura real concluída: ${bodyRows.length} linha(s) e ${headers.length} coluna(s) detectadas no relatório CSV.
+          </div>
+          <div class="report-table-wrap">
+            <table class="report-preview-table">
+              <thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${bodyRows.map(r => `<tr>${headers.map((_, idx) => `<td>${r[idx] || ''}</td>`).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (file.previewType === 'pdf' && file.blobUrl) {
+        contentEl.innerHTML = `
+          <iframe src="${file.blobUrl}" style="width:100%; height:360px; border:1px solid #cbd5e1; border-radius:8px;" title="Prévia do PDF"></iframe>
+        `;
+      } else if ((file.previewType === 'json' || file.previewType === 'text') && file.textSnippet) {
+        contentEl.innerHTML = `
+          <pre style="background:#0f172a; color:#e2e8f0; padding:0.85rem; border-radius:8px; font-size:0.74rem; max-height:260px; overflow:auto;">${file.textSnippet.replace(/</g, '&lt;')}</pre>
+        `;
+      } else {
+        contentEl.innerHTML = `
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.85rem; font-size:0.8rem; color:var(--text-slate); line-height:1.55;">
+            <strong>Status de Validação DRI:</strong> Arquivo íntegro e vinculado à <strong>${file.targetTab}</strong>.<br />
+            ${file.textSnippet || 'Metadados verificados pela Governança DRI (RN-01 / RN-02). Clique em "Abrir / Baixar Arquivo" se desejar abrir o documento original.'}
+          </div>
+        `;
+      }
+
+      box.classList.add('open');
+    }
+
+    function importParsedRowsToGovernance() {
+      if (!lastParsedReportRows || lastParsedReportRows.length === 0) return;
+      let added = 0;
+      lastParsedReportRows.forEach((row, i) => {
+        const label = row.filter(Boolean).slice(0, 3).join(' — ');
+        if (!label) return;
+        governanceItems.unshift({
+          id: Date.now() + i + Math.floor(Math.random() * 1000),
+          title: '[Importado CSV] ' + label,
+          langs: 'PT-BR · EN',
+          revDate: '26/11/2026',
+          status: 'PUBLISHED',
+          statusLabel: 'PUBLICADO · IMPORTADO VIA RELATÓRIO'
+        });
+        added++;
+      });
+      logAdminAction('[RELATÓRIO CSV] ' + added + ' registro(s) extraídos de "' + lastParsedFileName + '" e publicados na Governança DRI.');
+      showAdminToast(added + ' registro(s) do relatório "' + lastParsedFileName + '" foram importados direto para a aba 1 (Governança de Conteúdos)!');
+      document.getElementById('btn-import-csv-rows').style.display = 'none';
+      renderAdminAll();
+    }
+
+    function renderAdminImportedFiles() {
+      const container = document.getElementById('admin-imported-files-list');
+      if (!container) return;
+      container.innerHTML = importedFiles.map(file => `
+        <div class="admin-row-card">
+          <div class="admin-row-info">
+            <div class="admin-row-title">${file.filename} <span style="font-weight:500; color:var(--text-muted);">(${file.size})</span></div>
+            <div class="admin-row-meta">
+              <span><strong>Tipo:</strong> ${file.category}</span>
+              <span><strong>Destino:</strong> ${file.targetTab}</span>
+              <span><strong>Idioma:</strong> ${file.langConformity}</span>
+              <span class="status-tag ${file.published ? 'published' : 'draft'}">
+                ${file.published ? 'VINCULADO E PUBLICADO NO PORTAL' : 'RASCUNHO (AGUARDANDO EN)'}
+              </span>
+            </div>
+          </div>
+          <div class="admin-row-actions">
+            <button type="button" class="btn-row-act act-blue" onclick="inspectImportedFile(${file.id})">Visualizar Relatório</button>
+            <button type="button" class="btn-row-act" onclick="removeImportedFile(${file.id})">Remover</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function inspectImportedFile(id) {
+      const f = importedFiles.find(x => x.id === id);
+      if (!f) return;
+      openFilePreview(f);
+    }
+
+    function removeImportedFile(id) {
+      const idx = importedFiles.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const removed = importedFiles.splice(idx, 1)[0];
+      logAdminAction('[IMPORTAÇÃO] Arquivo "' + removed.filename + '" removido pelo administrador.');
+      showAdminToast('Arquivo "' + removed.filename + '" removido do repositório.');
+      renderAdminAll();
+    }
+
+    /* =========================================================
+       MÓDULO 3: CADASTRAR NOVO CONVÊNIO (ADICIONA CARD AO VIVO NA ABA 2)
+       ========================================================= */
+    function fillSampleNewPartner() {
+      document.getElementById('new-partner-name').value = 'Politecnico di Milano (PoliMi)';
+      document.getElementById('new-partner-country').value = 'Itália · Milão';
+      document.getElementById('new-partner-mod').value = 'Dupla Titulação';
+      document.getElementById('new-partner-courses').value = 'Arquitetura, Engenharias e Computação (CCT)';
+      document.getElementById('new-partner-lang').value = 'Inglês B2 ou Italiano B1 · Duração: 2 Semestres';
+      document.getElementById('new-partner-prereq').value = 'Mínimo 5º semestre concluído na Unifor e PMG ≥ 7,5';
+      document.getElementById('new-partner-desc-pt').value = 'Acordo de dupla diplomação entre Unifor e Politecnico di Milano com isenção de taxas acadêmicas no destino e aproveitamento integral de créditos.';
+      document.getElementById('new-partner-desc-en').value = 'Double degree agreement between Unifor and Politecnico di Milano with tuition fee waiver at the host university and full credit recognition.';
+    }
+
+    function handleCreateNewPartner(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-partner-name').value.trim();
+      const country = document.getElementById('new-partner-country').value.trim();
+      const mod = document.getElementById('new-partner-mod').value;
+      const courses = document.getElementById('new-partner-courses').value.trim();
+      const lang = document.getElementById('new-partner-lang').value.trim();
+      const prereq = document.getElementById('new-partner-prereq').value.trim();
+      const descPt = document.getElementById('new-partner-desc-pt').value.trim();
+      const descEn = document.getElementById('new-partner-desc-en').value.trim();
+
+      if (!descEn) {
+        alert('Bloqueio RN-01: A descrição em Inglês (EN) é obrigatória para publicar um novo convênio internacional.');
+        return;
+      }
+
+      const code = 'PARTNER_' + Date.now();
+      partnerDetailsMap[code] = {
+        title: 'Ficha Técnica de Convênio: ' + name + ' (' + country + ')',
+        body: '• Modalidade: ' + mod + ' — Cursos: ' + courses + '.\n• Requisitos: ' + lang + ' | ' + prereq + '.\n• Diretrizes (PT-BR): ' + descPt + '\n• International Guidelines (EN - RN-01): ' + descEn
+      };
+
+      const grid = document.getElementById('programs-grid');
+      const card = document.createElement('article');
+      card.className = 'partner-card';
+      const badgeClass = mod === 'Convênio Bilateral' ? 'badge-mod bilateral' : 'badge-mod';
+      card.innerHTML = `
+        <div>
+          <div class="partner-top">
+            <span class="${badgeClass}">${mod}</span>
+            <span class="partner-country">${country}</span>
+          </div>
+          <h3>${name}</h3>
+          <p class="partner-desc">${descPt}</p>
+        </div>
+        <div class="partner-specs-box">
+          <div><strong>Cursos Elegíveis: ${courses}</strong></div>
+          <div style="color:#475569;">Idioma Exigido: ${lang}</div>
+          <div style="color:#003b82;">Pré-requisito: ${prereq}</div>
+        </div>
+        <button type="button" class="btn-partner-detail" onclick="showPartnerDetails('${code}')">
+          Consultar Equivalência e Documentos
+        </button>
+      `;
+      grid.prepend(card);
+
+      governanceItems.unshift({
+        id: Date.now(),
+        title: mod + ' — ' + name + ' (' + country + ')',
+        langs: 'PT-BR · EN',
+        revDate: '26/11/2026',
+        status: 'PUBLISHED',
+        statusLabel: 'PUBLICADO · NOVO CONVÊNIO'
+      });
+
+      logAdminAction('[NOVO CONVÊNIO] Instituição "' + name + '" (' + country + ') cadastrada e publicada na Aba 2 com paridade PT/EN.');
+      showAdminToast('Novo convênio "' + name + '" publicado com sucesso! Ele já está disponível na Aba 2 (Convênios & Dupla Titulação).');
+      e.target.reset();
+      renderAdminAll();
+    }
+
+    /* =========================================================
+       MÓDULO 4: DESPACHO DE CHAMADOS (RF-08) & EXPORTAÇÃO REAL (EXCEL CSV + PDF)
+       ========================================================= */
+    function renderAdminTickets() {
+      const container = document.getElementById('admin-tickets-list');
+      if (!container) return;
+      container.innerHTML = guidanceTickets.map((t, index) => `
+        <div class="admin-row-card" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div class="admin-row-title">
+              Protocolo ${t.protocol} — ${t.author} <span style="font-weight:500; color:var(--text-muted);">(${t.email})</span>
+            </div>
+            <span class="status-tag ${t.status === 'OPEN' ? 'warning' : 'published'}">
+              ${t.status === 'OPEN' ? 'AGUARDANDO PARECER DRI' : 'ATENDIDO / CONCLUÍDO'}
+            </span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-slate); margin:0.25rem 0;">
+            <strong>Perfil:</strong> ${t.profile} &nbsp;|&nbsp; <strong>Tema:</strong> ${t.topic}<br />
+            <strong>Mensagem:</strong> "${t.message}"
+          </div>
+          ${t.status === 'OPEN' ? `
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.35rem;">
+              <input
+                type="text"
+                id="ticket-reply-${index}"
+                placeholder="Digite o parecer oficial da DRI para enviar ao solicitante..."
+                style="flex:1; min-width:240px; padding:0.45rem 0.7rem; border:1px solid #cbd5e1; border-radius:7px; font-size:0.78rem;"
+              />
+              <button type="button" class="btn-row-act" onclick="fillStandardTicketReply(${index})">
+                Inserir Resposta Padrão DRI
+              </button>
+              <button type="button" class="btn-row-act act-green" onclick="resolveTicket(${index})">
+                Enviar Parecer e Concluir
+              </button>
+            </div>
+          ` : `
+            <div style="font-size:0.77rem; background:#dcfce7; color:#166534; padding:0.45rem 0.75rem; border-radius:7px; margin-top:0.25rem;">
+              <strong>Parecer DRI Enviado:</strong> ${t.reply}
+            </div>
+          `}
+        </div>
+      `).join('');
+    }
+
+    function fillStandardTicketReply(index) {
+      const t = guidanceTickets[index];
+      const input = document.getElementById('ticket-reply-' + index);
+      if (!input) return;
+      input.value = 'Prezado(a), a DRI analisou sua solicitação (' + t.topic + '). Seu processo está em conformidade com o edital 2026.2; compareça ao atendimento DRI ou verifique o documento anexado.';
+    }
+
+    function resolveTicket(index) {
+      const t = guidanceTickets[index];
+      const input = document.getElementById('ticket-reply-' + index);
+      const replyText = (input && input.value.trim()) || 'Solicitação atendida e despachada pela equipe da DRI.';
+      t.status = 'RESOLVED';
+      t.reply = replyText;
+      logAdminAction('[RF-08] Chamado ' + t.protocol + ' (' + t.author + ') respondido e concluído pelo gestor.');
+      showAdminToast('Parecer enviado e chamado ' + t.protocol + ' marcado como Concluído!');
+      renderAdminAll();
+    }
+
+    function renderAdminAuditLogs() {
+      const container = document.getElementById('admin-audit-log-list');
+      if (!container) return;
+      container.innerHTML = auditLogs.map(log => `
+        <div class="admin-row-card" style="padding:0.65rem 1rem; font-size:0.78rem; font-weight:600; color:var(--text-slate);">
+          ${log}
+        </div>
+      `).join('');
+    }
+
+    function exportGovernanceCSV() {
+      const esc = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+      const lines = [
+        'RELATÓRIO EXECUTIVO DE GOVERNANÇA — PORTAL DRI UNIFOR (CDU-02)',
+        'Responsável;Prof. Marcelo Ponte (admin.dri);Data;26/11/2026',
+        '',
+        '1. GOVERNANÇA DE CONTEÚDOS E REGRAS (RN-01 / RN-02 / RN-03)',
+        ['ID', 'Título', 'Idiomas', 'Última Revisão', 'Status'].join(';'),
+        ...governanceItems.map(i => [i.id, esc(i.title), esc(i.langs), i.revDate, esc(i.statusLabel)].join(';')),
+        '',
+        '2. ARQUIVOS E RELATÓRIOS IMPORTADOS',
+        ['Arquivo', 'Tamanho', 'Categoria', 'Destino no Portal', 'Idioma'].join(';'),
+        ...importedFiles.map(f => [esc(f.filename), esc(f.size), esc(f.category), esc(f.targetTab), esc(f.langConformity)].join(';')),
+        '',
+        '3. CHAMADOS DE ORIENTAÇÃO DRI (RF-08)',
+        ['Protocolo', 'Solicitante', 'Perfil', 'Tema', 'Status', 'Parecer DRI'].join(';'),
+        ...guidanceTickets.map(t => [t.protocol, esc(t.author), t.profile, esc(t.topic), t.status === 'OPEN' ? 'ABERTO' : 'CONCLUÍDO', esc(t.reply)].join(';')),
+        '',
+        '4. LOG DE AUDITORIA DA SESSÃO',
+        ...auditLogs.map(l => esc(l))
+      ];
+
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Relatorio_Completo_Governanca_DRI_Unifor_2026_2.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      logAdminAction('[EXPORTAÇÃO EXCEL] Relatório completo de Governança DRI (.CSV UTF-8) gerado e baixado.');
+      showAdminToast('Relatório completo "Relatorio_Completo_Governanca_DRI_Unifor_2026_2.csv" baixado (compatível com Excel PT-BR)!');
+    }
+
+    function exportGovernancePDFReport() {
+      const win = window.open('', '_blank', 'width=980,height=760');
+      if (!win) {
+        alert('Permita pop-ups no navegador para abrir o Relatório Executivo para impressão/PDF.');
+        return;
+      }
+      const pubCount = document.getElementById('kpi-published-count').textContent;
+      const langPct = document.getElementById('kpi-multilang-pct').textContent;
+      const alertsCount = document.getElementById('kpi-alerts-count').textContent;
+      const ticketsCount = document.getElementById('kpi-tickets-count').textContent;
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Relatório Executivo de Governança — DRI Unifor</title>
+          <style>
+            body { font-family: Arial, sans-serif; color: #0f172a; padding: 32px; line-height: 1.45; }
+            .hdr { border-bottom: 3px solid #0044ff; padding-bottom: 14px; margin-bottom: 20px; display:flex; justify-content:space-between; align-items:flex-end; }
+            .hdr h1 { margin: 0; font-size: 20px; color: #0c2482; }
+            .hdr p { margin: 4px 0 0; font-size: 12px; color: #475569; }
+            .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+            .kpi { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; background: #f8fafc; }
+            .kpi small { display:block; font-size: 11px; color: #64748b; }
+            .kpi strong { font-size: 18px; color: #0c2482; }
+            h2 { font-size: 14px; color: #0c2482; border-left: 4px solid #0044ff; padding-left: 8px; margin: 18px 0 8px; }
+            table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 14px; }
+            th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+            th { background: #eff6ff; color: #0c2482; }
+            ul { font-size: 11.5px; padding-left: 18px; color: #334155; }
+            @media print { .no-print { display: none; } }
+          </style>
+        </head>
+        <body>
+          <div class="no-print" style="margin-bottom:16px; text-align:right;">
+            <button onclick="window.print()" style="background:#0044ff; color:#fff; border:none; padding:8px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">Salvar em PDF / Imprimir</button>
+          </div>
+          <div class="hdr">
+            <div>
+              <h1>Relatório Executivo de Governança — Portal de Internacionalização DRI</h1>
+              <p>Universidade de Fortaleza (Unifor) · Diretoria de Relações Internacionais (CDU-02)</p>
+            </div>
+            <div style="text-align:right; font-size:11.5px; color:#475569;">
+              <strong>Gestor:</strong> Prof. Marcelo Ponte (admin.dri)<br />
+              <strong>Emissão:</strong> 26/11/2026
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><small>Conteúdos Publicados</small><strong>${pubCount}</strong></div>
+            <div class="kpi"><small>Cobertura PT/EN (RN-01)</small><strong>${langPct}</strong></div>
+            <div class="kpi"><small>Revisão &gt;180d (RN-02)</small><strong>${alertsCount}</strong></div>
+            <div class="kpi"><small>Chamados Abertos (RF-08)</small><strong>${ticketsCount}</strong></div>
+          </div>
+          <h2>1. Controle de Conteúdos, Paridade Bilíngue e Vigência Semestral</h2>
+          <table>
+            <thead><tr><th>Título</th><th>Idiomas</th><th>Revisão</th><th>Status</th></tr></thead>
+            <tbody>
+              ${governanceItems.map(i => `<tr><td>${i.title}</td><td>${i.langs}</td><td>${i.revDate}</td><td>${i.statusLabel}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <h2>2. Arquivos, Editais e Planilhas Importados</h2>
+          <table>
+            <thead><tr><th>Arquivo</th><th>Tamanho</th><th>Categoria</th><th>Aba Vinculada</th></tr></thead>
+            <tbody>
+              ${importedFiles.map(f => `<tr><td>${f.filename}</td><td>${f.size}</td><td>${f.category}</td><td>${f.targetTab}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <h2>3. Chamados de Orientação DRI (RF-08)</h2>
+          <table>
+            <thead><tr><th>Protocolo</th><th>Solicitante</th><th>Tema</th><th>Status / Parecer</th></tr></thead>
+            <tbody>
+              ${guidanceTickets.map(t => `<tr><td>${t.protocol}</td><td>${t.author}</td><td>${t.topic}</td><td>${t.status === 'OPEN' ? 'ABERTO' : 'CONCLUÍDO: ' + t.reply}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <h2>4. Auditoria de Ações Administrativas (LGPD RN-07)</h2>
+          <ul>${auditLogs.map(l => `<li>${l}</li>`).join('')}</ul>
+        </body>
+        </html>
+      `);
+      win.document.close();
+      logAdminAction('[RELATÓRIO PDF] Relatório Executivo Institucional da DRI gerado para impressão/PDF.');
+      showAdminToast('Relatório Executivo (PDF / Impressão) aberto em nova janela!');
+    }
+
+    function renderAdminAll() {
+      renderAdminKPIs();
+      renderAdminGovernanceList();
+      renderAdminImportedFiles();
+      renderAdminTickets();
+      renderAdminAuditLogs();
+      saveAdminState();
+    }
+
+    /* Funções das Abas Públicas 1 a 5 */
+    function showProfilePanel(panelId, btn) {
+      document.querySelectorAll('.profile-box').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.profile-detail-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    function openProgramSubView(subId, btn) {
+      document.querySelectorAll('.prog-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.prog-subview').forEach(s => s.classList.remove('active'));
+      document.getElementById(subId).classList.add('active');
+    }
+
+    function openGuidePane(paneId, btn) {
+      document.querySelectorAll('.guide-tab-trigger').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.guide-single-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(paneId).classList.add('active');
+    }
+
+    function openDocentePane(paneId, btn) {
+      document.querySelectorAll('.docente-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.docente-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(paneId).classList.add('active');
+    }
+
+    function handleGlobalSearch() {
+      const q = document.getElementById('global-search').value.trim().toLowerCase();
+      if (q.length > 0) {
+        openAppView('view-convenios', document.getElementById('tab-btn-convenios'));
+        openProgramSubView('sub-catalogo', document.querySelector('.prog-tab-btn'));
+      }
+      let visibleCount = 0;
+      document.querySelectorAll('#programs-grid .partner-card').forEach(card => {
+        const show = card.textContent.toLowerCase().includes(q);
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visibleCount++;
+      });
+      document.getElementById('search-count-label').textContent =
+        q.length > 0 ? visibleCount + ' convênio(s)' : 'Busca Rápida';
+    }
+
+    function showPartnerDetails(code) {
+      const item = partnerDetailsMap[code];
+      if (!item) return;
+      const box = document.getElementById('partner-detail-box');
+      document.getElementById('detail-title').textContent = item.title;
+      document.getElementById('detail-body').innerText = item.body;
+      box.classList.add('open');
+    }
+
+    function updateChecklist() {
+      const boxes = document.querySelectorAll('#visa-checklist input[type="checkbox"]');
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      const pct = Math.round((checked / boxes.length) * 100);
+      document.getElementById('checklist-badge').textContent = 'Checklist Pré-Embarque: ' + pct + '%';
+    }
+
+    function copyProtocolCode(code, btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      if (btn) {
+        btn.textContent = 'Protocolo Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar Protocolo'; }, 2000);
+      }
+    }
+
+    function submitGuidanceRequest(e) {
+      e.preventDefault();
+      const protocol = 'DRI-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const nome = document.getElementById('req-nome').value.trim();
+      const email = document.getElementById('req-email').value.trim();
+      const perfil = document.getElementById('req-perfil').value;
+      const tema = document.getElementById('req-tema').value;
+      const msg = document.getElementById('req-msg').value.trim();
+
+      guidanceTickets.unshift({
+        protocol,
+        author: nome,
+        email,
+        profile: perfil,
+        topic: tema,
+        message: msg,
+        status: 'OPEN',
+        reply: ''
+      });
+
+      logAdminAction('[RF-08] Nova solicitação de orientação recebida da Aba 5: Protocolo ' + protocol + ' (' + nome + ').');
+      renderAdminAll();
+
+      const box = document.getElementById('protocol-feedback');
+      box.style.display = 'flex';
+      box.style.justifyContent = 'space-between';
+      box.style.alignItems = 'center';
+      box.style.gap = '0.75rem';
+      box.innerHTML = `
+        <span>Solicitação registrada com sucesso! Protocolo DRI: <strong>${protocol}</strong> (já disponível na Tela de Administração DRI).</span>
+        <button type="button" class="btn-row-act act-green" onclick="copyProtocolCode('${protocol}', this)">Copiar Protocolo</button>
+      `;
+      e.target.reset();
+    }
+
+    function setLanguage(lang) {
+      document.querySelectorAll('#lang-pt, #lang-en').forEach(b => b.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+
+      const i18n = {
+        pt: {
+          brand: 'DRI · Portal de Internacionalização',
+          eyebrow: 'PORTAL UNIFICADO DE MOBILIDADE ACADÊMICA E COOPERAÇÃO INTERNACIONAL',
+          heading: 'PORTAL DE INTERNACIONALIZAÇÃO DRI',
+          desc: 'Selecione uma aba abaixo para abrir Perfis, Convênios, Guias Práticos, Apoio Docente ou Atendimento DRI',
+          searchPh: 'Digite um curso, país ou universidade para abrir e filtrar a aba de Convênios...',
+          tabs: ['Início & Perfis', 'Convênios & Dupla Titulação', 'Guias Práticos', 'Apoio Docente', 'Equipe & Orientação', 'Administração DRI']
+        },
+        en: {
+          brand: 'DRI · Internationalization Portal',
+          eyebrow: 'UNIFIED ACADEMIC MOBILITY AND INTERNATIONAL COOPERATION PORTAL',
+          heading: 'DRI INTERNATIONALIZATION PORTAL',
+          desc: 'Select a tab below to open Profiles, Partner Universities, Practical Guides, Faculty Support, or DRI Contact',
+          searchPh: 'Type a degree, country, or partner university to filter the Partners tab...',
+          tabs: ['Home & Profiles', 'Partners & Double Degree', 'Practical Guides', 'Faculty Support', 'Team & Guidance', 'DRI Administration']
+        }
+      };
+
+      const t = i18n[lang];
+      document.getElementById('brand-title').textContent = t.brand;
+      document.getElementById('hero-eyebrow').textContent = t.eyebrow;
+      document.getElementById('hero-heading').textContent = t.heading;
+      document.getElementById('hero-desc').textContent = t.desc;
+      const searchEl = document.getElementById('global-search');
+      if (searchEl) searchEl.placeholder = t.searchPh;
+
+      const tabIds = ['tab-btn-inicio', 'tab-btn-convenios', 'tab-btn-guias', 'tab-btn-docente', 'tab-btn-contatos', 'tab-btn-admin'];
+      tabIds.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el && t.tabs[idx]) el.textContent = t.tabs[idx];
+      });
+    }
+  </script>
+</body>
+</html>

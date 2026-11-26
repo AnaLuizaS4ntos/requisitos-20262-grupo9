@@ -1,12 +1,13 @@
 # Especificação de Requisitos Não Funcionais — Portal de Internacionalização
 
-> Documento elaborado conforme o template oficial para registrar os Requisitos Não Funcionais (RNF) do **Portal de Internacionalização da Unifor (`requisitos-20262-grupo9`)**, com critérios objetivos, verificáveis e rastreáveis.
+> Documento elaborado conforme o template oficial para registrar os Requisitos Não Funcionais (RNF) do **Portal de Internacionalização da Unifor (`requisitos-20262-grupo9`)**, atualizado após entrevista oficial com **Marcelo Ponte (Supervisor de Apoio Docente — DRI Unifor)**.
 
 ## Histórico de Versões
 
 | Data | Versão | Descrição | Autor |
 | --- | --- | --- | --- |
-| 29/10/2026 | 1.0 | Especificação inicial dos Requisitos Não Funcionais do Portal de Internacionalização | Grupo 9 |
+| 29/10/2026 | 1.0 | Especificação inicial dos Requisitos Não Funcionais | Ana Luíza Dos Santos Souza (Grupo 9) |
+| 23/11/2026 | 1.1 | Atualização pós-entrevista com Marcelo Ponte (DRI): restrição de acesso por login institucional, suporte bilíngue (Português e Inglês), proteção rigorosa da LGPD contra exposição de dados de alunos e governança DRI + Marketing | Ana Luíza Dos Santos Souza (Grupo 9) |
 
 ---
 
@@ -15,27 +16,27 @@
 ### 1.1. Eficiência de Desempenho
 
 #### 1.1.1. Comportamento temporal
-- **RNF-01 — Tempo de carregamento de páginas e guias:** As páginas públicas de guias informativos (intercâmbio, dupla titulação, vistos, aproveitamento, despesas e hospedagem) devem carregar seu conteúdo principal (*Largest Contentful Paint — LCP*) em no máximo **2,5 segundos** em conexões banda larga ou 4G padrão (mínimo de 10 Mbps).
-- **RNF-02 — Tempo de resposta de busca e filtros:** A busca unificada por palavra-chave e a filtragem do catálogo de universidades parceiras (`RF-01`, `RF-02`) devem retornar os resultados em até **2,0 segundos** para até 95% das requisições.
+- **RNF-01 — Tempo de carregamento de abas e guias:** As abas do portal (Perfis, Convênios, Guias Práticos, Apoio Docente e Atendimento) devem carregar seu conteúdo principal em no máximo **2,5 segundos** após a autenticação institucional.
+- **RNF-02 — Tempo de resposta de busca e filtros:** A busca rápida e a filtragem do catálogo de universidades parceiras (`RF-01`, `RF-02`) devem retornar os resultados em até **1,5 segundo** para 95% das consultas.
 
 #### 1.1.2. Capacidade
-- **RNF-03 — Usuários simultâneos:** O portal deve suportar pelo menos **500 usuários simultâneos** em períodos de pico (como abertura de editais de intercâmbio e semanas de orientação internacional) sem degradação superior a 20% no tempo de resposta.
+- **RNF-03 — Usuários simultâneos autenticados:** O portal deve suportar pelo menos **500 usuários autenticados simultâneos** (alunos, docentes e colaboradores da Unifor) em períodos de abertura de editais sem degradação superior a 20% no tempo de resposta.
 
 #### 1.1.3. Uso de recursos
-- **RNF-04 — Otimização de mídia:** Imagens, ícones e documentos anexos (como modelos de *Learning Agreement* em PDF) devem ser otimizados para que o peso total de carregamento inicial de uma página não ultrapasse **2 MB**.
+- **RNF-04 — Otimização de ativos visuais:** Imagens institucionais e documentos anexos devem ser comprimidos para que o carregamento inicial da aplicação não ultrapasse **2 MB**.
 
 ---
 
 ### 1.2. Flexibilidade (Portabilidade)
 
 #### 1.2.1. Escalabilidade
-- **RNF-05 — Crescimento de catálogo e idiomas:** A arquitetura do banco de dados e de conteúdo deve permitir a adição de novos países, instituições conveniadas e novos idiomas sem necessidade de alteração estrutural no código-fonte.
+- **RNF-05 — Expansão de convênios:** A estrutura de dados deve permitir a inclusão de novas universidades parceiras e acordos de dupla titulação sem alteração de código-fonte.
 
-#### 1.2.2. Adaptabilidade (Responsividade Mobile-First)
-- **RNF-06 — Layout responsivo multiplataforma:** Todas as telas públicas do portal devem adaptar-se automaticamente a resoluções mobile (a partir de `360px` de largura), tablets (`768px`) e desktops (`1280px+`), sem perda de funcionalidade ou barra de rolagem horizontal indevida.
+#### 1.2.2. Adaptabilidade (Responsividade)
+- **RNF-06 — Layout responsivo multiplataforma:** Todas as abas do portal devem adaptar-se automaticamente a telas mobile (`360px+`), tablets (`768px+`) e desktops (`1280px+`).
 
 #### 1.2.3. Instalabilidade
-- Não se aplica ao usuário final (aplicação web acessível diretamente via navegador, sem necessidade de instalação local).
+- Não se aplica ao usuário final (aplicação web institucional acessível via navegador).
 
 #### 1.2.4. Substituibilidade
 - Não se aplica nesta fase do projeto.
@@ -45,134 +46,128 @@
 ### 1.3. Confiabilidade
 
 #### 1.3.1. Maturidade
-- **RNF-07 — Tratamento de links e páginas inexistentes:** O portal não deve exibir erros técnicos brutos (stack traces) ao usuário final, apresentando página amigável de erro `404` com atalho para a busca global e página inicial.
+- **RNF-07 — Tratamento amigável de exceções:** O sistema não deve exibir mensagens técnicas de erro ou detalhes de banco de dados ao usuário final.
 
 #### 1.3.2. Disponibilidade
-- **RNF-08 — Disponibilidade contínua (24/7):** Por atender estudantes no Brasil e no exterior em diferentes fusos horários, o portal deve apresentar disponibilidade mínima de **99,5%** ao mês.
+- **RNF-08 — Disponibilidade contínua (24/7):** O portal deve manter disponibilidade mínima de **99,5%** ao mês para atender alunos e docentes em trânsito internacional.
 
 #### 1.3.3. Tolerância a falhas
-- **RNF-09 — Fallback de idioma:** Caso um guia específico ainda não possua tradução publicada para o idioma selecionado pelo usuário (Inglês ou Espanhol), o sistema deve continuar operando normalmente, exibindo o conteúdo no idioma padrão (`PT-BR`) acompanhado de um aviso informativo no topo da página (`RN-03`).
+- **RNF-09 — Fallback de idioma (PT-BR / EN):** Caso um conteúdo específico ainda não possua tradução homologada em Inglês (`EN`), o sistema deve exibir o texto em Português (`PT-BR`) com aviso informativo (`RN-03`).
 
 #### 1.3.4. Recuperabilidade
-- **RNF-10 — Backup e histórico de versões de conteúdo:** O banco de dados de conteúdos da DRI deve possuir rotina de backup diário automatizado e manter histórico das últimas versões publicadas de cada guia, permitindo restauração em até **4 horas** (*RTO*) em caso de falha ou publicação incorreta.
+- **RNF-10 — Backup e versionamento editorial:** O banco de dados de conteúdos homologados pela DRI e pelo Marketing deve possuir backup diário automatizado com tempo de recuperação (*RTO*) de até **4 horas**.
 
 ---
 
 ### 1.4. Segurança
 
-#### 1.4.1. Confidencialidade
-- **RNF-11 — Comunicação criptografada:** Todo o tráfego de dados entre o navegador do usuário e o servidor do portal deve ocorrer exclusivamente sob protocolo seguro **HTTPS (TLS 1.2 ou superior)**.
+#### 1.4.1. Confidencialidade e Restrição de Acesso
+- **RNF-11 — Comunicação criptografada:** Todo o tráfego de autenticação e navegação no portal deve ocorrer exclusivamente sob protocolo **HTTPS (TLS 1.2 ou superior)**.
+- **RNF-12 — Acesso restrito à comunidade interna e controle RBAC:** Em conformidade com a definição da DRI (`RN-09`), o portal **não deve permitir acesso público anônimo**. O sistema deve validar os seguintes perfis de acesso:
+  1. **Comunidade Acadêmica Autenticada (`AT-01`, `AT-02`, `AT-03`, `AT-05`):** alunos, professores, funcionários e coordenadores autenticados via `Unifor Online` possuem acesso de leitura aos guias e permissão para agendar atendimento presencial;
+  2. **Equipe e Diretoria da DRI (`AT-04`):** permissão para redigir conteúdos, aprovar sob o crivo da Diretora da DRI e gerenciar agendamentos;
+  3. **Departamento de Marketing (`AT-07`):** permissão para revisar, corrigir e autorizar a publicação oficial dos conteúdos aprovados pela Diretora da DRI (`RN-01`).
 
-#### 1.4.2. Integridade
-- **RNF-12 — Controle de acesso baseado em papéis (RBAC):** Apenas usuários autenticados com perfil autorizado da equipe da DRI (`AT-04`) podem criar, editar, aprovar ou excluir conteúdos no painel administrativo (`RF-10`). Usuários públicos possuem permissão estritamente de leitura nos guias.
+#### 1.4.2. Integridade e Não Repúdio
+- **RNF-13 — Log de auditoria da dupla aprovação (DRI + Marketing):** Toda submissão, aprovação pela Diretora da DRI e publicação pelo Departamento de Marketing deve registrar log de auditoria imutável contendo matrícula do responsável, data/hora e versão publicada.
 
-#### 1.4.3. Não repúdio
-- **RNF-13 — Log de auditoria editorial (Governança):** Toda criação, edição, publicação ou arquivamento de conteúdo no painel da DRI deve registrar log de auditoria contendo identificador do usuário responsável, data/hora (timestamp) e ação realizada.
+#### 1.4.3. Autenticidade (Autenticação Institucional)
+- **RNF-14 — Integração com Login Institucional (Unifor Online):** O portal deve autenticar os usuários por meio do serviço de identidade institucional da Unifor (`AT-06`), encerrando sessões inativas após **30 minutos**.
 
-#### 1.4.4. Autenticidade (Autenticação)
-- **RNF-14 — Autenticação administrativa:** O acesso ao painel de governança da DRI deve exigir autenticação segura (preferencialmente integrada ao login institucional da Unifor) com expiração automática de sessão após **30 minutos** de inatividade.
-
-#### 1.4.5. Resistência
-- **RNF-15 — Proteção em formulários públicos:** O formulário de solicitação de orientação/contato (`RF-08`) deve implementar validação de entrada contra injeção de scripts (*XSS / SQL Injection*) e mecanismo anti-spam (*CAPTCHA* ou limitação de taxa de envio por IP).
-
----
-
-### 1.5. Privacidade (Conformidade LGPD)
-
-#### 1.5.1. Licitude e Finalidade
-- **RNF-16 — Consentimento e finalidade na coleta de dados:** No formulário de solicitação de atendimento à DRI (`RF-08`), o sistema deve informar explicitamente a finalidade do tratamento dos dados e exigir a marcação de ciência/consentimento em conformidade com a **LGPD (Lei nº 13.709/2018)**.
-
-#### 1.5.2. Necessidade (Minimização de Dados)
-- **RNF-17 — Coleta mínima de dados pessoais:** A navegação nos guias do portal deve ser livre de cadastro obrigatório. Nos pedidos de orientação à DRI, devem ser solicitados apenas os dados estritamente necessários ao atendimento (nome, e-mail de contato, vínculo/curso e descrição da dúvida).
+#### 1.4.4. Resistência
+- **RNF-15 — Proteção contra injeção e ataques web:** Todos os campos de busca e formulários de agendamento devem sanitizar entradas contra *XSS*, *CSRF* e *SQL Injection*.
 
 ---
 
-### 1.6. Capacidade de Interação (UX, Usabilidade, Acessibilidade e Multilíngue)
+### 1.5. Privacidade (Conformidade Estrita com a LGPD)
 
-#### 1.6.1. Reconhecimento de adequação e Organização da Informação
-- **RNF-18 — Arquitetura da informação orientada a perfil e jornada:** A página inicial deve apresentar trilhas claras por perfil (*Estudante Unifor*, *International Student*, *Docente*) e pelos 7 eixos do escopo (Intercâmbio, Dupla Titulação, Vistos/Documentação, Aproveitamento de Disciplinas, Despesas/Hospedagem, Serviços/Contatos DRI).
+#### 1.5.1. Licitude e Proibição de Exposição de Dados Sensíveis
+- **RNF-16 — Bloqueio absoluto de divulgação pública de dados de alunos (LGPD):** Por força da **Lei nº 13.709/2018 (LGPD)** e determinação expressa da DRI (`RN-07`), o sistema **jamais deve exibir ou divulgar publicamente dados pessoais ou sensíveis de estudantes (tais como nomes de alunos, idades, nacionalidades, documentos ou contatos)** em nenhuma página, listagem ou relatório público.
 
-#### 1.6.2. Facilidade de aprendizado (*Learnability*) e Operabilidade
-- **RNF-19 — Regra dos 3 cliques:** Qualquer guia informativo principal ou contato da DRI deve poder ser alcançado em no máximo **3 cliques** a partir da página inicial.
+#### 1.5.2. Finalidade, Necessidade e Tratamento
+- **RNF-17 — Minimização de dados no agendamento presencial:** No formulário de agendamento presencial ou solicitação de orientação à DRI (`RF-08`), o sistema deve utilizar os dados básicos do usuário autenticado estritamente para fins de atendimento institucional pela DRI, mediante aceite expresso do termo de privacidade.
 
-#### 1.6.3. Internacionalização e Suporte Multilíngue (i18n)
-- **RNF-20 — Suporte nativo a múltiplos idiomas:** A interface do portal (menus, botões, filtros, rótulos e mensagens de sistema) e os conteúdos editoriais devem suportar no mínimo **Português (`pt-BR`)**, **Inglês (`en`)** e **Espanhol (`es`)**, com seletor de idioma persistente durante a sessão.
+---
+
+### 1.6. Capacidade de Interação (UX, Organização em Abas, Acessibilidade e Bilíngue)
+
+#### 1.6.1. Organização da Informação por Abas Ocultas
+- **RNF-18 — Navegação limpa por abas independentes:** Para evitar sobrecarga visual e rolagem excessiva, o portal deve exibir na tela **apenas o conteúdo da aba e do botão atualmente selecionados pelo usuário**, mantendo as demais abas e sub-painéis ocultos até serem acionados.
+
+#### 1.6.2. Facilidade de aprendizado e Operabilidade
+- **RNF-19 — Regra dos 3 cliques:** Qualquer convênio, guia prático ou formulário de agendamento presencial na DRI deve ser alcançado em no máximo **3 cliques** após o login.
+
+#### 1.6.3. Suporte Bilíngue (Português e Inglês)
+- **RNF-20 — Interface bilíngue (`PT-BR` e `EN`):** Conforme validado na entrevista com a DRI (`PQ-01`), o portal deve suportar **Português (`pt-BR`) e Inglês (`en`)**, permitindo alternância imediata na barra de navegação da DRI.
 
 #### 1.6.4. Inclusividade e Acessibilidade Digital
-- **RNF-21 — Conformidade com WCAG 2.1 Nível AA:** O portal deve cumprir os critérios de acessibilidade **WCAG 2.1 Nível AA**, garantindo:
-  1. Contraste mínimo de **4.5:1** para textos normais e modo de **Alto Contraste** selecionável;
-  2. Controle para aumento/redução do tamanho da fonte em até **200%** sem quebra de layout;
-  3. Navegação completa via teclado (`Tab`, `Shift+Tab`, `Enter`, `Esc`) com foco visual nítido;
-  4. Atributos `alt` descritivos em imagens e rótulos semânticos (`ARIA` / HTML5) compatíveis com leitores de tela (NVDA, VoiceOver).
+- **RNF-21 — Conformidade com WCAG 2.1 Nível AA:** O portal deve cumprir os critérios **WCAG 2.1 Nível AA**, oferecendo controles de tamanho de fonte (`A-`, `A`, `A+`), modo de **Alto Contraste**, navegação via teclado e rótulos semânticos compatíveis com leitores de tela.
 
 ---
 
 ### 1.7. Manutenibilidade
 
-- **RNF-22 — Autonomia editorial (CMS):** A atualização de textos, perguntas frequentes, valores estimados de despesas e listas de universidades parceiras deve ser realizada integralmente pelo painel de governança da DRI, sem exigir intervenção da equipe de desenvolvimento ou novo deploy de código.
+- **RNF-22 — Gestão editorial via painel de governança:** A atualização de textos, convênios e linhas gerais deve ser realizada via painel administrativo (fluxo DRI + Marketing) sem necessidade de alteração no código-fonte.
 
 ---
 
 ### 1.8. Compatibilidade
 
-- **RNF-23 — Compatibilidade entre navegadores (*Cross-Browser*):** O portal deve funcionar corretamente nas duas últimas versões estáveis dos navegadores **Google Chrome, Mozilla Firefox, Microsoft Edge e Apple Safari** (desktop e mobile).
+- **RNF-23 — Compatibilidade entre navegadores (*Cross-Browser*):** O portal deve operar nas duas últimas versões estáveis dos navegadores **Google Chrome, Mozilla Firefox, Microsoft Edge e Apple Safari**.
 
 ---
 
 ### 1.9. Segurança Operacional (*Safety*)
 
-- Não se aplica (sistema de informação web sem controle de dispositivos físicos críticos).
+- Não se aplica.
 
 ---
 
 ### 1.10. Adequação Funcional
 
-- **RNF-24 — Rastreabilidade temporal das orientações:** Todo guia informativo deve exibir de forma visível a **data da última revisão** e o setor responsável (DRI), garantindo transparência ao estudante e ao docente sobre a atualidade da informação.
+- **RNF-24 — Rastreabilidade de aprovação DRI + Marketing:** Todo guia publicado deve exibir a data da última revisão e a chancela de governança institucional (`RN-01`, `RN-02`).
 
 ---
 
 ## 2. Requisitos Externos
 
 ### 2.1. Ético
-- **RNF-25 — Transparência e imparcialidade:** As orientações sobre estimativas de despesas e opções de hospedagem devem ter caráter educativo e institucional, sem favorecimento comercial indevido a fornecedores privados não conveniados.
+- **RNF-25 — Imparcialidade quanto à hospedagem:** Em conformidade com a entrevista da DRI (`RN-04`), o sistema não deve veicular anúncios comerciais nem recomendar locais específicos de hospedagem privada.
 
 ### 2.2. Regulatório e Legislativo
-- **RNF-26 — Conformidade legal (LGPD e Marco Civil da Internet):** O sistema deve operar em conformidade com a Lei nº 13.709/2018 (LGPD) e com as normas acadêmicas vigentes da Universidade de Fortaleza sobre mobilidade estudantil e aproveitamento de estudos.
+- **RNF-26 — Conformidade com a LGPD e normas acadêmicas da Unifor:** O sistema deve operar em estrita observância à Lei nº 13.709/2018 (LGPD) e aos critérios acadêmicos da Unifor sobre equivalência por carga horária e percentual de conteúdo.
 
 ---
 
 ## 3. Requisitos Organizacionais
 
 ### 3.1. Ambientais e Operacionais
-- **RNF-27 — Padronização visual institucional:** A interface do portal deve seguir a identidade visual oficial da Universidade de Fortaleza (paleta de cores institucional em tons de azul e branco, tipografia legível e brasão/marca oficial).
+- **RNF-27 — Identidade visual oficial da Unifor e governança do Marketing:** O portal deve seguir rigorosamente a identidade visual oficial da Universidade de Fortaleza (paleta azul institucional `#0044FF` / `#1539BF`, tipografia limpa e barra-cápsula da DRI), sob supervisão do Departamento de Marketing da Unifor.
 
 ### 3.2. Desenvolvimento
-- **RNF-28 — Padronização de artefatos e versionamento:** Toda a documentação de requisitos, modelos UML e protótipos deve ser mantida versionada no repositório GitHub do grupo (`requisitos-20262-grupo9`) com rastreabilidade às issues das sprints.
+- **RNF-28 — Padronização e versionamento no GitHub:** Toda a documentação de requisitos, modelos UML e protótipos deve ser mantida versionada no repositório `requisitos-20262-grupo9`.
 
 ---
 
 ## 4. Checklist de Validação do Artefato (RNF)
 
 ### 4.1. Estrutura e escopo
-- [x] O documento possui histórico de versões preenchido.
-- [x] O escopo da solução está claro no documento.
+- [x] O documento possui histórico de versões atualizado pós-entrevista.
+- [x] O escopo restrito por login e bilíngue (`PT/EN`) está claro no documento.
 - [x] Há requisitos registrados nas seções aplicáveis (produto, externos e organizacionais).
 - [x] Requisitos não aplicáveis estão explicitamente marcados como "Não se aplica".
 
 ### 4.2. Qualidade dos requisitos
 - [x] Cada requisito está escrito de forma objetiva e verificável.
-- [x] Cada requisito possui critério mensurável (tempo em segundos, percentual de disponibilidade, nível WCAG, idiomas suportados).
-- [x] Não há requisito ambíguo com termos vagos sem métrica.
+- [x] Cada requisito possui critério mensurável ou evidência verificável.
+- [x] Não há requisito ambíguo.
 - [x] Requisitos duplicados ou conflitantes foram eliminados.
 
 ### 4.3. Conformidade e rastreabilidade
-- [x] Requisitos regulatórios/legais relevantes (LGPD, WCAG) foram registrados.
-- [x] Requisitos de privacidade e segurança foram contemplados.
-- [x] Os requisitos estão alinhados com a Visão da Demanda, Glossário e Casos de Uso.
-- [x] Existe rastreabilidade dos requisitos para as questões da Proposta 4 (acessibilidade, organização da informação, multilíngue e governança).
+- [x] A proibição estrita de divulgação de dados pessoais/sensíveis de alunos (LGPD) foi registrada (`RNF-16`).
+- [x] A restrição de acesso por autenticação institucional e o papel do Marketing foram contemplados (`RNF-12`, `RNF-13`, `RNF-27`).
+- [x] Os requisitos estão alinhados com a Visão da Demanda v1.1, Glossário, Regras de Negócio e Casos de Uso.
 
 ### 4.4. Prontidão para uso
-- [x] Os requisitos podem ser usados como base para prototipação, implementação e testes.
-- [x] Há insumos suficientes para criar critérios de aceitação.
-- [x] O documento foi revisado pela equipe do Grupo 9.
-- [x] A versão está pronta para entrega no Milestone M1.
+- [x] Os requisitos estão refletidos no protótipo navegável ([index.html](../../index.html)).
+- [x] Documento pronto para entrega final.

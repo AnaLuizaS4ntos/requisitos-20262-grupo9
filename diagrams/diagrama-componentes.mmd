@@ -1,34 +1,36 @@
 flowchart TB
     subgraph CamadaApresentacao["Camada de Apresentação (Frontend Web Responsivo & Acessível)"]
-        UI_Publica["Portal Público (Guias, Catálogo, Busca, FAQ)"]
-        UI_Admin["Painel de Governança DRI (CMS Editorial)"]
-        Mod_A11y["Módulo de Acessibilidade (WCAG 2.1 AA) & Seletor i18n"]
+        UI_Restrita["Portal Institucional Restrito (Guias em Abas, Catálogo, Busca, Agendamento DRI)"]
+        UI_Admin["Painel de Governança DRI + Marketing Unifor (CMS Editorial)"]
+        Mod_A11y["Módulo de Acessibilidade (WCAG 2.1 AA) & Seletor Bilíngue (PT-BR / EN)"]
     end
 
     subgraph CamadaAplicacao["Camada de Aplicação e Negócio (API Backend)"]
         Comp_Catalogo["Componente de Catálogo (Intercâmbio & Dupla Titulação)"]
-        Comp_Guias["Componente de Guias (Vistos, Aproveitamento, Despesas, Hospedagem)"]
-        Comp_Governanca["Componente de Governança Editorial & Versionamento"]
-        Comp_Atendimento["Componente de Solicitações de Orientação & FAQ"]
+        Comp_Guias["Componente de Guias (Vistos, Linhas Gerais de Aproveitamento, Custos e Moradia)"]
+        Comp_Governanca["Componente de Governança (Crivo Diretora DRI + Revisão Marketing Unifor & LGPD)"]
+        Comp_Atendimento["Componente de Agendamento Presencial DRI & Solicitações de Orientação"]
         Comp_Busca["Motor de Busca Unificada e Filtros"]
     end
 
     subgraph CamadaDados["Camada de Persistência"]
         DB_Relacional[("Banco de Dados Relacional (PostgreSQL)")]
-        Storage_Anexos[("Repositório de Arquivos / PDFs (Modelos e Guias)")]
+        Storage_Anexos[("Repositório de Arquivos / PDFs (Modelos e Editais)")]
     end
 
     subgraph ServicosExternos["Sistemas Externos"]
-        Auth_Unifor["Autenticação Institucional (SSO / Unifor Online)"]
+        Auth_Unifor["Autenticação Institucional (SSO / Unifor Online — RN-09)"]
         Smtp_Email["Serviço de Notificação por E-mail"]
     end
 
-    UI_Publica --> Mod_A11y
-    UI_Publica --> Comp_Catalogo
-    UI_Publica --> Comp_Guias
-    UI_Publica --> Comp_Atendimento
-    UI_Publica --> Comp_Busca
+    UI_Restrita --> Auth_Unifor
+    UI_Restrita --> Mod_A11y
+    UI_Restrita --> Comp_Catalogo
+    UI_Restrita --> Comp_Guias
+    UI_Restrita --> Comp_Atendimento
+    UI_Restrita --> Comp_Busca
 
+    UI_Admin --> Auth_Unifor
     UI_Admin --> Comp_Governanca
     UI_Admin --> Comp_Atendimento
 

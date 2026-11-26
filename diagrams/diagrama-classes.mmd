@@ -6,6 +6,7 @@ classDiagram
         +String cidade
         +String siteOficial
         +Boolean convenioAtivo
+        +Boolean possuiResidenciaUniversitaria
     }
 
     class ProgramaMobilidade {
@@ -32,6 +33,8 @@ classDiagram
         +CategoriaGuia categoria
         +PerfilPublico publicoAlvo
         +Boolean exigeDisclaimerLegal
+        +Boolean aprovadoDiretoriaDRI
+        +Boolean revisadoMarketingUnifor
         +StatusPublicacao status
         +Date dataUltimaRevisao
         +Int versao
@@ -54,24 +57,23 @@ classDiagram
         +Int ordemExibicao
     }
 
-    class EstimativaCustoDestino {
+    class OrientacaoCustosHospedagem {
         +UUID id
-        +String moedaLocal
-        +Decimal faixaMoradiaMensal
-        +Decimal faixaAlimentacaoMensal
-        +Decimal faixaTransporteMensal
-        +Decimal faixaSeguroSaude
-        +String orientacaoHospedagem
-        +Date dataReferenciaCotacao
+        +String taxasGeraisUnifor
+        +String orientacaoAutonomiaMoradia
+        +Boolean exigeAgendamentoPresencialDRI
+        +Date dataUltimaRevisao
     }
 
     class SolicitacaoOrientacao {
         +UUID id
         +String protocolo
+        +String matriculaOuIdFuncional
         +String nomeSolicitante
-        +String emailSolicitante
+        +String emailInstitucional
         +PerfilPublico perfilSolicitante
-        +CategoriaGuia temaDuvida
+        +CategoriaGuia temaAtendimento
+        +Boolean agendamentoPresencialCustos
         +String mensagem
         +Boolean consentimentoLGPD
         +StatusAtendimento status
@@ -86,20 +88,31 @@ classDiagram
         +String cargo
     }
 
+    class RevisorMarketing {
+        +UUID id
+        +String matricula
+        +String nome
+        +String emailInstitucional
+    }
+
     class LogGovernanca {
         +UUID id
         +String acaoRealizada
+        +String etapaFluxoEditorial
+        +Boolean verificacaoBloqueioLGPD
         +DateTime dataHora
         +String observacaoRevisao
     }
 
     InstituicaoParceira "1" --> "0..*" ProgramaMobilidade : oferece
-    InstituicaoParceira "1" --> "0..1" EstimativaCustoDestino : possui referencia
+    InstituicaoParceira "1" --> "0..1" OrientacaoCustosHospedagem : possui orientacao geral
     ProgramaMobilidade "0..*" -- "1..*" CursoUnifor : elegivel para
-    GuiaInformativo "1" *-- "1..3" ConteudoTraduzido : traduzido em (PT/EN/ES)
-    ProgramaMobilidade "1" *-- "1..3" ConteudoTraduzido : traduzido em (PT/EN/ES)
+    GuiaInformativo "1" *-- "1..2" ConteudoTraduzido : traduzido em PT-BR e EN
+    ProgramaMobilidade "1" *-- "1..2" ConteudoTraduzido : traduzido em PT-BR e EN
     GuiaInformativo "1" *-- "0..*" ItemChecklistDocumento : contem checklist
-    GestorDRI "1" --> "0..*" GuiaInformativo : publica e revisa
+    GestorDRI "1" --> "0..*" GuiaInformativo : submete e aprova na DRI
+    RevisorMarketing "1" --> "0..*" GuiaInformativo : revisa e publica no Marketing
     GestorDRI "1" --> "0..*" ProgramaMobilidade : gerencia
-    GestorDRI "1" --> "0..*" SolicitacaoOrientacao : atende
+    GestorDRI "1" --> "0..*" SolicitacaoOrientacao : atende presencialmente
     GestorDRI "1" --> "0..*" LogGovernanca : gera auditoria
+    RevisorMarketing "1" --> "0..*" LogGovernanca : registra publicacao

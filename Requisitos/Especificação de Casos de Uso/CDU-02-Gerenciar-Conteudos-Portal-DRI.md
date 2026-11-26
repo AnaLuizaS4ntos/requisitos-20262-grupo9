@@ -4,17 +4,18 @@
 
 | Data | Versão | Descrição | Autor |
 | --- | --- | --- | --- |
-| 29/10/2026 | 1.0 | Especificação inicial do Caso de Uso CDU-02 (Gerenciar e Publicar Conteúdos do Portal — Governança DRI) | Grupo 9 |
+| 29/10/2026 | 1.0 | Especificação inicial do Caso de Uso CDU-02 | Ana Luíza Dos Santos Souza (Grupo 9) |
+| 23/11/2026 | 1.1 | Atualização pós-entrevista com Marcelo Ponte (DRI Unifor): inclusão do fluxo de dupla aprovação (crivo da Diretora da DRI + revisão e publicação pelo Departamento de Marketing da Unifor), escopo bilíngue PT/EN e bloqueio de exposição de dados pessoais de alunos (LGPD) | Ana Luíza Dos Santos Souza (Grupo 9) |
 
 ---
 
 ## 1. Nome do Caso de Uso
 
-**CDU-02 — Gerenciar e Publicar Conteúdos do Portal (Governança DRI)**
+**CDU-02 — Gerenciar, Aprovar e Publicar Conteúdos do Portal (Governança DRI e Marketing Unifor)**
 
 ## 2. Objetivo
 
-Permitir que a equipe autorizada da Diretoria de Relações Internacionais (DRI) cadastre, atualize, traduza (PT-BR, EN, ES), revise e publique guias informativos, acordos de intercâmbio/dupla titulação, estimativas de despesas e itens de FAQ, garantindo a governança e a rastreabilidade de versão das informações.
+Permitir que a equipe da Diretoria de Relações Internacionais (DRI) elabore e atualize conteúdos técnicos em Português (`PT-BR`) e Inglês (`EN`), submetendo-os obrigatoriamente ao **crivo da Diretora da DRI** e à **revisão, correção e publicação final pelo Departamento de Marketing da Unifor** (`RN-01`), garantindo também que nenhum dado pessoal ou sensível de aluno seja divulgado (`RN-07`).
 
 ## 3. Tipo de Caso de Uso
 
@@ -23,61 +24,65 @@ Concreto.
 ## 4. Atores
 
 ### 4.1. Primário
-- `AT-04` — Gestor de Conteúdo da DRI
+- `AT-04` — Equipe e Diretoria da DRI (Elaborador Técnico / Diretora da DRI — Profa. Gina Pompeu)
+- `AT-07` — Revisor do Departamento de Marketing da Unifor
 
 ### 4.2. Secundário
 - `AT-06` — Sistema de Autenticação Institucional (Unifor Online)
 
+### 4.3. Diagrama do Caso de Uso (CDU-02)
+
+![Diagrama de Caso de Uso — CDU-02](../../diagrams/cdu-02-diagrama.svg)
+
 ## 5. Precondições
 
-- O ator `AT-04` deve estar autenticado no painel administrativo e possuir permissão de gestão vinculada à DRI (`RNF-12`, `RNF-14`).
+- Os atores `AT-04` e `AT-07` devem estar autenticados no sistema institucional (`AT-06`) com seus respectivos perfis de permissão (`RNF-12`, `RNF-14`).
 
 ## 6. Fluxo Principal
 
-### P1. Acessar o Painel de Governança de Conteúdo
-O Gestor da DRI (`AT-04`) acessa o painel administrativo do portal. O sistema exibe a listagem de conteúdos existentes (Guias Temáticos, Instituições Parceiras / Dupla Titulação, Serviços e FAQ), destacando o status atual (**Rascunho**, **Publicado**, **Arquivado**) e sinalizando itens com revisão semestral pendente (`RN-02`).
+### P1. Acessar o Painel de Governança Editorial
+O gestor da DRI (`AT-04`) ou revisor do Marketing (`AT-07`) acessa o **Painel de Governança Editorial (CDU-02)**. O sistema exibe a lista de conteúdos do portal com seus status no fluxo institucional:
+- **Em Rascunho (Equipe DRI)**;
+- **Aguardando Crivo da Diretora da DRI**;
+- **Aprovado pela Diretora DRI — Aguardando Revisão do Marketing**;
+- **Revisado e Publicado pelo Marketing Unifor**;
+- **Revisão Semestral Pendente (> 180 dias — `RN-02`)**.
 
-### P2. Iniciar criação ou edição de conteúdo
-O Gestor da DRI aciona a opção **"Novo Conteúdo"** ou seleciona um conteúdo existente para **"Editar"**.
+### P2. Elaborar ou atualizar conteúdo técnico (Equipe DRI)
+O membro da equipe da DRI seleciona um conteúdo ou cria um novo registro, preenchendo as informações em **Português (`PT-BR`) e Inglês (`EN`)** (`RN-03`) e verificando a conformidade com a LGPD (ausência de nomes, idades ou nacionalidades de alunos — `RN-07`), e encaminha o registro para o **Crivo da Diretora da DRI**.
 
-### P3. Preencher dados estruturados e versões por idioma
-O Gestor da DRI preenche ou atualiza os campos obrigatórios do conteúdo no idioma base (`PT-BR`) e, opcionalmente, nas abas de tradução (`EN` e `ES`):
-- **P3.1.** Categoria do conteúdo (Programa de Intercâmbio, Dupla Titulação, Guia de Visto/Documentação, Aproveitamento de Disciplinas, Despesas/Hospedagem, Serviço DRI ou FAQ);
-- **P3.2.** Público-alvo relacionado (`Estudante Outgoing`, `Estudante Incoming`, `Docente`);
-- **P3.3.** Cursos elegíveis, país, pré-requisitos de idioma e corpo do guia/checklist;
-- **P3.4.** Links oficiais de referência e anexos (quando aplicável).
+### P3. Aprovar conteúdo sob o crivo da Diretora da DRI
+A Diretora da DRI (`AT-04`) revisa a exatidão técnica e acadêmica do conteúdo (regras de convênio, dupla titulação, linhas gerais de aproveitamento ou orientações de visto) e aciona **"Aprovar pela Diretoria DRI e Enviar ao Marketing"** (`RN-01`).
 
-### P4. Solicitar publicação do conteúdo
-O Gestor da DRI revisa a pré-visualização da página e aciona a opção **"Aprovar e Publicar"** (`RN-01`).
+### P4. Revisar, corrigir e publicar conteúdo pelo Departamento de Marketing
+O Revisor do Departamento de Marketing da Unifor (`AT-07`) recebe o conteúdo aprovado pela Diretora da DRI, realiza a revisão textual, correção de comunicação e validação da identidade visual da Unifor e aciona **"Homologar e Publicar no Portal"** (`RN-01`).
 
-### P5. Validar dados e publicar com registro de governança
-O sistema valida o preenchimento dos campos obrigatórios, altera o status do conteúdo para **Publicado**, atualiza automaticamente a **data da última revisão**, incrementa a versão do documento, grava o registro no log de auditoria (`RNF-13`, `RN-02`) e disponibiliza imediatamente o conteúdo para consulta pública no portal.
+### P5. Publicar conteúdo com registro de auditoria
+O sistema altera o status do conteúdo para **Publicado**, atualiza a data da última revisão (`RN-02`), grava o log de auditoria com os identificadores da aprovação da Diretoria da DRI e do Marketing (`RNF-13`) e disponibiliza o conteúdo para os usuários autenticados do portal.
 
 ## 7. Fluxos Alternativos
 
-### A1. Salvar conteúdo como Rascunho (no passo P4)
-- **A1.1.** O Gestor da DRI opta por acionar **"Salvar Rascunho"** para concluir a redação ou tradução posteriormente.
-- **A1.2.** O sistema armazena as alterações com o status **Rascunho**, mantendo a versão anterior (se existir) visível ao público sem publicar as edições incompletas (`RN-01`).
-- **A1.3.** O caso de uso é encerrado.
+### A1. Diretora da DRI ou Marketing solicita ajustes antes da publicação (nos passos P3 ou P4)
+- **A1.1.** Caso a Diretora da DRI ou o Departamento de Marketing identifique necessidade de correção textual ou técnica, aciona **"Solicitar Ajuste"** registrando o parecer.
+- **A1.2.** O sistema retorna o status do documento para **Em Rascunho (Ajuste Solicitado)**, mantendo a versão anterior publicada até que a correção seja concluída.
 
-### A2. Arquivar conteúdo ou convênio encerrado (no passo P1)
-- **A2.1.** O Gestor da DRI seleciona um guia ou acordo de mobilidade cujo convênio expirou e aciona **"Arquivar"**.
-- **A2.2.** O sistema solicita confirmação, altera o status para **Arquivado**, retira o item da listagem pública de busca e preserva seu histórico para auditoria (`RNF-10`, `RNF-13`).
-- **A2.3.** O caso de uso é encerrado.
+### A2. Gerenciar solicitações de agendamento presencial para orientação de custos (no passo P1)
+- **A2.1.** O membro da equipe da DRI (`AT-04`) seleciona a visualização de **Agendamentos Presenciais Recebidos (`RF-08`, `RF-12`)**.
+- **A2.2.** O sistema lista as solicitações enviadas pelos estudantes autenticados (para tratativa presencial de custos ou dúvidas de mobilidade) e permite confirmar o atendimento (`RN-04`, `RN-08`).
 
 ## 8. Fluxos de Exceção
 
-### E1. Campos obrigatórios não preenchidos na publicação (no passo P5)
-- **E1.1.** Caso o Gestor tente publicar um conteúdo sem preencher os campos obrigatórios no idioma padrão (`PT-BR`) ou sem vincular os cursos elegíveis em um acordo de Dupla Titulação (`RN-03`, `RN-06`), o sistema impede a publicação e destaca os campos pendentes para correção, retornando ao passo **P3**.
+### E1. Tentativa de publicação com dados pessoais/sensíveis ou sem aprovação das duas instâncias (nos passos P2 a P5)
+- **E1.1.** O sistema bloqueia qualquer tentativa de publicação direta que não tenha passado pelo crivo da Diretora da DRI **e** pela liberação do Departamento de Marketing (`RN-01`), bem como exibe alerta impeditivo de conformidade caso o operador tente inserir listagens públicas com dados pessoais/sensíveis de estudantes (`RN-07`, `RNF-16`).
 
 ## 9. Pós-condições
 
-- O conteúdo atualizado fica disponível no portal público com data de revisão atualizada e histórico de auditoria salvo.
+- O conteúdo revisado pelo Marketing e aprovado pela Diretora da DRI fica disponível apenas para a comunidade autenticada da Unifor, com log de auditoria registrado.
 
 ## 10. Requisitos Não Funcionais Específicos
 
-- **RNF-12 / RNF-13 / RNF-14:** Controle de acesso RBAC, log de auditoria e sessão autenticada.
-- **RNF-22:** Autonomia editorial via CMS sem necessidade de alteração de código.
+- **RNF-12 / RNF-13:** Controle de acesso baseado em papéis (Equipe DRI, Diretora DRI e Marketing Unifor) e log de auditoria da dupla aprovação.
+- **RNF-16:** Proteção rigorosa da LGPD contra exposição de dados de alunos.
 
 ## 11. Ponto de Extensão
 
@@ -85,57 +90,29 @@ Não se aplica.
 
 ## 12. Frequência de Utilização
 
-Média (atualizações semanais/mensais e revisões gerais a cada semestre letivo).
+Média (atualizações de convênios/guias e acompanhamento diário de agendamentos presenciais).
 
 ## 13. Interface Visual
 
-### IV2. Painel Administrativo de Governança de Conteúdo (DRI)
-- **Localização:** Protótipos a serem detalhados na pasta `images/` na entrega **M2 (Trabalho P2)**.
-- **Elementos previstos:** Dashboard com indicadores de conteúdos publicados e alertas de revisão pendente (`> 180 dias`); editor estruturado com abas de idioma (`Português`, `English`, `Español`); botões de *Salvar Rascunho*, *Pré-visualizar* e *Publicar*.
+### IV2. Painel de Governança Editorial DRI + Marketing ([index.html](../../index.html))
+- **Elementos implementados:** Tabela de controle editorial exibindo o fluxo de aprovação (`Crivo Diretora DRI` + `Revisão Marketing Unifor`), idiomas `PT-BR · EN`, alerta de revisão semestral (`> 180 dias`) e aviso de bloqueio LGPD.
 
 ## 14. Observações
 
-- Garante o atendimento direto à questão de levantamento **"Governança de Conteúdo"** especificada na Proposta 4.
+- Reflete fielmente a governança real relatada por **Marcelo Ponte (Supervisor da DRI Unifor)**: *"Caso tivesse o Portal, teria que passar pelo crivo da diretora da DRI. Contudo, ressalto que o marketing concentra, corrige e é responsável por toda a comunicação da Unifor."*
 
 ## 15. Referências
 
-- [Visão da Demanda](../Elicitacao/VisaoDemanda.md) — Funcionalidade `F-09` (`NEC-07`)
-- [Backlog e Requisitos Funcionais](../Elicitacao/BacklogPriorizado.md) — `RF-10`, `RF-11`
-- [Regras de Negócio](../Especifica%C3%A7%C3%A3o%20de%20Regra%20de%20Negocio/RegrasDeNegocio.md) — `RN-01`, `RN-02`, `RN-03`, `RN-06`
+- [Visão da Demanda v1.1](../Elicitacao/VisaoDemanda.md) — Funcionalidades `F-09`, `F-10`
+- [Roteiro e Registro de Entrevistas v1.1](../Elicitacao/RoteiroEntrevistas.md)
+- [Regras de Negócio v1.1](../Especifica%C3%A7%C3%A3o%20de%20Regra%20de%20Negocio/RegrasDeNegocio.md) — `RN-01`, `RN-02`, `RN-03`, `RN-07`, `RN-08`
 
 ---
 
 ## 16. Checklist de Validação do Artefato (CDU)
 
-### 16.1. Estrutura mínima
-- [x] Nome do caso de uso iniciado com verbo no infinitivo.
-- [x] Objetivo claro, direto e com foco em um objetivo principal.
-- [x] Tipo do caso de uso informado (concreto).
-- [x] Atores primário e secundário identificados (`AT-04`, `AT-06`).
-- [x] Precondições registradas.
-- [x] Fluxo principal completo e coerente com o objetivo.
-- [x] Fluxos alternativos e de exceção definidos.
-- [x] Pós-condições registradas.
-- [x] Requisitos não funcionais específicos registrados.
-- [x] Pontos de extensão marcados como "Não se aplica".
-- [x] Frequência de utilização estimada.
-
-### 16.2. Qualidade da especificação
-- [x] Passos escritos com linguagem simples e objetiva.
-- [x] Ações descritas com verbos no presente do indicativo (3ª pessoa).
-- [x] Alternância entre ação do ator e ação da solução está clara.
-- [x] Não há ambiguidade.
-- [x] Regras de negócio (`RN-01`, `RN-02`, `RN-03`, `RN-06`) referenciadas.
-
-### 16.3. Consistência e rastreabilidade
-- [x] Pontos de entrada e saída dos fluxos alternativos estão explícitos.
-- [x] Fluxo de exceção vinculado ao passo de validação (`P5`).
-- [x] Referências internas corretas.
-- [x] Interface visual (`IV2`) coerente com o fluxo.
-- [x] Referências para Visão da Demanda, RN e RNF atualizadas.
-
-### 16.4. Revisão final
-- [x] Não há contradições entre seções do artefato.
-- [x] Links internos validados.
-- [x] Documento revisado pela equipe do Grupo 9.
-- [x] Artefato pronto para uso na especificação SRS e prototipação.
+### 16.1. Estrutura mínima e qualidade
+- [x] Nome iniciado com verbo no infinitivo e objetivo alinhado à entrevista.
+- [x] Atores `AT-04` (DRI), `AT-07` (Marketing Unifor) e `AT-06` (Autenticação) identificados.
+- [x] Fluxo principal contempla o crivo da Diretora da DRI e a revisão/publicação do Marketing (`RN-01`).
+- [x] Proteção de dados sensíveis de alunos (LGPD — `RN-07`) e gestão de agendamentos presenciais (`RN-04`) contempladas.
