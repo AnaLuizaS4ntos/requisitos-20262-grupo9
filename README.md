@@ -56,7 +56,11 @@ Professor: **Marcelo Bezerra de Alcântara**
 
 ### 5. Protótipo Navegável
 
-- [Portal de Internacionalização Unifor com Login Unifor Online (`index.html`)](index.html)
+- **Acesso Online (Protótipo Navegável Publicado):** https://portal-internacionalizacao.netlify.app/
+- **Código-fonte local:** [Portal de Internacionalização Unifor com Login Unifor Online (`index.html`)](index.html)
+- **Credenciais de Demonstração (Tela de Login Unifor Online):**
+  - **Perfil Comunidade Acadêmica / Aluno (CDU-01):** Matrícula `2410492` | Senha `12345678`
+  - **Perfil Administrador / Governança DRI (CDU-02):** Login `admin.dri` | Senha `12345678`
 
 ---
 
