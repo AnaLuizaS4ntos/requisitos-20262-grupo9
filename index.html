@@ -1921,14 +1921,13 @@
             <span class="brand-sub">Diretoria de Relações Internacionais — Universidade de Fortaleza</span>
           </div>
         </a>
-        <span class="governance-badge-top" id="top-governance-stamp">Governança DRI (RN-02) · Revisado em 26/11/2026</span>
       </div>
 
       <!-- Banner Executivo exibido quando a Tela de Administração do Portal está ativa -->
       <div class="admin-hero-banner">
         <div>
           <div style="font-size:0.72rem; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:0.05em;">
-            AMBIENTE ADMINISTRATIVO · GOVERNANÇA EDITORIAL E MULTILÍNGUE DRI (CDU-02)
+            AMBIENTE ADMINISTRATIVO · GOVERNANÇA EDITORIAL E MULTILÍNGUE DRI
           </div>
           <div style="font-size:1.25rem; font-weight:800; color:#ffffff; margin-top:0.15rem;">
             Tela de Administração do Portal DRI — Perfil Gestor Autenticado
@@ -2117,7 +2116,7 @@
           <p style="font-size:0.84rem; color:var(--text-slate); line-height:1.6;">
             1. Atuação Internacional: Apoio para consultorias, congressos, cursos de curta duração, pós-doutorados e redes Erasmus / GU8.<br />
             2. Fluxo de Afastamento: Solicitação submetida à Diretoria/Coordenação do curso e encaminhada à DRI para catalogação.<br />
-            3. Coordenações: Validação prévia do Plano de Estudos (Learning Agreement) dos alunos do curso (RN-05).
+            3. Coordenações: Validação prévia do Plano de Estudos (Learning Agreement) dos alunos do curso.
           </p>
         </div>
         <button type="button" class="btn-blue-solid" onclick="openAppView('view-docente', document.getElementById('tab-btn-docente'))">
@@ -2471,7 +2470,7 @@
         <div class="admin-top-header">
           <div>
             <span class="admin-role-badge">
-              PERFIL ADMINISTRADOR AUTENTICADO · GOVERNANÇA DRI (CDU-02)
+              PERFIL ADMINISTRADOR AUTENTICADO · GOVERNANÇA DRI
             </span>
             <h2 style="font-size:1.55rem; color:var(--unifor-royal-dark); margin-bottom:0.2rem;">
               Central de Administração, Importação e Governança Editorial — Portal DRI
@@ -2488,7 +2487,7 @@
               + Novo Convênio / Edital
             </button>
             <button type="button" class="btn-admin-action primary" onclick="runSemesterSweep()">
-              Validar Todos &gt;180d (RN-02)
+              Validar Todos (&gt;180 dias)
             </button>
             <button type="button" class="btn-admin-action" onclick="exportGovernanceCSV()">
               Exportar Relatório (.CSV Excel)
@@ -2516,17 +2515,17 @@
             <div class="admin-kpi-sub">Atualizado em tempo real no Portal</div>
           </div>
           <div class="admin-kpi-card">
-            <div class="admin-kpi-label">Cobertura Multilíngue (PT/EN/ES — RN-01)</div>
+            <div class="admin-kpi-label">Cobertura Multilíngue (PT / EN / ES)</div>
             <div class="admin-kpi-val" id="kpi-multilang-pct" style="color:#0044ff;">92%</div>
             <div class="admin-kpi-sub">Meta institucional DRI: 100% PT/EN</div>
           </div>
           <div class="admin-kpi-card">
             <div class="admin-kpi-label">Revisão Semestral Pendente (&gt;180d)</div>
-            <div class="admin-kpi-val" id="kpi-alerts-count" style="color:var(--unifor-amber);">2 Alertas (RN-02)</div>
+            <div class="admin-kpi-val" id="kpi-alerts-count" style="color:var(--unifor-amber);">2 Alertas</div>
             <div class="admin-kpi-sub">Exigem renovação semestral pelo Gestor</div>
           </div>
           <div class="admin-kpi-card">
-            <div class="admin-kpi-label">Solicitações de Orientação Abertas (RF-08)</div>
+            <div class="admin-kpi-label">Solicitações de Orientação Abertas</div>
             <div class="admin-kpi-val" id="kpi-tickets-count" style="color:var(--unifor-green);">3 Chamados</div>
             <div class="admin-kpi-sub">Integrado ao formulário da Aba 5</div>
           </div>
@@ -2536,7 +2535,7 @@
         <div class="admin-subnav" role="tablist">
           <button type="button" class="admin-subtab-btn active" id="adm-btn-conteudos" onclick="openAdminSubPane('adm-pane-conteudos', this)">
             <div>1. Governança de Conteúdos <span class="subtab-count-badge" id="badge-count-conteudos">5</span></div>
-            <span>Validar RN-01 (EN), RN-02 (180d), editar e publicar</span>
+            <span>Validar traduções, vigência semestral, editar e publicar</span>
           </button>
           <button type="button" class="admin-subtab-btn" id="adm-btn-upload" onclick="openAdminSubPane('adm-pane-upload', this)">
             <div>2. Importação de Relatórios &amp; Arquivos <span class="subtab-count-badge" id="badge-count-files">2</span></div>
@@ -2548,18 +2547,18 @@
           </button>
           <button type="button" class="admin-subtab-btn" id="adm-btn-chamados" onclick="openAdminSubPane('adm-pane-chamados', this)">
             <div>4. Despacho de Chamados &amp; Auditoria <span class="subtab-count-badge" id="badge-count-tickets">3</span></div>
-            <span>Responder alunos/docentes (RF-08) e exportar logs</span>
+            <span>Responder solicitações de alunos e docentes e exportar logs</span>
           </button>
         </div>
 
         <!-- =====================================================
-             MÓDULO ADMIN 1: GOVERNANÇA DE CONTEÚDOS E REGRAS (RN-01 / RN-02 / RN-03)
+             MÓDULO ADMIN 1: GOVERNANÇA DE CONTEÚDOS E TRADUÇÕES
              ===================================================== -->
         <div class="admin-subpane active" id="adm-pane-conteudos">
           <div class="admin-toolbar">
             <div>
               <h3 style="font-size:1.05rem; color:var(--text-dark);">
-                Controle de Versionamento, Paridade Bilíngue e Vigência Semestral (RN-01 / RN-02 / RN-03)
+                Controle de Versionamento, Paridade Bilíngue e Vigência Semestral
               </h3>
               <p style="font-size:0.77rem; color:var(--text-muted);">
                 Execute ações diretas nos itens abaixo para aprovar traduções em inglês, renovar a validade semestral ou editar informações.
@@ -2576,8 +2575,8 @@
               <div class="admin-filter-pills">
                 <button type="button" class="admin-filter-pill active" onclick="filterAdminRows('ALL', this)">Todos</button>
                 <button type="button" class="admin-filter-pill" onclick="filterAdminRows('PUBLISHED', this)">Publicados</button>
-                <button type="button" class="admin-filter-pill" onclick="filterAdminRows('WARNING', this)">Alertas RN-02 (&gt;180d)</button>
-                <button type="button" class="admin-filter-pill" onclick="filterAdminRows('DRAFT', this)">Pendentes RN-01 / Rascunho</button>
+                <button type="button" class="admin-filter-pill" onclick="filterAdminRows('WARNING', this)">Revisão Pendente (&gt;180d)</button>
+                <button type="button" class="admin-filter-pill" onclick="filterAdminRows('DRAFT', this)">Tradução Pendente / Rascunho</button>
               </div>
             </div>
           </div>
@@ -2598,7 +2597,7 @@
                 <input type="text" id="edit-item-title" />
               </div>
               <div class="form-field">
-                <label for="edit-item-langs">Idiomas Validados (RN-01)</label>
+                <label for="edit-item-langs">Idiomas Validados</label>
                 <select id="edit-item-langs">
                   <option value="PT-BR · EN · ES">PT-BR · EN · ES (Trilíngue Completo)</option>
                   <option value="PT-BR · EN">PT-BR · EN (Bilíngue Validado)</option>
@@ -2652,9 +2651,9 @@
               </select>
             </div>
             <div class="form-field">
-              <label for="upload-lang-conformity">Conformidade Bilíngue (RN-01)</label>
+              <label for="upload-lang-conformity">Idioma do Documento</label>
               <select id="upload-lang-conformity">
-                <option value="PT-BR · EN (Validado RN-01)">Bilíngue PT-BR + EN (Validado RN-01)</option>
+                <option value="PT-BR · EN (Bilíngue)">Bilíngue PT-BR + EN</option>
                 <option value="PT-BR · EN · ES (Trilíngue)">Trilíngue PT-BR + EN + ES</option>
                 <option value="Apenas PT-BR (Rascunho)">Apenas PT-BR (Salvo como Rascunho)</option>
               </select>
@@ -2787,8 +2786,8 @@
                 <textarea id="new-partner-desc-pt" rows="2" required placeholder="Descreva as regras de isenção de taxas, equivalência curricular e documentos exigidos..."></textarea>
               </div>
               <div class="form-field">
-                <label for="new-partner-desc-en">Resumo &amp; Requisitos em Inglês (EN — Obrigatório RN-01)</label>
-                <textarea id="new-partner-desc-en" rows="2" required placeholder="English summary required by RN-01 for international publication..."></textarea>
+                <label for="new-partner-desc-en">Resumo &amp; Requisitos em Inglês (EN — Obrigatório)</label>
+                <textarea id="new-partner-desc-en" rows="2" required placeholder="English summary required for international publication..."></textarea>
               </div>
             </div>
             <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
@@ -2807,7 +2806,7 @@
              ===================================================== -->
         <div class="admin-subpane" id="adm-pane-chamados">
           <h3 style="font-size:1.05rem; color:var(--text-dark); margin-bottom:0.25rem;">
-            Central de Atendimento e Despacho de Solicitações de Orientação (RF-08)
+            Central de Atendimento e Despacho de Solicitações de Orientação
           </h3>
           <p style="font-size:0.77rem; color:var(--text-muted); margin-bottom:0.9rem;">
             Gerencie e responda aos chamados enviados pelos estudantes e docentes (novos chamados enviados na Aba 5 aparecem automaticamente abaixo).
@@ -2816,7 +2815,7 @@
           <div class="admin-rows-list" id="admin-tickets-list" style="margin-bottom:1.4rem;"></div>
 
           <h4 style="font-size:0.95rem; color:var(--text-dark); margin-bottom:0.5rem;">
-            Log de Auditoria de Governança da Sessão (RN-02 / LGPD RN-07)
+            Log de Auditoria de Governança da Sessão (LGPD)
           </h4>
           <div class="admin-rows-list" id="admin-audit-log-list"></div>
         </div>
@@ -2835,7 +2834,7 @@
       </div>
       <div style="text-align:right;">
         Projeto 4 (Engenharia de Requisitos 2026.2) · <strong style="color:#ffffff;">requisitos-20262-grupo9</strong><br />
-        Ana Luíza Dos Santos Souza · Conformidade LGPD (RN-07) &amp; WCAG 2.1 AA
+        Ana Luíza Dos Santos Souza · Conformidade LGPD &amp; Acessibilidade
       </div>
     </div>
   </footer>
@@ -2876,7 +2875,7 @@
         langs: 'PT-BR (EN Pendente)',
         revDate: '28/10/2026',
         status: 'DRAFT',
-        statusLabel: 'EM RASCUNHO (Aguardando Aprovação EN - RN-01)'
+        statusLabel: 'EM RASCUNHO (Aguardando Tradução EN)'
       },
       {
         id: 5,
@@ -2896,7 +2895,7 @@
         size: '1.18 MB',
         category: 'Edital Oficial de Mobilidade',
         targetTab: 'Aba 2 — Convênios & Dupla Titulação',
-        langConformity: 'PT-BR · EN (Validado RN-01)',
+        langConformity: 'PT-BR · EN (Bilíngue)',
         uploadedAt: '29/10/2026 14:20',
         published: true
       },
@@ -2906,7 +2905,7 @@
         size: '340 KB',
         category: 'Matriz de Equivalência Curricular',
         targetTab: 'Aba 2 — Convênios & Dupla Titulação',
-        langConformity: 'PT-BR · EN (Validado RN-01)',
+        langConformity: 'PT-BR · EN (Bilíngue)',
         uploadedAt: '29/10/2026 15:05',
         published: true
       }
@@ -2948,8 +2947,8 @@
 
     /* Log de Auditoria de Governança */
     const auditLogs = [
-      '26/11/2026 09:00 · [RN-02] Varredura automática identificou 2 conteúdos com revisão superior a 180 dias.',
-      '23/11/2026 16:30 · [CDU-02] Prof. Marcelo Ponte validou as regras financeiras e o fluxo de afastamento docente (Aba 4).'
+      '26/11/2026 09:00 · [Revisão Semestral] Varredura automática identificou 2 conteúdos com revisão superior a 180 dias.',
+      '23/11/2026 16:30 · [Governança] Prof. Marcelo Ponte validou as regras financeiras e o fluxo de afastamento docente (Aba 4).'
     ];
 
     /* Dicionário de detalhes de convênios para o modal da Aba 2 */
@@ -3108,7 +3107,7 @@
       box.classList.add('show');
     }
 
-    const STORAGE_KEY_DRI = 'dri_unifor_portal_state_v2';
+    const STORAGE_KEY_DRI = 'dri_unifor_portal_state_v3';
     let lastParsedReportRows = [];
     let lastParsedFileName = '';
 
@@ -3186,7 +3185,7 @@
 
       document.getElementById('kpi-published-count').textContent = publishedDocs;
       document.getElementById('kpi-multilang-pct').textContent = pct + '%';
-      document.getElementById('kpi-alerts-count').textContent = warnings + ' Alerta(s) (RN-02)';
+      document.getElementById('kpi-alerts-count').textContent = warnings + ' Alerta(s)';
       document.getElementById('kpi-alerts-count').style.color = warnings === 0 ? 'var(--unifor-green)' : 'var(--unifor-amber)';
       document.getElementById('kpi-tickets-count').textContent = openTickets + ' Chamado(s)';
 
@@ -3230,10 +3229,10 @@
 
         let actionBtns = '';
         if (item.status === 'WARNING') {
-          actionBtns += `<button type="button" class="btn-row-act act-amber" onclick="renewItemValidity(${item.id})">Renovar Vigência (RN-02)</button>`;
+          actionBtns += `<button type="button" class="btn-row-act act-amber" onclick="renewItemValidity(${item.id})">Renovar Vigência</button>`;
         }
         if (item.status === 'DRAFT') {
-          actionBtns += `<button type="button" class="btn-row-act act-green" onclick="approveTranslation(${item.id})">Aprovar EN &amp; Publicar (RN-01)</button>`;
+          actionBtns += `<button type="button" class="btn-row-act act-green" onclick="approveTranslation(${item.id})">Aprovar EN &amp; Publicar</button>`;
         }
         actionBtns += `<button type="button" class="btn-row-act" onclick="openAdminInlineEditor(${item.id})">Editar</button>`;
         if (item.status === 'PUBLISHED') {
@@ -3265,9 +3264,9 @@
       if (!item) return;
       item.revDate = '26/11/2026';
       item.status = 'PUBLISHED';
-      item.statusLabel = 'PUBLICADO · VIGENTE (Renovado RN-02)';
-      logAdminAction('[RN-02] Vigência semestral renovada por +180 dias para: "' + item.title + '".');
-      showAdminToast('Vigência semestral (RN-02) renovada com sucesso para "' + item.title + '"!');
+      item.statusLabel = 'PUBLICADO · VIGENTE (Renovado)';
+      logAdminAction('[Revisão Semestral] Vigência semestral renovada por +180 dias para: "' + item.title + '".');
+      showAdminToast('Vigência semestral renovada com sucesso para "' + item.title + '"!');
       renderAdminAll();
     }
 
@@ -3277,9 +3276,9 @@
       item.langs = 'PT-BR · EN';
       item.revDate = '26/11/2026';
       item.status = 'PUBLISHED';
-      item.statusLabel = 'PUBLICADO · PARIDADE PT/EN VALIDADA (RN-01)';
-      logAdminAction('[RN-01] Tradução em Inglês aprovada e conteúdo publicado: "' + item.title + '".');
-      showAdminToast('Tradução em Inglês (RN-01) aprovada e conteúdo publicado no Portal DRI!');
+      item.statusLabel = 'PUBLICADO · PARIDADE PT/EN VALIDADA';
+      logAdminAction('[Paridade Bilíngue] Tradução em Inglês aprovada e conteúdo publicado: "' + item.title + '".');
+      showAdminToast('Tradução em Inglês aprovada e conteúdo publicado no Portal DRI!');
       renderAdminAll();
     }
 
@@ -3289,13 +3288,13 @@
       if (item.status === 'PUBLISHED') {
         item.status = 'DRAFT';
         item.statusLabel = 'EM RASCUNHO (Pausado pelo Gestor)';
-        logAdminAction('[CDU-02] Conteúdo movido para rascunho: "' + item.title + '".');
+        logAdminAction('[Governança] Conteúdo movido para rascunho: "' + item.title + '".');
         showAdminToast('Conteúdo movido para Rascunho.');
       } else {
         item.status = 'PUBLISHED';
         item.revDate = '26/11/2026';
         item.statusLabel = 'PUBLICADO · VIGENTE';
-        logAdminAction('[CDU-02] Conteúdo republicado no portal: "' + item.title + '".');
+        logAdminAction('[Governança] Conteúdo republicado no portal: "' + item.title + '".');
         showAdminToast('Conteúdo republicado com sucesso!');
       }
       renderAdminAll();
@@ -3330,7 +3329,7 @@
         item.status === 'WARNING' ? 'REVISÃO SEMESTRAL PENDENTE (>180 dias)' :
         'EM RASCUNHO (Aguardando Aprovação)';
       closeAdminInlineEditor();
-      logAdminAction('[CDU-02] Registro editado manualmente pelo administrador: "' + item.title + '".');
+      logAdminAction('[Governança] Registro editado manualmente pelo administrador: "' + item.title + '".');
       showAdminToast('Alterações salvas com sucesso no registro "' + item.title + '"!');
       renderAdminAll();
     }
@@ -3341,14 +3340,14 @@
         if (item.status === 'WARNING') {
           item.status = 'PUBLISHED';
           item.revDate = '26/11/2026';
-          item.statusLabel = 'PUBLICADO · VIGENTE (Validado em Lote RN-02)';
+          item.statusLabel = 'PUBLICADO · VIGENTE (Validado em Lote)';
           count++;
         }
       });
-      logAdminAction('[RN-02] Validação semestral em lote executada (' + count + ' itens renovados por +180 dias).');
+      logAdminAction('[Revisão Semestral] Validação semestral em lote executada (' + count + ' itens renovados por +180 dias).');
       showAdminToast(count > 0
-        ? 'Varredura Semestral (RN-02) concluída: ' + count + ' conteúdo(s) tiveram sua vigência renovada para 26/11/2026!'
-        : 'Todos os conteúdos já estão dentro do prazo semestral de 180 dias (RN-02)!');
+        ? 'Varredura Semestral concluída: ' + count + ' conteúdo(s) tiveram sua vigência renovada para 26/11/2026!'
+        : 'Todos os conteúdos já estão dentro do prazo semestral de 180 dias!');
       renderAdminAll();
     }
 
@@ -3456,7 +3455,7 @@
       const langConf = document.getElementById('upload-lang-conformity').value;
       const isCSV = filename.toLowerCase().endsWith('.csv');
       const simulatedRows = isCSV ? [
-        ['Instituição / Programa', 'País / Cidade', 'Centro Unifor', 'Idioma (RN-01)', 'Vagas 2027.1'],
+        ['Instituição / Programa', 'País / Cidade', 'Centro Unifor', 'Idioma', 'Vagas 2027.1'],
         ['Deggendorf Institute (DIT)', 'Alemanha · Deggendorf', 'CCG (Adm / Com. Ext)', 'Inglês B2', '8 vagas'],
         ['CESI École d\'Ingénieurs', 'França · Rouen', 'CCT (Engenharias / Comp)', 'Francês ou Inglês B2', '6 vagas'],
         ['Universidade de Coimbra', 'Portugal · Coimbra', 'CCJ / CCT / CCG / CCS', 'Português', '15 vagas']
@@ -3466,7 +3465,7 @@
         blobUrl: null,
         previewType: isCSV ? 'csv' : 'simulated-pdf',
         parsedRows: simulatedRows,
-        textSnippet: isCSV ? null : 'Documento institucional validado pela Governança DRI Unifor. Contém regras de isenção de taxas acadêmicas no exterior, prazos de candidatura 2027.1 e paridade bilíngue PT-BR / EN (RN-01).'
+        textSnippet: isCSV ? null : 'Documento institucional validado pela Governança DRI Unifor. Contém regras de isenção de taxas acadêmicas no exterior, prazos de candidatura 2027.1 e paridade bilíngue PT-BR / EN.'
       });
       openFilePreview(rec);
     }
@@ -3495,7 +3494,7 @@
         langs: isBilingual ? 'PT-BR · EN' : 'PT-BR (EN Pendente)',
         revDate: '26/11/2026',
         status: isBilingual ? 'PUBLISHED' : 'DRAFT',
-        statusLabel: isBilingual ? 'PUBLICADO · ARQUIVO VINCULADO' : 'EM RASCUNHO (Requer Tradução EN - RN-01)'
+        statusLabel: isBilingual ? 'PUBLICADO · ARQUIVO VINCULADO' : 'EM RASCUNHO (Requer Tradução EN)'
       });
 
       logAdminAction('[IMPORTAÇÃO] Arquivo "' + filename + '" (' + sizeStr + ') importado e vinculado à ' + targetTab + '.');
@@ -3557,7 +3556,7 @@
         contentEl.innerHTML = `
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.85rem; font-size:0.8rem; color:var(--text-slate); line-height:1.55;">
             <strong>Status de Validação DRI:</strong> Arquivo íntegro e vinculado à <strong>${file.targetTab}</strong>.<br />
-            ${file.textSnippet || 'Metadados verificados pela Governança DRI (RN-01 / RN-02). Clique em "Abrir / Baixar Arquivo" se desejar abrir o documento original.'}
+            ${file.textSnippet || 'Metadados verificados pela Governança DRI. Clique em "Abrir / Baixar Arquivo" se desejar abrir o documento original.'}
           </div>
         `;
       }
@@ -3652,14 +3651,14 @@
       const descEn = document.getElementById('new-partner-desc-en').value.trim();
 
       if (!descEn) {
-        alert('Bloqueio RN-01: A descrição em Inglês (EN) é obrigatória para publicar um novo convênio internacional.');
+        alert('Atenção: A descrição em Inglês (EN) é obrigatória para publicar um novo convênio internacional.');
         return;
       }
 
       const code = 'PARTNER_' + Date.now();
       partnerDetailsMap[code] = {
         title: 'Ficha Técnica de Convênio: ' + name + ' (' + country + ')',
-        body: '• Modalidade: ' + mod + ' — Cursos: ' + courses + '.\n• Requisitos: ' + lang + ' | ' + prereq + '.\n• Diretrizes (PT-BR): ' + descPt + '\n• International Guidelines (EN - RN-01): ' + descEn
+        body: '• Modalidade: ' + mod + ' — Cursos: ' + courses + '.\n• Requisitos: ' + lang + ' | ' + prereq + '.\n• Diretrizes (PT-BR): ' + descPt + '\n• International Guidelines (EN): ' + descEn
       };
 
       const grid = document.getElementById('programs-grid');
@@ -3758,7 +3757,7 @@
       const replyText = (input && input.value.trim()) || 'Solicitação atendida e despachada pela equipe da DRI.';
       t.status = 'RESOLVED';
       t.reply = replyText;
-      logAdminAction('[RF-08] Chamado ' + t.protocol + ' (' + t.author + ') respondido e concluído pelo gestor.');
+      logAdminAction('[Atendimento] Chamado ' + t.protocol + ' (' + t.author + ') respondido e concluído pelo gestor.');
       showAdminToast('Parecer enviado e chamado ' + t.protocol + ' marcado como Concluído!');
       renderAdminAll();
     }
@@ -3776,10 +3775,10 @@
     function exportGovernanceCSV() {
       const esc = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
       const lines = [
-        'RELATÓRIO EXECUTIVO DE GOVERNANÇA — PORTAL DRI UNIFOR (CDU-02)',
+        'RELATÓRIO EXECUTIVO DE GOVERNANÇA — PORTAL DRI UNIFOR',
         'Responsável;Prof. Marcelo Ponte (admin.dri);Data;26/11/2026',
         '',
-        '1. GOVERNANÇA DE CONTEÚDOS E REGRAS (RN-01 / RN-02 / RN-03)',
+        '1. GOVERNANÇA DE CONTEÚDOS E TRADUÇÕES',
         ['ID', 'Título', 'Idiomas', 'Última Revisão', 'Status'].join(';'),
         ...governanceItems.map(i => [i.id, esc(i.title), esc(i.langs), i.revDate, esc(i.statusLabel)].join(';')),
         '',
@@ -3787,7 +3786,7 @@
         ['Arquivo', 'Tamanho', 'Categoria', 'Destino no Portal', 'Idioma'].join(';'),
         ...importedFiles.map(f => [esc(f.filename), esc(f.size), esc(f.category), esc(f.targetTab), esc(f.langConformity)].join(';')),
         '',
-        '3. CHAMADOS DE ORIENTAÇÃO DRI (RF-08)',
+        '3. CHAMADOS DE ORIENTAÇÃO DRI',
         ['Protocolo', 'Solicitante', 'Perfil', 'Tema', 'Status', 'Parecer DRI'].join(';'),
         ...guidanceTickets.map(t => [t.protocol, esc(t.author), t.profile, esc(t.topic), t.status === 'OPEN' ? 'ABERTO' : 'CONCLUÍDO', esc(t.reply)].join(';')),
         '',
@@ -3850,7 +3849,7 @@
           <div class="hdr">
             <div>
               <h1>Relatório Executivo de Governança — Portal de Internacionalização DRI</h1>
-              <p>Universidade de Fortaleza (Unifor) · Diretoria de Relações Internacionais (CDU-02)</p>
+              <p>Universidade de Fortaleza (Unifor) · Diretoria de Relações Internacionais</p>
             </div>
             <div style="text-align:right; font-size:11.5px; color:#475569;">
               <strong>Gestor:</strong> Prof. Marcelo Ponte (admin.dri)<br />
@@ -3859,9 +3858,9 @@
           </div>
           <div class="kpis">
             <div class="kpi"><small>Conteúdos Publicados</small><strong>${pubCount}</strong></div>
-            <div class="kpi"><small>Cobertura PT/EN (RN-01)</small><strong>${langPct}</strong></div>
-            <div class="kpi"><small>Revisão &gt;180d (RN-02)</small><strong>${alertsCount}</strong></div>
-            <div class="kpi"><small>Chamados Abertos (RF-08)</small><strong>${ticketsCount}</strong></div>
+            <div class="kpi"><small>Cobertura PT/EN</small><strong>${langPct}</strong></div>
+            <div class="kpi"><small>Revisão &gt;180d</small><strong>${alertsCount}</strong></div>
+            <div class="kpi"><small>Chamados Abertos</small><strong>${ticketsCount}</strong></div>
           </div>
           <h2>1. Controle de Conteúdos, Paridade Bilíngue e Vigência Semestral</h2>
           <table>
@@ -3877,14 +3876,14 @@
               ${importedFiles.map(f => `<tr><td>${f.filename}</td><td>${f.size}</td><td>${f.category}</td><td>${f.targetTab}</td></tr>`).join('')}
             </tbody>
           </table>
-          <h2>3. Chamados de Orientação DRI (RF-08)</h2>
+          <h2>3. Chamados de Orientação DRI</h2>
           <table>
             <thead><tr><th>Protocolo</th><th>Solicitante</th><th>Tema</th><th>Status / Parecer</th></tr></thead>
             <tbody>
               ${guidanceTickets.map(t => `<tr><td>${t.protocol}</td><td>${t.author}</td><td>${t.topic}</td><td>${t.status === 'OPEN' ? 'ABERTO' : 'CONCLUÍDO: ' + t.reply}</td></tr>`).join('')}
             </tbody>
           </table>
-          <h2>4. Auditoria de Ações Administrativas (LGPD RN-07)</h2>
+          <h2>4. Auditoria de Ações Administrativas (LGPD)</h2>
           <ul>${auditLogs.map(l => `<li>${l}</li>`).join('')}</ul>
         </body>
         </html>
@@ -3998,7 +3997,7 @@
         reply: ''
       });
 
-      logAdminAction('[RF-08] Nova solicitação de orientação recebida da Aba 5: Protocolo ' + protocol + ' (' + nome + ').');
+      logAdminAction('[Atendimento] Nova solicitação de orientação recebida da Aba 5: Protocolo ' + protocol + ' (' + nome + ').');
       renderAdminAll();
 
       const box = document.getElementById('protocol-feedback');
