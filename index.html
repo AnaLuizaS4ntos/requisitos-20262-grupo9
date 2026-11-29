@@ -466,22 +466,36 @@
     }
 
     /* =========================================================
-       2. HERO COM FOTO DAS BANDEIRAS & GRADIENTE INFERIOR (TELA 03)
+       2. HERO COM VÍDEO DE FUNDO & DEGRADÊ AZUL INFERIOR (TELA 03)
        ========================================================= */
     .hero-wrapper {
       position: relative;
+      overflow: hidden;
       background-color: var(--unifor-hero-petrol);
-      background-image:
-        linear-gradient(180deg, rgba(14, 75, 168, 0.45) 0%, rgba(14, 75, 168, 0.48) 72%, #1539bf 100%),
-        url('images/hero-flags.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
       min-height: 710px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 18px 0 53px;
+    }
+
+    .hero-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(14, 75, 168, 0.45) 0%, rgba(14, 75, 168, 0.48) 72%, #1539bf 100%);
     }
 
     body.high-contrast .hero-wrapper {
@@ -490,7 +504,14 @@
       border-bottom: 2px solid #ffff00;
     }
 
+    body.high-contrast .hero-bg-video,
+    body.high-contrast .hero-bg-overlay {
+      display: none;
+    }
+
     .hero-inner-flex {
+      position: relative;
+      z-index: 2;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -1248,9 +1269,10 @@
     body.admin-mode-active .hero-wrapper {
       min-height: 230px;
       padding: 18px 0 24px;
-      background-image:
-        linear-gradient(180deg, rgba(8, 25, 90, 0.90) 0%, rgba(12, 36, 130, 0.95) 65%, #1539bf 100%),
-        url('images/hero-flags.png');
+    }
+
+    body.admin-mode-active .hero-bg-overlay {
+      background: linear-gradient(180deg, rgba(8, 25, 90, 0.90) 0%, rgba(12, 36, 130, 0.95) 65%, #1539bf 100%);
     }
 
     body.admin-mode-active .hero-center {
@@ -1907,8 +1929,22 @@
     </div>
   </div>
 
-  <!-- 2. HERO BANNER COM FOTO DAS BANDEIRAS & PÍLULA TRANSLÚCIDA DA DRI (IDÊNTICO À TELA 03 DO FIGMA) -->
+  <!-- 2. HERO BANNER COM VÍDEO DE FUNDO (SEM SOM) & DEGRADÊ AZUL + PÍLULA TRANSLÚCIDA DA DRI -->
   <header class="hero-wrapper">
+    <video
+      class="hero-bg-video"
+      id="hero-bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="images/hero-flags.png"
+      aria-hidden="true"
+    >
+      <source src="images/hero-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-bg-overlay" aria-hidden="true"></div>
     <div class="container hero-inner-flex">
       <div class="portal-brand-bar">
         <a href="#" class="brand-link" onclick="showUniforLoginScreen(true); return false;" title="Clique para voltar à Tela de Login Unifor Online">
@@ -2019,30 +2055,30 @@
         </p>
       </div>
 
-      <!-- 6 Indicadores Reais da DRI (Translúcidos 20% igual à Tela 03 do Figma) -->
-      <div class="metrics-grid">
+      <!-- 6 Indicadores Reais da DRI (Com contador animado ao rolar a tela) -->
+      <div class="metrics-grid" id="metrics-grid">
         <div class="metric-box">
-          <div class="metric-num">+170</div>
+          <div class="metric-num" data-target="170" data-prefix="+">+170</div>
           <div class="metric-label">Instituições Parceiras<br />em ~40 Países</div>
         </div>
         <div class="metric-box">
-          <div class="metric-num">15</div>
+          <div class="metric-num" data-target="15">15</div>
           <div class="metric-label">Programas de<br />Dupla Titulação</div>
         </div>
         <div class="metric-box">
-          <div class="metric-num">120</div>
+          <div class="metric-num" data-target="120">120</div>
           <div class="metric-label">Estudantes da Unifor<br />em Intercâmbio</div>
         </div>
         <div class="metric-box">
-          <div class="metric-num">60</div>
+          <div class="metric-num" data-target="60">60</div>
           <div class="metric-label">Estudantes Estrangeiros<br />na Unifor (Incoming)</div>
         </div>
         <div class="metric-box">
-          <div class="metric-num">50</div>
+          <div class="metric-num" data-target="50">50</div>
           <div class="metric-label">Disciplinas em<br />Língua Estrangeira</div>
         </div>
         <div class="metric-box">
-          <div class="metric-num">600</div>
+          <div class="metric-num" data-target="600">600</div>
           <div class="metric-label">Exames de Proficiência<br />Aplicados</div>
         </div>
       </div>
@@ -3014,13 +3050,77 @@
       }
     }
 
+    let metricsAnimated = false;
+    let metricsObserver = null;
+
+    function resetMetricCounters() {
+      metricsAnimated = false;
+      document.querySelectorAll('#metrics-grid .metric-num[data-target]').forEach(el => {
+        const prefix = el.dataset.prefix || '';
+        el.textContent = prefix + '0';
+      });
+    }
+
+    function animateMetricCounters() {
+      if (metricsAnimated) return;
+      metricsAnimated = true;
+      const duration = 1500;
+      const startTime = performance.now();
+      const counters = Array.from(document.querySelectorAll('#metrics-grid .metric-num[data-target]'));
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counters.forEach(el => {
+          const target = Number(el.dataset.target) || 0;
+          const prefix = el.dataset.prefix || '';
+          const currentVal = Math.round(eased * target);
+          el.textContent = prefix + currentVal;
+        });
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function setupMetricScrollObserver() {
+      const grid = document.getElementById('metrics-grid');
+      if (!grid) return;
+      if (metricsObserver) metricsObserver.disconnect();
+
+      if ('IntersectionObserver' in window) {
+        metricsObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const loginHidden = document.getElementById('unifor-login-screen').classList.contains('hidden');
+            const inicioActive = document.getElementById('view-inicio').classList.contains('active');
+            if (entry.isIntersecting && loginHidden && inicioActive && !metricsAnimated) {
+              animateMetricCounters();
+              metricsObserver.disconnect();
+            }
+          });
+        }, { threshold: 0.25 });
+        metricsObserver.observe(grid);
+      } else {
+        animateMetricCounters();
+      }
+    }
+
     function showUniforLoginScreen(show) {
       const screen = document.getElementById('unifor-login-screen');
       if (show) {
         screen.classList.remove('hidden');
         updateLoginStageScale();
+        resetMetricCounters();
       } else {
         screen.classList.add('hidden');
+        const heroVideo = document.getElementById('hero-bg-video');
+        if (heroVideo) {
+          heroVideo.muted = true;
+          heroVideo.play().catch(() => {});
+        }
+        resetMetricCounters();
+        setupMetricScrollObserver();
       }
     }
 
@@ -3091,6 +3191,9 @@
         renderAdminAll();
       } else {
         document.body.classList.remove('admin-mode-active');
+        if (viewId === 'view-inicio' && !metricsAnimated) {
+          setupMetricScrollObserver();
+        }
       }
     }
 
