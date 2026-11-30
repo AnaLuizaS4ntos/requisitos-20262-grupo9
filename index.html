@@ -4003,6 +4003,9 @@
       renderAdminTickets();
       renderAdminAuditLogs();
       saveAdminState();
+      if (typeof currentLang !== 'undefined' && currentLang === 'en') {
+        applyLanguageToTree(document.getElementById('view-admin'), 'en');
+      }
     }
 
     /* Funções das Abas Públicas 1 a 5 */
@@ -4050,8 +4053,10 @@
         card.style.display = show ? 'flex' : 'none';
         if (show) visibleCount++;
       });
-      document.getElementById('search-count-label').textContent =
-        q.length > 0 ? visibleCount + ' convênio(s)' : 'Busca Rápida';
+      const lbl = document.getElementById('search-count-label');
+      lbl.textContent = q.length > 0
+        ? (currentLang === 'en' ? visibleCount + ' partner(s)' : visibleCount + ' convênio(s)')
+        : (currentLang === 'en' ? 'Quick Search' : 'Busca Rápida');
     }
 
     function showPartnerDetails(code) {
@@ -4061,13 +4066,15 @@
       document.getElementById('detail-title').textContent = item.title;
       document.getElementById('detail-body').innerText = item.body;
       box.classList.add('open');
+      if (currentLang === 'en') applyLanguageToTree(box, 'en');
     }
 
     function updateChecklist() {
       const boxes = document.querySelectorAll('#visa-checklist input[type="checkbox"]');
       const checked = Array.from(boxes).filter(b => b.checked).length;
       const pct = Math.round((checked / boxes.length) * 100);
-      document.getElementById('checklist-badge').textContent = 'Checklist Pré-Embarque: ' + pct + '%';
+      const badge = document.getElementById('checklist-badge');
+      badge.textContent = (currentLang === 'en' ? 'Pre-Departure Checklist: ' : 'Checklist Pré-Embarque: ') + pct + '%';
     }
 
     function copyProtocolCode(code, btn) {
@@ -4115,42 +4122,428 @@
       e.target.reset();
     }
 
+    let currentLang = 'pt';
+
+    const EN_EXACT_MAP = {
+      /* Tela 00 — Login Unifor Online */
+      'Fundação Edson Queiroz | Universidade de Fortaleza': 'Edson Queiroz Foundation | University of Fortaleza',
+      'Universidade': 'University',
+      'de Fortaleza': 'of Fortaleza',
+      'Acesse sua conta Unifor': 'Sign in to your Unifor account',
+      'Entre e utilize nossos serviços digitais e de internacionalização em um só lugar': 'Sign in to access our digital and internationalization services in one place',
+      'Matrícula': 'Student / Staff ID',
+      'Senha': 'Password',
+      'Use os 8 números da sua senha.': 'Use the 8 digits of your password.',
+      'Esqueci minha senha': 'Forgot my password',
+      'Credenciais de Demonstração (1 clique para preencher):': 'Demo Credentials (1-click auto-fill):',
+      'Comunidade / Aluno': 'Community / Student',
+      'Matrícula: 2410492 · Senha: 12345678': 'ID: 2410492 · Pass: 12345678',
+      'Governança DRI (Admin)': 'DRI Governance (Admin)',
+      'Login: admin.dri · Senha: 12345678': 'Login: admin.dri · Pass: 12345678',
+      'Acessar': 'Sign In',
+
+      /* Barra Superior & Hero */
+      'Acessibilidade (WCAG 2.1 AA):': 'Accessibility (WCAG 2.1 AA):',
+      '◐ Alto Contraste': '◐ High Contrast',
+      'Sair': 'Sign Out',
+      'DRI · Portal de Internacionalização': 'DRI · Internationalization Portal',
+      'Diretoria de Relações Internacionais — Universidade de Fortaleza': 'Office of International Relations — University of Fortaleza',
+      'AMBIENTE ADMINISTRATIVO · GOVERNANÇA EDITORIAL E MULTILÍNGUE DRI': 'ADMINISTRATIVE PORTAL · DRI EDITORIAL & BILINGUAL GOVERNANCE',
+      'Tela de Administração do Portal DRI — Perfil Gestor Autenticado': 'DRI Portal Administration Screen — Authenticated Manager Profile',
+      'Administrador:': 'Administrator:',
+      '(Supervisor DRI · Login:': '(DRI Supervisor · Login:',
+      ') · Permissões: Publicação, Importação de Arquivos, Paridade PT/EN e Chamados': ') · Permissions: Publishing, File Import, PT/EN Parity & Support Tickets',
+      'Visualizar Portal Público': 'View Public Portal',
+      '+ Importar Arquivo / Planilha': '+ Import File / Spreadsheet',
+      'PORTAL UNIFICADO DE MOBILIDADE ACADÊMICA E COOPERAÇÃO INTERNACIONAL': 'UNIFIED ACADEMIC MOBILITY AND INTERNATIONAL COOPERATION PORTAL',
+      'PORTAL DE INTERNACIONALIZAÇÃO DRI': 'DRI INTERNATIONALIZATION PORTAL',
+      'Selecione uma aba abaixo para abrir Perfis, Convênios, Guias Práticos, Apoio Docente, Atendimento ou Administração DRI': 'Select a tab below to open Profiles, Partner Universities, Practical Guides, Faculty Support, or DRI Contact',
+      'Selecione uma aba abaixo para abrir Perfis, Convênios, Guias Práticos, Apoio Docente ou Atendimento DRI': 'Select a tab below to open Profiles, Partner Universities, Practical Guides, Faculty Support, or DRI Contact',
+      'Busca Rápida': 'Quick Search',
+      'Diretoria': 'Office of',
+      'de Relações': 'International',
+      'Internacionais': 'Relations',
+      'Início & Perfis': 'Home & Profiles',
+      'Convênios & Dupla Titulação': 'Partners & Double Degree',
+      'Guias Práticos': 'Practical Guides',
+      'Apoio Docente': 'Faculty Support',
+      'Equipe & Orientação': 'Team & Guidance',
+      'Administração DRI': 'DRI Administration',
+
+      /* Aba 1 — Início, Indicadores & Perfis */
+      'Programa de Mobilidade Acadêmica & Jornada por Perfil': 'Academic Mobility Program & Journey by Profile',
+      'Clique no seu perfil abaixo para visualizar exclusivamente as orientações da sua jornada (os demais perfis e abas permanecem ocultos).': 'Click your profile below to view guidelines tailored exclusively to your journey (other profiles and tabs remain hidden).',
+      'Instituições Parceiras': 'Partner Institutions',
+      'em ~40 Países': 'in ~40 Countries',
+      'Programas de': 'Double Degree',
+      'Dupla Titulação': 'Programs',
+      'Estudantes da Unifor': 'Unifor Students',
+      'em Intercâmbio': 'on Exchange',
+      'Estudantes Estrangeiros': 'International Students',
+      'na Unifor (Incoming)': 'at Unifor (Incoming)',
+      'Disciplinas em': 'Courses Taught in',
+      'Língua Estrangeira': 'Foreign Languages',
+      'Exames de Proficiência': 'Proficiency Exams',
+      'Aplicados': 'Administered',
+      '1. Estudante Unifor (Outgoing)': '1. Unifor Student (Outgoing)',
+      '2. Estudante Estrangeiro (Incoming)': '2. International Student (Incoming)',
+      '3. Docente e Coordenador': '3. Faculty & Coordinator',
+      '4. Corpo Técnico-Administrativo': '4. Administrative Staff',
+      'Parceria DRI + DRH (Staff)': 'DRI + HR Partnership (Staff)',
+      'TRILHA ESTUDANTE UNIFOR (OUTGOING)': 'UNIFOR STUDENT TRACK (OUTGOING)',
+      'Como realizar Intercâmbio Semestral ou Dupla Titulação no Exterior': 'How to Complete a Semester Exchange or Double Degree Abroad',
+      '1. Escolha do Destino: Consulte as +170 universidades conveniadas e os 15 acordos de Dupla Titulação elegíveis para o seu curso.': '1. Choose Your Destination: Browse +170 partner universities and 15 Double Degree agreements eligible for your program.',
+      '2. Isenção de Mensalidade: Na maioria das instituições parceiras você não paga mensalidade no destino (apenas taxa de inscrição e trancamento na Unifor).': '2. Tuition Waiver: At most partner institutions, you pay no tuition fees abroad (only Unifor registration and leave-of-absence fees).',
+      '3. Preparação: Valide seu Learning Agreement com a Coordenação e siga o checklist de Visto e Seguro-Saúde.': '3. Preparation: Validate your Learning Agreement with your Program Coordinator and follow the Visa & Health Insurance checklist.',
+      'Ir para Aba de Convênios →': 'Go to Partner Universities Tab →',
+      'Welcome to Unifor in Fortaleza, Brazil (Guia do Intercambista Estrangeiro)': 'Welcome to Unifor in Fortaleza, Brazil (International Exchange Guide)',
+      '1. Nomination & Acceptance Letter: A universidade de origem nomeia o estudante e a DRI emite a Carta de Aceite oficial.': '1. Nomination & Acceptance Letter: Your home university nominates you and DRI issues the official Acceptance Letter.',
+      '2. Visto Brasileiro (VITEM IV) & CPF: Orientações consulares obrigatórias e registro na Polícia Federal em até 90 dias após a chegada.': '2. Brazilian Visa (VITEM IV) & CPF: Mandatory consular guidelines and Federal Police registration within 90 days of arrival.',
+      '3. Recepção & Moradia: Acolhimento por um estudante padrinho no Buddy Program e guia de hospedagem no bairro Edson Queiroz.': '3. Welcome & Housing: Onboarding with a local student via the Buddy Program and housing guide near Edson Queiroz campus.',
+      'Abrir Guias de Visto e Hospedagem →': 'Open Visa & Housing Guides →',
+      'TRILHA DOCENTE E COORDENAÇÃO DE CURSO': 'FACULTY & PROGRAM COORDINATION TRACK',
+      'Cooperação Científica, Afastamento Internacional e Equivalência Curricular': 'Scientific Cooperation, International Leave & Credit Equivalency',
+      '1. Atuação Internacional: Apoio para consultorias, congressos, cursos de curta duração, pós-doutorados e redes Erasmus / GU8.': '1. International Activity: Support for consulting, conferences, short courses, postdoctoral fellowships, and Erasmus / GU8 networks.',
+      '2. Fluxo de Afastamento: Solicitação submetida à Diretoria/Coordenação do curso e encaminhada à DRI para catalogação.': '2. Leave Workflow: Request submitted to the School Director / Program Coordinator and forwarded to DRI for official registration.',
+      '3. Coordenações: Validação prévia do Plano de Estudos (Learning Agreement) dos alunos do curso.': '3. Program Coordinators: Prior validation of students\' Learning Agreements.',
+      'Ir para Aba de Apoio Docente →': 'Go to Faculty Support Tab →',
+      'TRILHA CORPO TÉCNICO-ADMINISTRATIVO (STAFF UNIFOR)': 'TECHNICAL & ADMINISTRATIVE STAFF TRACK (UNIFOR)',
+      'Internacionalização em Casa e Mobilidade de Colaboradores (DRI + DRH)': 'Internationalization at Home & Staff Mobility (DRI + HR)',
+      '1. Quem participa: Colaboradores da Fundação Edson Queiroz / Unifor de nível superior, médio e apoio.': '1. Eligibility: Edson Queiroz Foundation / Unifor staff across administrative, technical, and support roles.',
+      '2. Internacionalização em Casa: Capacitação intercultural e projetos ofertados em parceria com a Diretoria de Recursos Humanos (DRH).': '2. Internationalization at Home: Intercultural training and initiatives offered in partnership with Human Resources (DRH).',
+      '3. Staff Mobility: Oportunidades de intercâmbio técnico-administrativo em instituições conveniadas fora do Brasil.': '3. Staff Mobility: Technical and administrative exchange opportunities at partner universities abroad.',
+      'Falar com a Equipe DRI →': 'Contact the DRI Team →',
+
+      /* Aba 2 — Convênios & Dupla Titulação */
+      '1. CATÁLOGO: INTERCÂMBIO & DUPLA TITULAÇÃO': '1. CATALOG: EXCHANGE & DOUBLE DEGREE',
+      '2. I-MAT ERASMUS & CONSÓRCIO GU8': '2. I-MAT ERASMUS & GU8 CONSORTIUM',
+      '4. TOP ESPANHA & EDUCATIONUSA': '4. TOP SPAIN & EDUCATIONUSA',
+      'Regra Financeira de Mobilidade Unifor: Na maioria das +170 instituições parceiras, o estudante NÃO paga taxas acadêmicas no destino — paga apenas a taxa de inscrição na Unifor e a taxa de trancamento.': 'Unifor Mobility Financial Rule: At most of the +170 partner institutions, students pay NO tuition fees abroad — only the Unifor application and enrollment-hold fees.',
+      'Alemanha · Deggendorf': 'Germany · Deggendorf',
+      'Acordo de dupla diplomação com aulas em inglês e foco em gestão internacional e inovação.': 'Double degree agreement taught in English with focus on international management and innovation.',
+      'Cursos Elegíveis: Administração / Com. Exterior (CCG)': 'Eligible Degrees: Business Admin / International Trade (CCG)',
+      'Idioma Exigido: Inglês B2 (CEFR) · Duração: 2 Semestres': 'Language Required: English B2 (CEFR) · Duration: 2 Semesters',
+      'Pré-requisito: Mínimo 5º semestre na Unifor': 'Prerequisite: Minimum 5th semester at Unifor',
+      'Consultar Equivalência e Documentos': 'View Equivalency & Documents',
+      'França · Rouen': 'France · Rouen',
+      'Acordo para Engenharias e Computação (CCT) com formação integrada na França.': 'Agreement for Engineering and Computer Science (CCT) with integrated studies in France.',
+      'Cursos Elegíveis: Engenharias e Computação (CCT)': 'Eligible Degrees: Engineering & Computer Science (CCT)',
+      'Idioma Exigido: Francês B2 ou Inglês B2 · Duração: 2 a 3 Semestres': 'Language Required: French B2 or English B2 · Duration: 2 to 3 Semesters',
+      'Pré-requisito: Ciclo básico concluído na Unifor': 'Prerequisite: Core curriculum completed at Unifor',
+      'Convênio Bilateral': 'Bilateral Agreement',
+      'Portugal · Coimbra / Lisboa': 'Portugal · Coimbra / Lisbon',
+      'Universidade de Coimbra & ULisboa': 'University of Coimbra & ULisboa',
+      'Isenção de mensalidade no destino (apenas taxa de inscrição e trancamento Unifor).': 'Tuition fee waiver at host institution (only Unifor application & enrollment-hold fees).',
+      'Cursos Elegíveis: Direito (CCJ), CCT, CCG e CCS': 'Eligible Degrees: Law (CCJ), CCT, CCG, and CCS',
+      'Idioma Exigido: Português · Duração: 1 a 2 Semestres': 'Language Required: Portuguese · Duration: 1 to 2 Semesters',
+      'Pré-requisito: PMG conforme edital DRI': 'Prerequisite: GPA per DRI official call',
+      'Fechar [X]': 'Close [X]',
+      'Redes Internacionais: I-MAT Erasmus & Consórcio GU8': 'International Networks: I-MAT Erasmus & GU8 Consortium',
+      '• Consórcio GU8 (Global University Network): Aliança estratégica de universidades em diferentes continentes que promove intercâmbio acadêmico, projetos conjuntos de pesquisa e mobilidade docente.': '• GU8 Consortium (Global University Network): Strategic alliance of universities across continents promoting academic exchange, joint research, and faculty mobility.',
+      '• Projeto I-MAT Erasmus+: Cooperação com instituições europeias para mobilidade financiada e desenvolvimento de competências internacionais em tecnologia e inovação.': '• I-MAT Erasmus+ Project: Cooperation with European institutions for funded mobility and international competencies in technology and innovation.',
+      'Buddy Program — Programa de Apadrinhamento Internacional': 'Buddy Program — International Student Mentoring',
+      'O Buddy Program conecta estudantes veteranos da Unifor a estudantes internacionais (Incoming) recém-chegados a Fortaleza, oferecendo apoio na ambientação ao campus, prática de idiomas e integração sociocultural, além de pontuar como atividade complementar.': 'The Buddy Program pairs Unifor senior students with newly arrived international (Incoming) students in Fortaleza, offering campus onboarding, language practice, and cultural integration while earning extracurricular credits.',
+      'Programas Especiais: Top Espanha & Escritório EducationUSA': 'Special Programs: Top Spain & EducationUSA Office',
+      '• Top Espanha: Programa de bolsas de imersão em língua e cultura espanhola na Universidad de Salamanca para alunos e professores selecionados.': '• Top Spain: Scholarship program for Spanish language and culture immersion at Universidad de Salamanca for selected students and faculty.',
+      '• EducationUSA Unifor: Escritório oficial sediado na Unifor que orienta estudantes interessados em graduação, pós-graduação e exames de proficiência nos Estados Unidos.': '• EducationUSA Unifor: Official advising center hosted at Unifor guiding students interested in undergraduate, graduate, and proficiency exams in the United States.',
+
+      /* Aba 3 — Guias Práticos */
+      '1. Vistos e Documentação': '1. Visas & Documentation',
+      '2. Aproveitamento de Estudos': '2. Credit Transfer',
+      'Equivalência de Disciplinas': 'Course Equivalency',
+      '3. Despesas e Taxas Unifor': '3. Expenses & Unifor Fees',
+      'Planejamento Financeiro': 'Financial Planning',
+      '4. Hospedagem e Recepção': '4. Housing & Arrival',
+      'Moradia Segura & Fortaleza': 'Safe Housing & Fortaleza',
+      'GUIA 01 ABERTO · DOCUMENTAÇÃO E VISTO ESTUDANTIL': 'GUIDE 01 OPEN · DOCUMENTATION & STUDENT VISA',
+      'Checklist Interativo de Documentos Pré-Embarque': 'Interactive Pre-Departure Document Checklist',
+      '1. Passaporte válido: validade mínima de 6 meses após a data prevista de retorno ao Brasil.': '1. Valid Passport: minimum 6 months validity beyond expected return date to Brazil.',
+      '2. Carta de Aceite Oficial (Acceptance Letter): emitida pela instituição estrangeira após nomeação da DRI.': '2. Official Acceptance Letter: issued by the host university after DRI nomination.',
+      '3. Plano de Estudos (Learning Agreement): assinado pelo aluno e pela Coordenação de Curso na Unifor.': '3. Learning Agreement: signed by the student and Unifor Program Coordinator.',
+      '4. Seguro-Saúde Internacional / PB4: cobertura médico-hospitalar e repatriação exigida pelo país de destino.': '4. International Health Insurance / PB4: medical and repatriation coverage required by the destination country.',
+      '5. Comprovação Financeira Consular: extrato, carta de custeio ou conta bloqueada conforme exigência da embaixada.': '5. Consular Proof of Funds: bank statement, sponsorship letter, or blocked account per embassy rules.',
+      '6. Tradução / Apostilamento de Haia: documentos acadêmicos e civis autenticados para solicitação do visto.': '6. Translation / Hague Apostille: authenticated academic and civil records for visa application.',
+      'GUIA 02 ABERTO · APROVEITAMENTO DE DISCIPLINAS': 'GUIDE 02 OPEN · CREDIT TRANSFER & EQUIVALENCY',
+      'Fluxo Institucional de Equivalência Curricular na Unifor': 'Unifor Institutional Credit Equivalency Workflow',
+      'Etapa 1 — Antes do Embarque: O estudante seleciona as disciplinas na instituição parceira, reúne as ementas e cargas horárias e valida o Learning Agreement (Plano de Estudos) junto à Coordenação do seu Curso na Unifor.': 'Step 1 — Before Departure: Select courses at the host university, gather syllabi and credit hours, and validate the Learning Agreement with your Unifor Program Coordinator.',
+      'Etapa 2 — Durante a Mobilidade: Caso ocorra alteração de turma ou disciplina na universidade estrangeira, o estudante deve comunicar e validar a mudança com a Coordenação de Curso em até 30 dias.': 'Step 2 — During Mobility: If any course changes occur at the host university, notify and validate the update with your Program Coordinator within 30 days.',
+      'Etapa 3 — No Retorno à Unifor: O estudante protocola o Histórico Escolar Oficial (Transcript of Records) autenticado pela instituição parceira junto ao Setor de Intercâmbio Discente / DAE para lançamento no histórico.': 'Step 3 — Upon Return to Unifor: Submit the official authenticated Transcript of Records from the host university to the Student Exchange Office / DAE for credit posting.',
+      'GUIA 03 ABERTO · ESTIMATIVA DE DESPESAS E TAXAS': 'GUIDE 03 OPEN · ESTIMATED EXPENSES & FEES',
+      'Taxas Acadêmicas e Custo de Vida Médio Mensal por Destino': 'Academic Fees & Estimated Monthly Living Costs by Destination',
+      'Taxas na Unifor: Nos acordos bilaterais da DRI, o estudante fica isento de mensalidades na instituição estrangeira, efetuando apenas o pagamento da taxa de inscrição na Unifor e da taxa de trancamento.': 'Unifor Fees: Under DRI bilateral agreements, students are exempt from host university tuition, paying only the Unifor application fee and enrollment-hold fee.',
+      '• Portugal (Coimbra / Porto): Moradia € 280–450 | Alimentação € 200–280 | Transporte/Seguro € 85–125 → Total: € 565 a € 855 / mês': '• Portugal (Coimbra / Porto): Housing € 280–450 | Food € 200–280 | Transport/Insurance € 85–125 → Total: € 565 to € 855 / month',
+      '• Alemanha (Deggendorf): Moradia € 320–480 | Alimentação € 220–300 | Transporte/Seguro € 160–180 → Total: € 700 a € 960 / mês': '• Germany (Deggendorf): Housing € 320–480 | Food € 220–300 | Transport/Insurance € 160–180 → Total: € 700 to € 960 / month',
+      '• Espanha (Salamanca / Madrid): Moradia € 350–600 | Alimentação € 220–300 | Transporte/Seguro € 80–145 → Total: € 650 a € 1.045 / mês': '• Spain (Salamanca / Madrid): Housing € 350–600 | Food € 220–300 | Transport/Insurance € 80–145 → Total: € 650 to € 1,045 / month',
+      'GUIA 04 ABERTO · HOSPEDAGEM E RECEPÇÃO': 'GUIDE 04 OPEN · HOUSING & ARRIVAL SUPPORT',
+      'Orientações de Moradia Estudantil no Exterior e em Fortaleza': 'Student Housing Guidelines Abroad and in Fortaleza',
+      '1. Para Estudantes Unifor indo ao Exterior (Outgoing): Recomenda-se priorizar as Residências Universitárias Oficiais indicadas na Carta de Aceite da instituição anfitriã. As reservas devem ser solicitadas imediatamente após o aceite, devido à alta demanda.': '1. For Outgoing Unifor Students: Prioritize Official University Residences listed in the host institution\'s Acceptance Letter. Reservations should be requested immediately upon acceptance due to high demand.',
+      '2. Para Estudantes Internacionais chegando à Unifor (Incoming): A DRI disponibiliza orientações sobre hospedagem nos bairros próximos ao campus (Edson Queiroz, Guararapes, Cocó e Aldeota) e suporte de chegada por meio do Buddy Program.': '2. For Incoming International Students: DRI provides housing guidance in neighborhoods near campus (Edson Queiroz, Guararapes, Cocó, and Aldeota) and arrival support through the Buddy Program.',
+
+      /* Aba 4 — Apoio Docente */
+      '1. IDENTIFICA': '1. IDENTIFY',
+      '2. ESTIMULA': '2. FOSTER',
+      '3. ACOMPANHA & AFASTAMENTO': '3. MONITOR & LEAVE',
+      'PILAR 01 ABERTO · PROSPECÇÃO DE OPORTUNIDADES DOCENTES': 'PILLAR 01 OPEN · FACULTY OPPORTUNITIES SCOUTING',
+      'Identificação de Editais, Bolsas e Redes de Pesquisa': 'Identification of Calls, Grants & Research Networks',
+      'O Setor de Apoio Docente da DRI mapeia continuamente editais internacionais para consultorias, seminários, congressos, cursos de curta duração, mestrados, doutorados e pós-doutorados em instituições conveniadas (incluindo redes I-MAT Erasmus e Consórcio GU8).': 'DRI\'s Faculty Support Unit continuously maps international calls for consulting, seminars, conferences, short courses, master\'s, PhDs, and postdoctoral fellowships at partner institutions (including I-MAT Erasmus and GU8 Consortium).',
+      'PILAR 02 ABERTO · FOMENTO E INTERNACIONALIZAÇÃO DO ENSINO': 'PILLAR 02 OPEN · FUNDING & TEACHING INTERNATIONALIZATION',
+      'Estímulo a Projetos Conjuntos e Professores Visitantes': 'Encouraging Joint Projects & Visiting Professors',
+      'Apoia o corpo docente na submissão de projetos internacionais de fomento, na recepção de professores estrangeiros renomados na Unifor e na oferta das mais de 50 disciplinas ministradas em língua estrangeira no campus.': 'Supports faculty in submitting international funding proposals, hosting distinguished visiting professors at Unifor, and offering over 50 courses taught in foreign languages on campus.',
+      'PILAR 03 ABERTO · TRAMITAÇÃO E CATALOGAÇÃO INSTITUCIONAL': 'PILLAR 03 OPEN · INSTITUTIONAL WORKFLOW & CATALOGING',
+      'Como Solicitar Afastamento para Atividades Internacionais': 'How to Request Faculty Leave for International Activities',
+      '1. O afastamento do docente das atividades acadêmicas para missão ou pós-graduação no exterior deve ser solicitado inicialmente à Diretoria de Centro e/ou Coordenação do respectivo curso;': '1. Faculty leave from academic duties for missions or graduate studies abroad must first be requested from the School Director and/or Program Coordinator;',
+      '2. Uma vez aprovado, o processo deve ser encaminhado à DRI para acompanhamento institucional, ciência e catalogação oficial.': '2. Once approved, the request must be forwarded to DRI for institutional monitoring, acknowledgment, and official cataloging.',
+
+      /* Aba 5 — Equipe & Orientação */
+      'Coordenação Geral DRI': 'DRI General Coordination',
+      'Diretora de Relações Internacionais': 'Director of International Relations',
+      'Setor de Apoio ao Intercâmbio Discente': 'Student Exchange Support Unit',
+      'Supervisora de Apoio Docente': 'Faculty Support Supervisor',
+      'Setor de Projetos de Fomento e Convênios': 'Grants & Partnerships Unit',
+      'Supervisor de Apoio Docente': 'Faculty Support Supervisor',
+      'Formulário de Solicitação de Orientação à DRI': 'DRI Guidance & Support Request Form',
+      'Nome Completo': 'Full Name',
+      'E-mail Institucional': 'Institutional Email',
+      'Perfil': 'Profile',
+      'Estudante Unifor (Outgoing)': 'Unifor Student (Outgoing)',
+      'Estudante Internacional (Incoming)': 'International Student (Incoming)',
+      'Docente / Coordenador': 'Faculty / Coordinator',
+      'Corpo Técnico-Administrativo (Staff)': 'Administrative Staff',
+      'Tema': 'Topic',
+      'Vistos': 'Visas',
+      'Aproveitamento': 'Credit Transfer',
+      'Custos': 'Costs',
+      'Mensagem': 'Message',
+      'Autorizo o tratamento dos meus dados exclusivamente para atendimento institucional pela DRI, conforme a LGPD.': 'I authorize the processing of my data exclusively for institutional support by DRI, in compliance with LGPD.',
+      'Enviar Solicitação e Gerar Protocolo DRI': 'Submit Request & Generate DRI Protocol',
+
+      /* Aba 6 — Administração DRI */
+      'PERFIL ADMINISTRADOR AUTENTICADO · GOVERNANÇA DRI': 'AUTHENTICATED ADMINISTRATOR PROFILE · DRI GOVERNANCE',
+      'Central de Administração, Importação e Governança Editorial — Portal DRI': 'Administration, Import & Editorial Governance Hub — DRI Portal',
+      'Gestor Responsável:': 'Responsible Manager:',
+      ') · Setor de Projetos, Convênios e Apoio Docente DRI': ') · DRI Projects, Partnerships & Faculty Support Unit',
+      'Importar Relatório / Arquivo': 'Import Report / File',
+      '+ Novo Convênio / Edital': '+ New Partner / Call',
+      'Validar Todos (>180 dias)': 'Validate All (>180 days)',
+      'Exportar Relatório (.CSV Excel)': 'Export Report (.CSV Excel)',
+      'Gerar Relatório PDF / Imprimir': 'Generate PDF Report / Print',
+      'Restaurar Padrão': 'Restore Defaults',
+      'Ação executada com sucesso!': 'Action completed successfully!',
+      'Guias, Editais e Acordos Publicados': 'Published Guides, Calls & Agreements',
+      'Atualizado em tempo real no Portal': 'Updated in real time on the Portal',
+      'Cobertura Multilíngue (PT / EN / ES)': 'Multilingual Coverage (PT / EN / ES)',
+      'Meta institucional DRI: 100% PT/EN': 'DRI institutional target: 100% PT/EN',
+      'Revisão Semestral Pendente (>180d)': 'Pending Semiannual Review (>180d)',
+      'Exigem renovação semestral pelo Gestor': 'Require semiannual renewal by Manager',
+      'Solicitações de Orientação Abertas': 'Open Guidance Requests',
+      'Integrado ao formulário da Aba 5': 'Integrated with Tab 5 request form',
+      '1. Governança de Conteúdos': '1. Content Governance',
+      'Validar traduções, vigência semestral, editar e publicar': 'Validate translations, semiannual review, edit & publish',
+      '2. Importação de Relatórios & Arquivos': '2. Report & File Import',
+      'Upload real PDF, CSV, JSON e XLSX com leitura ao vivo': 'Real PDF, CSV, JSON & XLSX upload with live preview',
+      '3. Cadastrar Novo Convênio no Portal': '3. Add New Partner to Portal',
+      'Publica novo card ao vivo na Aba 2 (Convênios)': 'Publishes new card live on Tab 2 (Partners)',
+      '4. Despacho de Chamados & Auditoria': '4. Ticket Dispatch & Audit',
+      'Responder solicitações de alunos e docentes e exportar logs': 'Reply to student/faculty requests & export logs',
+      'Controle de Versionamento, Paridade Bilíngue e Vigência Semestral': 'Version Control, Bilingual Parity & Semiannual Validity',
+      'Execute ações diretas nos itens abaixo para aprovar traduções em inglês, renovar a validade semestral ou editar informações.': 'Take direct actions below to approve English translations, renew semiannual validity, or edit entries.',
+      'Todos': 'All',
+      'Publicados': 'Published',
+      'Revisão Pendente (>180d)': 'Pending Review (>180d)',
+      'Tradução Pendente / Rascunho': 'Pending Translation / Draft',
+      'Editar Registro de Governança DRI': 'Edit DRI Governance Entry',
+      'Título do Conteúdo / Acordo (PT-BR)': 'Content / Agreement Title (PT-BR)',
+      'Idiomas Validados': 'Validated Languages',
+      'PT-BR · EN · ES (Trilíngue Completo)': 'PT-BR · EN · ES (Full Trilingual)',
+      'PT-BR · EN (Bilíngue Validado)': 'PT-BR · EN (Validated Bilingual)',
+      'PT-BR (Tradução EN Pendente)': 'PT-BR (EN Translation Pending)',
+      'Status de Publicação': 'Publication Status',
+      'PUBLICADO · VIGENTE': 'PUBLISHED · ACTIVE',
+      'REVISÃO SEMESTRAL PENDENTE (>180d)': 'SEMIANNUAL REVIEW PENDING (>180d)',
+      'EM RASCUNHO (Aguardando Aprovação)': 'DRAFT (Awaiting Approval)',
+      'Salvar Alterações e Atualizar Portal': 'Save Changes & Update Portal',
+      'Importação de Editais, Matrizes de Equivalência e Guias Práticos (PDF, XLSX, CSV, JSON)': 'Import Official Calls, Credit Matrices & Practical Guides (PDF, XLSX, CSV, JSON)',
+      'Selecione um arquivo do seu computador ou utilize os botões de importação rápida para vincular documentos e planilhas às abas do Portal DRI.': 'Select a file from your computer or use quick-import buttons to attach documents and spreadsheets to DRI Portal tabs.',
+      'Categoria do Arquivo': 'File Category',
+      'Edital Oficial de Mobilidade (PDF)': 'Official Mobility Call (PDF)',
+      'Planilha de Matriz de Equivalência (XLSX / CSV)': 'Credit Equivalency Matrix (XLSX / CSV)',
+      'Guia Prático Consular / Vistos e Custos (PDF)': 'Consular / Visa & Costs Guide (PDF)',
+      'Edital de Apoio Docente / Fomento (PDF)': 'Faculty Support / Grant Call (PDF)',
+      'Aba de Destino no Portal DRI': 'Target Tab on DRI Portal',
+      'Aba 2 — Convênios & Dupla Titulação': 'Tab 2 — Partners & Double Degree',
+      'Aba 3 — Guias Práticos (Vistos/Custos/Moradia)': 'Tab 3 — Practical Guides (Visas/Costs/Housing)',
+      'Aba 4 — Apoio Docente': 'Tab 4 — Faculty Support',
+      'Aba 1 — Trilhas por Perfil': 'Tab 1 — Profile Tracks',
+      'Idioma do Documento': 'Document Language',
+      'Bilíngue PT-BR + EN': 'Bilingual PT-BR + EN',
+      'Trilíngue PT-BR + EN + ES': 'Trilingual PT-BR + EN + ES',
+      'Apenas PT-BR (Salvo como Rascunho)': 'PT-BR Only (Saved as Draft)',
+      'Arraste e solte arquivos aqui ou selecione do seu computador': 'Drag and drop files here or select from your computer',
+      'Formatos aceitos pela Governança DRI:': 'Accepted formats by DRI Governance:',
+      '(Máx. 25 MB por arquivo)': '(Max 25 MB per file)',
+      'Selecionar Relatório / Arquivo do Computador...': 'Select Report / File from Computer...',
+      'Baixar Modelo de Relatório (.CSV) para Testar': 'Download Sample Report (.CSV) to Test',
+      'Simular Relatório: Relatorio_Mobilidade_2027_1_DRI.csv': 'Simulate Report: Relatorio_Mobilidade_2027_1_DRI.csv',
+      'Simular Edital: Edital_Dupla_Titulacao_2027_1.pdf': 'Simulate Call: Edital_Dupla_Titulacao_2027_1.pdf',
+      'Simular Guia: Guia_Consular_Vistos_Europa.pdf': 'Simulate Guide: Guia_Consular_Vistos_Europa.pdf',
+      'Pré-visualização do Relatório': 'Report Preview',
+      'Importar Linhas para Governança': 'Import Rows to Governance',
+      'Abrir / Baixar Arquivo': 'Open / Download File',
+      'Repositório de Arquivos, Relatórios e Planilhas Importados na Governança DRI': 'Repository of Files, Reports & Spreadsheets Imported into DRI Governance',
+      'Cadastrar Novo Convênio ou Programa de Dupla Titulação no Portal': 'Register New Partner University or Double Degree Program',
+      'Ao publicar, o novo card é inserido imediatamente na': 'Upon publishing, the new card is added immediately to',
+      'Aba 2 (Convênios & Dupla Titulação)': 'Tab 2 (Partners & Double Degree)',
+      'e na lista de governança.': 'and to the governance list.',
+      'Preencher Exemplo: Politecnico di Milano (Itália)': 'Fill Sample: Politecnico di Milano (Italy)',
+      'Nome da Universidade Parceira': 'Partner University Name',
+      'País · Cidade': 'Country · City',
+      'Modalidade do Acordo': 'Agreement Type',
+      'Cursos Elegíveis na Unifor': 'Eligible Unifor Degrees',
+      'Idioma Exigido (CEFR) & Duração': 'Language Required (CEFR) & Duration',
+      'Pré-requisito Acadêmico': 'Academic Prerequisite',
+      'Resumo & Matriz de Equivalência (Português — PT-BR)': 'Summary & Equivalency Matrix (Portuguese — PT-BR)',
+      'Resumo & Requisitos em Inglês (EN — Obrigatório)': 'Summary & Requirements in English (EN — Required)',
+      'Publicar Novo Convênio no Portal DRI': 'Publish New Partner on DRI Portal',
+      'Ir para Aba 2 (Ver Cards Publicados)': 'Go to Tab 2 (View Published Cards)',
+      'Central de Atendimento e Despacho de Solicitações de Orientação': 'Support Desk & Guidance Request Dispatch',
+      'Gerencie e responda aos chamados enviados pelos estudantes e docentes (novos chamados enviados na Aba 5 aparecem automaticamente abaixo).': 'Manage and respond to tickets submitted by students and faculty (new requests from Tab 5 appear here automatically).',
+      'Log de Auditoria de Governança da Sessão (LGPD)': 'Session Governance Audit Log (LGPD)',
+
+      /* Botões & Status Dinâmicos do Admin */
+      'Renovar Vigência': 'Renew Validity',
+      'Aprovar EN & Publicar': 'Approve EN & Publish',
+      'Editar': 'Edit',
+      'Despublicar': 'Unpublish',
+      'Republicar': 'Republish',
+      'Visualizar Relatório': 'View Report',
+      'Remover': 'Remove',
+      'VINCULADO E PUBLICADO NO PORTAL': 'LINKED & PUBLISHED ON PORTAL',
+      'RASCUNHO (AGUARDANDO EN)': 'DRAFT (AWAITING EN)',
+      'AGUARDANDO PARECER DRI': 'AWAITING DRI RESPONSE',
+      'ATENDIDO / CONCLUÍDO': 'RESOLVED / COMPLETED',
+      'Inserir Resposta Padrão DRI': 'Insert Standard DRI Reply',
+      'Enviar Parecer e Concluir': 'Send Response & Resolve',
+      'Copiar Protocolo': 'Copy Protocol',
+      'Idiomas:': 'Languages:',
+      'Última Revisão:': 'Last Review:',
+      'Tipo:': 'Type:',
+      'Destino:': 'Target:',
+      'Idioma:': 'Language:',
+      'Perfil:': 'Profile:',
+      'Tema:': 'Topic:',
+      'Mensagem:': 'Message:',
+      'Parecer DRI Enviado:': 'DRI Response Sent:',
+
+      /* Rodapé */
+      'DRI · Portal de Internacionalização — Universidade de Fortaleza': 'DRI · Internationalization Portal — University of Fortaleza',
+      'Av. Washington Soares, 1321 - Edson Queiroz · Contato DRI: +55 85 3477-3405 · international@unifor.br': 'Av. Washington Soares, 1321 - Edson Queiroz · DRI Contact: +55 85 3477-3405 · international@unifor.br',
+      'Projeto 4 (Engenharia de Requisitos 2026.2) ·': 'Project 4 (Requirements Engineering 2026.2) ·',
+      'Ana Luíza Dos Santos Souza · Conformidade LGPD & Acessibilidade': 'Ana Luíza Dos Santos Souza · LGPD & Accessibility Compliance',
+
+      /* Placeholders */
+      'Número da matrícula ou login DRI': 'Student ID or DRI login',
+      'Digite um curso, país ou universidade para abrir e filtrar a aba de Convênios...': 'Type a degree, country, or partner university to filter the Partners tab...',
+      'Informe seu curso, semestre e detalhe sua solicitação para a equipe da DRI...': 'Enter your degree, semester, and details of your request for the DRI team...',
+      'Buscar conteúdo, país ou regra...': 'Search content, country, or status...',
+      'Ex.: Itália · Milão': 'E.g.: Italy · Milan',
+      'Ex.: Arquitetura, Engenharias e Computação (CCT)': 'E.g.: Architecture, Engineering & Computer Science (CCT)',
+      'Ex.: Inglês B2 ou Italiano B1 · Duração: 2 Semestres': 'E.g.: English B2 or Italian B1 · Duration: 2 Semesters',
+      'Ex.: Mínimo 5º semestre na Unifor e PMG ≥ 7,0': 'E.g.: Minimum 5th semester at Unifor and GPA ≥ 7.0',
+      'Descreva as regras de isenção de taxas, equivalência curricular e documentos exigidos...': 'Describe tuition waiver rules, credit equivalency, and required documents...',
+      'Digite o parecer oficial da DRI para enviar ao solicitante...': 'Type DRI\'s official response to send to the requester...'
+    };
+
+    function translateTextToEn(raw) {
+      const normalized = raw.replace(/\s+/g, ' ').trim();
+      if (!normalized) return raw;
+      if (EN_EXACT_MAP[normalized]) {
+        const leading = raw.match(/^\s*/)[0];
+        const trailing = raw.match(/\s*$/)[0];
+        return leading + EN_EXACT_MAP[normalized] + trailing;
+      }
+
+      /* Padrões dinâmicos (Sessão, Checklist, Alertas, Chamados, Busca) */
+      let out = normalized;
+      if (out.startsWith('Sessão: Comunidade Acadêmica')) {
+        out = out.replace('Sessão: Comunidade Acadêmica', 'Session: Academic Community');
+      } else if (out.startsWith('Sessão: Prof. Marcelo Ponte · Administrador DRI')) {
+        out = out.replace('Sessão: Prof. Marcelo Ponte · Administrador DRI', 'Session: Prof. Marcelo Ponte · DRI Administrator');
+      } else if (out.startsWith('Checklist Pré-Embarque:')) {
+        out = out.replace('Checklist Pré-Embarque:', 'Pre-Departure Checklist:');
+      } else if (/^\d+\s+Alerta\(s\)$/.test(out)) {
+        out = out.replace('Alerta(s)', 'Alert(s)');
+      } else if (/^\d+\s+Chamado\(s\)$/.test(out)) {
+        out = out.replace('Chamado(s)', 'Ticket(s)');
+      } else if (/^\d+\s+convênio\(s\)$/.test(out)) {
+        out = out.replace('convênio(s)', 'partner(s)');
+      } else if (out.includes('REVISÃO SEMESTRAL PENDENTE')) {
+        out = out.replace('REVISÃO SEMESTRAL PENDENTE (>180 dias)', 'SEMIANNUAL REVIEW PENDING (>180 days)');
+      } else if (out.includes('EM RASCUNHO')) {
+        out = out.replace('EM RASCUNHO (Aguardando Tradução EN)', 'DRAFT (Awaiting EN Translation)');
+        out = out.replace('EM RASCUNHO (Pausado pelo Gestor)', 'DRAFT (Paused by Manager)');
+        out = out.replace('EM RASCUNHO (Requer Tradução EN)', 'DRAFT (Requires EN Translation)');
+      } else if (out.includes('PUBLICADO ·')) {
+        out = out.replace('PUBLICADO · VIGENTE (Renovado)', 'PUBLISHED · ACTIVE (Renewed)');
+        out = out.replace('PUBLICADO · VIGENTE (Validado em Lote)', 'PUBLISHED · ACTIVE (Batch Validated)');
+        out = out.replace('PUBLICADO · VIGENTE', 'PUBLISHED · ACTIVE');
+        out = out.replace('PUBLICADO · PARIDADE PT/EN VALIDADA', 'PUBLISHED · PT/EN PARITY VALIDATED');
+        out = out.replace('PUBLICADO · ARQUIVO VINCULADO', 'PUBLISHED · FILE LINKED');
+        out = out.replace('PUBLICADO · NOVO CONVÊNIO', 'PUBLISHED · NEW PARTNER');
+      } else if (out.startsWith('Ficha Técnica de Convênio:')) {
+        out = out.replace('Ficha Técnica de Convênio:', 'Partner Agreement Fact Sheet:');
+      } else if (out.startsWith('Protocolo ')) {
+        out = out.replace('Protocolo ', 'Protocol ');
+      } else {
+        return raw;
+      }
+
+      const leading = raw.match(/^\s*/)[0];
+      const trailing = raw.match(/\s*$/)[0];
+      return leading + out + trailing;
+    }
+
+    function applyLanguageToTree(root, lang) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentNode;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          const tag = p.nodeName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+
+      nodes.forEach(textNode => {
+        if (textNode._ptOrig === undefined) {
+          textNode._ptOrig = textNode.nodeValue;
+        }
+        if (lang === 'en') {
+          textNode.nodeValue = translateTextToEn(textNode._ptOrig);
+        } else {
+          textNode.nodeValue = textNode._ptOrig;
+        }
+      });
+
+      root.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+        if (el.dataset.ptPh === undefined) {
+          el.dataset.ptPh = el.placeholder;
+        }
+        el.placeholder = lang === 'en' ? translateTextToEn(el.dataset.ptPh) : el.dataset.ptPh;
+      });
+    }
+
     function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
       document.querySelectorAll('#lang-pt, #lang-en').forEach(b => b.classList.remove('active'));
       document.getElementById('lang-' + lang).classList.add('active');
-
-      const i18n = {
-        pt: {
-          brand: 'DRI · Portal de Internacionalização',
-          eyebrow: 'PORTAL UNIFICADO DE MOBILIDADE ACADÊMICA E COOPERAÇÃO INTERNACIONAL',
-          heading: 'PORTAL DE INTERNACIONALIZAÇÃO DRI',
-          desc: 'Selecione uma aba abaixo para abrir Perfis, Convênios, Guias Práticos, Apoio Docente ou Atendimento DRI',
-          searchPh: 'Digite um curso, país ou universidade para abrir e filtrar a aba de Convênios...',
-          tabs: ['Início & Perfis', 'Convênios & Dupla Titulação', 'Guias Práticos', 'Apoio Docente', 'Equipe & Orientação', 'Administração DRI']
-        },
-        en: {
-          brand: 'DRI · Internationalization Portal',
-          eyebrow: 'UNIFIED ACADEMIC MOBILITY AND INTERNATIONAL COOPERATION PORTAL',
-          heading: 'DRI INTERNATIONALIZATION PORTAL',
-          desc: 'Select a tab below to open Profiles, Partner Universities, Practical Guides, Faculty Support, or DRI Contact',
-          searchPh: 'Type a degree, country, or partner university to filter the Partners tab...',
-          tabs: ['Home & Profiles', 'Partners & Double Degree', 'Practical Guides', 'Faculty Support', 'Team & Guidance', 'DRI Administration']
-        }
-      };
-
-      const t = i18n[lang];
-      document.getElementById('brand-title').textContent = t.brand;
-      document.getElementById('hero-eyebrow').textContent = t.eyebrow;
-      document.getElementById('hero-heading').textContent = t.heading;
-      document.getElementById('hero-desc').textContent = t.desc;
-      const searchEl = document.getElementById('global-search');
-      if (searchEl) searchEl.placeholder = t.searchPh;
-
-      const tabIds = ['tab-btn-inicio', 'tab-btn-convenios', 'tab-btn-guias', 'tab-btn-docente', 'tab-btn-contatos', 'tab-btn-admin'];
-      tabIds.forEach((id, idx) => {
-        const el = document.getElementById(id);
-        if (el && t.tabs[idx]) el.textContent = t.tabs[idx];
-      });
+      applyLanguageToTree(document.body, lang);
     }
   </script>
 </body>
