@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DRI · Portal de Internacionalização — Universidade de Fortaleza</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon-unifor.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -3421,20 +3422,27 @@
         <!-- 2. MODO MEUS PEDIDOS — HISTÓRICO DE PEDIDOS (Print 2 Unifor Online) -->
         <div id="pedidos-list-panel">
           <div class="pedidos-title-bar">
-            <h2>Histórico de pedidos</h2>
-            <button type="button" class="btn-blue-solid" onclick="openAppView('view-contatos', document.getElementById('tab-btn-contatos'))">
+            <h2 id="pedidos-list-heading">Histórico de pedidos</h2>
+            <button type="button" id="btn-nova-solicitacao-pedidos" class="btn-blue-solid" onclick="openAppView('view-contatos', document.getElementById('tab-btn-contatos'))">
               + Nova Solicitação à DRI
             </button>
           </div>
 
-          <div class="pedidos-search-row">
-            <input
-              type="text"
-              id="pedidos-search-input"
-              placeholder="Pesquise o pedido pelo nome ou número do processo..."
-              oninput="renderStudentPedidosTable()"
-            />
-            <button type="button" onclick="renderStudentPedidosTable()">Pesquisar</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.15rem;">
+            <div class="pedidos-search-row" style="margin-bottom:0; flex:1; min-width:260px;">
+              <input
+                type="text"
+                id="pedidos-search-input"
+                placeholder="Pesquise o pedido pelo nome ou número do processo..."
+                oninput="renderStudentPedidosTable()"
+              />
+              <button type="button" onclick="renderStudentPedidosTable()">Pesquisar</button>
+            </div>
+            <div class="admin-filter-pills" id="pedidos-status-filters">
+              <button type="button" class="admin-filter-pill active" onclick="setPedidosFilter('ALL', this)">Todos</button>
+              <button type="button" class="admin-filter-pill" onclick="setPedidosFilter('OPEN', this)">Em Análise</button>
+              <button type="button" class="admin-filter-pill" onclick="setPedidosFilter('RESOLVED', this)">Respondidos</button>
+            </div>
           </div>
 
           <div class="pedidos-table-card">
@@ -3504,9 +3512,37 @@
               <div style="font-size:0.74rem; font-weight:800; color:#166534; text-transform:uppercase; margin-bottom:0.4rem;" id="pedido-detail-reply-heading">
                 Resposta Oficial da DRI
               </div>
-              <p id="pedido-detail-dri-reply" style="font-size:0.84rem; color:#1e293b; line-height:1.6;"></p>
-              <div class="email-notif-pill" id="pedido-email-reply-pill" style="background:#dcfce7; color:#166534;">
-                ✉ Aviso de resposta enviado para o e-mail institucional
+
+              <!-- Visualização somente leitura para o Aluno -->
+              <div id="student-pedido-reply-readonly">
+                <p id="pedido-detail-dri-reply" style="font-size:0.84rem; color:#1e293b; line-height:1.6;"></p>
+                <div class="email-notif-pill" id="pedido-email-reply-pill" style="background:#dcfce7; color:#166534;">
+                  ✉ Aviso de resposta enviado para o e-mail institucional
+                </div>
+              </div>
+
+              <!-- Área Editável exclusiva para o Administrador DRI -->
+              <div id="admin-pedido-reply-editor" style="display:none;">
+                <div class="form-field" style="margin-bottom:0.65rem;">
+                  <label for="admin-detail-status-select">Situação do Pedido</label>
+                  <select id="admin-detail-status-select">
+                    <option value="OPEN">Em Análise na DRI</option>
+                    <option value="RESOLVED">Deferido / Respondido</option>
+                  </select>
+                </div>
+                <div class="form-field" style="margin-bottom:0.65rem;">
+                  <label for="admin-detail-reply-text">Parecer / Mensagem Oficial da DRI (editável)</label>
+                  <textarea id="admin-detail-reply-text" rows="4" placeholder="Escreva ou edite a resposta oficial da DRI para o estudante..."></textarea>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                  <button type="button" class="btn-row-act" onclick="fillAdminDetailDefaultReply()">
+                    Inserir Resposta Padrão DRI
+                  </button>
+                  <button type="button" class="btn-row-act act-green" onclick="saveAdminPedidoDetailReply()">
+                    Salvar Parecer e Notificar por E-mail
+                  </button>
+                </div>
+                <div id="admin-detail-save-feedback" style="display:none; margin-top:0.65rem; padding:0.5rem 0.75rem; background:#dcfce7; color:#166534; border-radius:8px; font-size:0.77rem; font-weight:700;"></div>
               </div>
             </div>
           </div>
@@ -3998,14 +4034,33 @@
       `).join('');
     }
 
+    let currentPedidosFilter = 'ALL';
+    let activePedidoProtocol = null;
+
+    function setPedidosFilter(statusFilter, btn) {
+      currentPedidosFilter = statusFilter;
+      document.querySelectorAll('#pedidos-status-filters .admin-filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderStudentPedidosTable();
+    }
+
     function renderStudentPedidosTable() {
       const tbody = document.getElementById('pedidos-table-body');
       if (!tbody) return;
+      const heading = document.getElementById('pedidos-list-heading');
+      if (heading) {
+        heading.textContent = isCurrentUserAdmin
+          ? 'Gestão de Pedidos e Solicitações (Visão Administrador DRI)'
+          : 'Histórico de pedidos';
+      }
+
       const searchEl = document.getElementById('pedidos-search-input');
       const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
-      const list = getStudentVisibleTickets().filter(t =>
-        !q || (t.topic + ' ' + t.protocol + ' ' + t.message).toLowerCase().includes(q)
-      );
+      const list = getStudentVisibleTickets().filter(t => {
+        const matchStatus = currentPedidosFilter === 'ALL' || t.status === currentPedidosFilter;
+        const matchQuery = !q || (t.topic + ' ' + t.protocol + ' ' + t.author + ' ' + t.message).toLowerCase().includes(q);
+        return matchStatus && matchQuery;
+      });
 
       if (list.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:1.5rem; color:#64748b;">Nenhum pedido encontrado para esta pesquisa.</td></tr>';
@@ -4014,7 +4069,10 @@
 
       tbody.innerHTML = list.map((t, idx) => `
         <tr>
-          <td><strong>${t.code || (idx + 1)} - Orientação DRI: ${t.topic}</strong></td>
+          <td>
+            <strong>${t.code || (idx + 1)} - Orientação DRI: ${t.topic}</strong>
+            ${isCurrentUserAdmin ? `<div style="font-size:0.74rem; color:#64748b; margin-top:2px;">Requerente: ${t.author} (${t.email || ''})</div>` : ''}
+          </td>
           <td>${t.protocol}</td>
           <td>${t.openedAt || '03/12/2026 : 14:00'}</td>
           <td>${t.status === 'RESOLVED' ? (t.closedAt || '03/12/2026 : 14:15') : '—'}</td>
@@ -4024,7 +4082,7 @@
             </span>
           </td>
           <td style="text-align:center;">
-            <button type="button" class="btn-eye-view" onclick="openPedidosView('detail', '${t.protocol}')" title="Visualizar detalhes e resposta da DRI" aria-label="Visualizar pedido">
+            <button type="button" class="btn-eye-view" onclick="openPedidosView('detail', '${t.protocol}')" title="${isCurrentUserAdmin ? 'Abrir para ler e responder solicitação' : 'Visualizar detalhes e resposta da DRI'}" aria-label="Visualizar pedido">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
               </svg>
@@ -4037,6 +4095,7 @@
     function renderPedidoDetail(protocol) {
       const t = guidanceTickets.find(x => x.protocol === protocol) || getStudentVisibleTickets()[0];
       if (!t) return;
+      activePedidoProtocol = t.protocol;
       const isDone = t.status === 'RESOLVED';
 
       document.getElementById('pedido-detail-meta-grid').innerHTML = `
@@ -4095,27 +4154,88 @@
 
       const replyCard = document.getElementById('pedido-detail-reply-card');
       const replyHeading = document.getElementById('pedido-detail-reply-heading');
-      const replyBody = document.getElementById('pedido-detail-dri-reply');
-      const replyEmailPill = document.getElementById('pedido-email-reply-pill');
+      const readOnlyBlock = document.getElementById('student-pedido-reply-readonly');
+      const adminEditorBlock = document.getElementById('admin-pedido-reply-editor');
+      const feedbackEl = document.getElementById('admin-detail-save-feedback');
+      if (feedbackEl) feedbackEl.style.display = 'none';
 
-      if (isDone) {
-        replyCard.classList.remove('pending');
-        replyHeading.style.color = '#166534';
-        replyHeading.textContent = 'Resposta Oficial da DRI';
-        replyBody.textContent = t.reply;
-        replyEmailPill.style.display = 'inline-flex';
-        replyEmailPill.style.background = '#dcfce7';
-        replyEmailPill.style.color = '#166534';
-        replyEmailPill.textContent = '✉ Notificação de resposta enviada para ' + (t.email || 'seu e-mail institucional');
+      if (isCurrentUserAdmin) {
+        /* Visão Editável para o Administrador DRI */
+        readOnlyBlock.style.display = 'none';
+        adminEditorBlock.style.display = 'block';
+        replyCard.classList.toggle('pending', !isDone);
+        replyHeading.style.color = '#0c2482';
+        replyHeading.textContent = 'Gerenciar e Responder Solicitação (Modo Administrador DRI)';
+        document.getElementById('admin-detail-status-select').value = t.status;
+        document.getElementById('admin-detail-reply-text').value = t.reply || '';
       } else {
-        replyCard.classList.add('pending');
-        replyHeading.style.color = '#92400e';
-        replyHeading.textContent = 'Aguardando Resposta da DRI';
-        replyBody.textContent = 'Sua solicitação foi recebida pela Diretoria de Relações Internacionais e está em fila de análise. Assim que a equipe responder, o parecer aparecerá aqui e será enviado automaticamente para o seu e-mail institucional.';
-        replyEmailPill.style.display = 'inline-flex';
-        replyEmailPill.style.background = '#fef3c7';
-        replyEmailPill.style.color = '#92400e';
-        replyEmailPill.textContent = '✉ Você será avisado por e-mail assim que a DRI responder';
+        /* Visão Somente Leitura para o Aluno */
+        adminEditorBlock.style.display = 'none';
+        readOnlyBlock.style.display = 'block';
+        const replyBody = document.getElementById('pedido-detail-dri-reply');
+        const replyEmailPill = document.getElementById('pedido-email-reply-pill');
+
+        if (isDone) {
+          replyCard.classList.remove('pending');
+          replyHeading.style.color = '#166534';
+          replyHeading.textContent = 'Resposta Oficial da DRI';
+          replyBody.textContent = t.reply;
+          replyEmailPill.style.display = 'inline-flex';
+          replyEmailPill.style.background = '#dcfce7';
+          replyEmailPill.style.color = '#166534';
+          replyEmailPill.textContent = '✉ Notificação de resposta enviada para ' + (t.email || 'seu e-mail institucional');
+        } else {
+          replyCard.classList.add('pending');
+          replyHeading.style.color = '#92400e';
+          replyHeading.textContent = 'Aguardando Resposta da DRI';
+          replyBody.textContent = 'Sua solicitação foi recebida pela Diretoria de Relações Internacionais e está em fila de análise. Assim que a equipe responder, o parecer aparecerá aqui e será enviado automaticamente para o seu e-mail institucional.';
+          replyEmailPill.style.display = 'inline-flex';
+          replyEmailPill.style.background = '#fef3c7';
+          replyEmailPill.style.color = '#92400e';
+          replyEmailPill.textContent = '✉ Você será avisado por e-mail assim que a DRI responder';
+        }
+      }
+    }
+
+    function fillAdminDetailDefaultReply() {
+      const t = guidanceTickets.find(x => x.protocol === activePedidoProtocol);
+      const area = document.getElementById('admin-detail-reply-text');
+      const sel = document.getElementById('admin-detail-status-select');
+      if (!area) return;
+      area.value = 'Prezado(a) ' + (t ? t.author : '') + ', a Diretoria de Relações Internacionais (DRI) analisou sua solicitação referente a ' + (t ? t.topic : 'mobilidade acadêmica') + '. Orientamos seguir o checklist do edital vigente e, caso deseje detalhamento presencial, agendar atendimento na DRI.';
+      if (sel) sel.value = 'RESOLVED';
+    }
+
+    function saveAdminPedidoDetailReply() {
+      if (!isCurrentUserAdmin) return;
+      const t = guidanceTickets.find(x => x.protocol === activePedidoProtocol);
+      if (!t) return;
+      const newStatus = document.getElementById('admin-detail-status-select').value;
+      const newReply = document.getElementById('admin-detail-reply-text').value.trim();
+
+      if (newStatus === 'RESOLVED' && !newReply) {
+        alert('Escreva a mensagem/parecer oficial da DRI antes de marcar o pedido como Deferido / Respondido.');
+        return;
+      }
+
+      t.status = newStatus;
+      t.reply = newReply;
+      const now = new Date();
+      t.closedAt = newStatus === 'RESOLVED'
+        ? ('03/12/2026 : ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'))
+        : '—';
+
+      logAdminAction('[Atendimento] Pedido ' + t.protocol + ' (' + t.author + ') atualizado pelo administrador (' + (newStatus === 'RESOLVED' ? 'Respondido + E-mail enviado' : 'Em Análise') + ').');
+      updateProfileNotifBadges();
+      renderAdminAll();
+      renderPedidoDetail(t.protocol);
+
+      const fb = document.getElementById('admin-detail-save-feedback');
+      if (fb) {
+        fb.style.display = 'block';
+        fb.textContent = newStatus === 'RESOLVED'
+          ? 'Parecer salvo com sucesso! Status atualizado para Respondido e aviso enviado para ' + (t.email || 'o e-mail do estudante') + '.'
+          : 'Alterações salvas! Pedido mantido como Em Análise na DRI.';
       }
     }
 
@@ -4214,7 +4334,7 @@
       box.classList.add('show');
     }
 
-    const STORAGE_KEY_DRI = 'dri_unifor_portal_state_v3';
+    const STORAGE_KEY_DRI = 'dri_unifor_portal_state_v4';
     let lastParsedReportRows = [];
     let lastParsedFileName = '';
 
@@ -4889,8 +5009,11 @@
       const replyText = (input && input.value.trim()) || 'Solicitação atendida e despachada pela equipe da DRI.';
       t.status = 'RESOLVED';
       t.reply = replyText;
-      logAdminAction('[Atendimento] Chamado ' + t.protocol + ' (' + t.author + ') respondido e concluído pelo gestor.');
-      showAdminToast('Parecer enviado e chamado ' + t.protocol + ' marcado como Concluído!');
+      const now = new Date();
+      t.closedAt = '03/12/2026 : ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      logAdminAction('[Atendimento] Chamado ' + t.protocol + ' (' + t.author + ') respondido pelo gestor — e-mail enviado ao solicitante.');
+      showAdminToast('Parecer enviado, notificação disparada por e-mail e chamado ' + t.protocol + ' atualizado em Meus Pedidos!');
+      updateProfileNotifBadges();
       renderAdminAll();
     }
 
@@ -5125,28 +5248,42 @@
       const tema = document.getElementById('req-tema').value;
       const msg = document.getElementById('req-msg').value.trim();
 
+      const now = new Date();
+      const openedStamp = '03/12/2026 : ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
       guidanceTickets.unshift({
+        code: String(guidanceTickets.length + 1),
         protocol,
-        author: nome,
+        author: nome || 'Ana Luíza Dos Santos Souza',
+        matricula: '2410492',
+        course: 'Ciência da Computação',
         email,
         profile: perfil,
         topic: tema,
+        openedAt: openedStamp,
+        closedAt: '—',
         message: msg,
         status: 'OPEN',
-        reply: ''
+        reply: '',
+        isNewStudentSubmission: true
       });
 
-      logAdminAction('[Atendimento] Nova solicitação de orientação recebida da Aba 5: Protocolo ' + protocol + ' (' + nome + ').');
+      logAdminAction('[Atendimento] Nova solicitação de orientação recebida da Aba 5: Protocolo ' + protocol + ' (' + nome + ') — confirmação enviada por e-mail.');
+      updateProfileNotifBadges();
       renderAdminAll();
 
       const box = document.getElementById('protocol-feedback');
       box.style.display = 'flex';
       box.style.justifyContent = 'space-between';
       box.style.alignItems = 'center';
+      box.style.flexWrap = 'wrap';
       box.style.gap = '0.75rem';
       box.innerHTML = `
-        <span>Solicitação registrada com sucesso! Protocolo DRI: <strong>${protocol}</strong> (já disponível na Tela de Administração DRI).</span>
-        <button type="button" class="btn-row-act act-green" onclick="copyProtocolCode('${protocol}', this)">Copiar Protocolo</button>
+        <span>Solicitação registrada! Protocolo: <strong>${protocol}</strong> · Confirmação enviada para <strong>${email}</strong>.</span>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button type="button" class="btn-row-act act-blue" onclick="openPedidosView('detail', '${protocol}')">Acompanhar em Meus Pedidos</button>
+          <button type="button" class="btn-row-act act-green" onclick="copyProtocolCode('${protocol}', this)">Copiar Protocolo</button>
+        </div>
       `;
       e.target.reset();
     }
